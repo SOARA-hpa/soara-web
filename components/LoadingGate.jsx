@@ -4,7 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import LoadingOverlay from "./LoadingOverlay";
 
-const MIN_LOADING_MS = 800;
+// 表示までの猶予: これより速く遷移が終わればオーバーレイは出さない(体感速度の改善)
+const SHOW_DELAY_MS = 250;
+// 一度表示されたら最低これだけは見せる(チラつき防止)
+const MIN_LOADING_MS = 400;
 const EXIT_ANIMATION_MS = 520;
 const MAX_LOADING_MS = 10000;
 
@@ -14,19 +17,14 @@ export default function LoadingGate() {
   const [exiting, setExiting] = useState(false);
   const startRef = useRef(0);
   const pendingRef = useRef(false);
+  const showTimeoutRef = useRef(null);
   const maxTimeoutRef = useRef(null);
   const hideTimeoutRef = useRef(null);
   const exitTimeoutRef = useRef(null);
 
   const showLoading = () => {
-    if (active) return;
-    startRef.current = Date.now();
+    if (active || pendingRef.current) return;
     pendingRef.current = true;
-    setExiting(false);
-    setActive(true);
-    if (maxTimeoutRef.current) {
-      clearTimeout(maxTimeoutRef.current);
-    }
     if (hideTimeoutRef.current) {
       clearTimeout(hideTimeoutRef.current);
       hideTimeoutRef.current = null;
@@ -35,11 +33,24 @@ export default function LoadingGate() {
       clearTimeout(exitTimeoutRef.current);
       exitTimeoutRef.current = null;
     }
-    maxTimeoutRef.current = setTimeout(() => {
-      pendingRef.current = false;
-      setActive(false);
+    if (showTimeoutRef.current) {
+      clearTimeout(showTimeoutRef.current);
+    }
+    // 遷移に時間がかかっている場合のみ表示する
+    showTimeoutRef.current = setTimeout(() => {
+      if (!pendingRef.current) return;
+      startRef.current = Date.now();
       setExiting(false);
-    }, MAX_LOADING_MS);
+      setActive(true);
+      if (maxTimeoutRef.current) {
+        clearTimeout(maxTimeoutRef.current);
+      }
+      maxTimeoutRef.current = setTimeout(() => {
+        pendingRef.current = false;
+        setActive(false);
+        setExiting(false);
+      }, MAX_LOADING_MS);
+    }, SHOW_DELAY_MS);
   };
 
   const startExit = () => {
@@ -55,6 +66,15 @@ export default function LoadingGate() {
   };
 
   const hideLoading = () => {
+    // まだ表示前なら、表示予約を取り消すだけで済む
+    if (showTimeoutRef.current) {
+      clearTimeout(showTimeoutRef.current);
+      showTimeoutRef.current = null;
+    }
+    if (!active) {
+      pendingRef.current = false;
+      return;
+    }
     const elapsed = Date.now() - startRef.current;
     const remaining = Math.max(0, MIN_LOADING_MS - elapsed);
     if (maxTimeoutRef.current) {
@@ -72,6 +92,7 @@ export default function LoadingGate() {
   useEffect(() => {
     if (!pendingRef.current) return;
     hideLoading();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
 
   useEffect(() => {
@@ -111,6 +132,7 @@ export default function LoadingGate() {
 
   useEffect(() => {
     return () => {
+      if (showTimeoutRef.current) clearTimeout(showTimeoutRef.current);
       if (maxTimeoutRef.current) clearTimeout(maxTimeoutRef.current);
       if (hideTimeoutRef.current) clearTimeout(hideTimeoutRef.current);
       if (exitTimeoutRef.current) clearTimeout(exitTimeoutRef.current);

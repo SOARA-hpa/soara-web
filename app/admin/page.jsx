@@ -487,17 +487,17 @@ export default function AdminPage() {
   // ログイン画面
   if (!isAuthenticated) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-12">
+      <div className="flex min-h-screen items-center justify-center bg-well px-4 py-12">
         <div className="w-full max-w-md">
-          <div className="rounded-3xl bg-white p-8 shadow-lg ring-1 ring-gray-200">
-            <h1 className="mb-6 text-3xl font-bold text-gray-900">
+          <div className="rounded-3xl bg-panel p-8 shadow-lg ring-1 ring-line">
+            <h1 className="mb-6 text-3xl font-bold text-ink">
               SOARA 管理画面
             </h1>
             <form onSubmit={handleLogin} className="space-y-4">
               <div>
                 <label
                   htmlFor="password"
-                  className="mb-2 block text-sm font-semibold text-gray-700"
+                  className="mb-2 block text-sm font-semibold text-ink-2"
                 >
                   パスワード
                 </label>
@@ -506,7 +506,7 @@ export default function AdminPage() {
                   id="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full rounded-xl border border-gray-300 px-4 py-3 text-gray-900 focus:border-[#0050a7] focus:outline-none focus:ring-2 focus:ring-[#0050a7]/20"
+                  className="w-full rounded-xl border border-line-2 px-4 py-3 text-ink focus:border-[#0050a7] focus:outline-none focus:ring-2 focus:ring-[#0050a7]/20"
                   required
                 />
               </div>
@@ -528,14 +528,14 @@ export default function AdminPage() {
 
   // 管理画面
   return (
-    <div className="min-h-screen bg-gray-50 px-4 py-12">
+    <div className="min-h-screen bg-well px-4 py-12">
       <div className="mx-auto max-w-4xl">
         {/* ヘッダー */}
-        <div className="mb-8 rounded-3xl bg-white p-8 shadow-lg ring-1 ring-gray-200">
-          <h1 className="mb-2 text-3xl font-bold text-gray-900">
+        <div className="mb-8 rounded-3xl bg-panel p-8 shadow-lg ring-1 ring-line">
+          <h1 className="mb-2 text-3xl font-bold text-ink">
             ブログ管理
           </h1>
-          <p className="text-gray-600">
+          <p className="text-ink-2">
             記事の投稿・編集・削除が可能です。
           </p>
         </div>
@@ -547,7 +547,7 @@ export default function AdminPage() {
             className={`flex items-center gap-2 rounded-xl px-6 py-3 font-semibold transition ${
               activeTab === "new"
                 ? "bg-[#0050a7] text-white"
-                : "bg-white text-gray-700 hover:bg-gray-100"
+                : "bg-panel text-ink-2 hover:bg-panel-2"
             }`}
           >
             <Plus className="h-5 w-5" />
@@ -561,7 +561,7 @@ export default function AdminPage() {
             className={`flex items-center gap-2 rounded-xl px-6 py-3 font-semibold transition ${
               activeTab === "manage"
                 ? "bg-[#0050a7] text-white"
-                : "bg-white text-gray-700 hover:bg-gray-100"
+                : "bg-panel text-ink-2 hover:bg-panel-2"
             }`}
           >
             <List className="h-5 w-5" />
@@ -571,35 +571,35 @@ export default function AdminPage() {
 
         {/* 記事管理タブ */}
         {activeTab === "manage" && (
-          <div className="rounded-3xl bg-white p-8 shadow-lg ring-1 ring-gray-200">
-            <h2 className="mb-6 text-xl font-bold text-gray-900">記事一覧</h2>
+          <div className="rounded-3xl bg-panel p-8 shadow-lg ring-1 ring-line">
+            <h2 className="mb-6 text-xl font-bold text-ink">記事一覧</h2>
             {loadingPosts ? (
-              <p className="text-center text-gray-600">読み込み中...</p>
+              <p className="text-center text-ink-2">読み込み中...</p>
             ) : posts.length === 0 ? (
-              <p className="text-center text-gray-600">記事がありません</p>
+              <p className="text-center text-ink-2">記事がありません</p>
             ) : (
               <div className="space-y-4">
                 {posts.map((post) => (
                   <div
                     key={post.id}
-                    className="flex items-start justify-between gap-4 rounded-xl border border-gray-200 p-4 transition hover:bg-gray-50"
+                    className="flex items-start justify-between gap-4 rounded-xl border border-line p-4 transition hover:bg-panel-2"
                   >
                     <div className="flex-1">
                       <div className="mb-1 flex items-center gap-2">
                         <span className="rounded-full bg-[#0050a7] px-2 py-1 text-xs font-semibold text-white">
                           {post.category}
                         </span>
-                        <span className="text-xs text-gray-500">
+                        <span className="text-xs text-ink-3">
                           {post.date}
                         </span>
-                        <span className="text-xs text-gray-500">
+                        <span className="text-xs text-ink-3">
                           投稿者: {post.author}
                         </span>
                       </div>
-                      <h3 className="mb-1 text-lg font-bold text-gray-900">
+                      <h3 className="mb-1 text-lg font-bold text-ink">
                         {post.title}
                       </h3>
-                      <p className="text-sm text-gray-600">{post.excerpt}</p>
+                      <p className="text-sm text-ink-2">{post.excerpt}</p>
                     </div>
                     <div className="flex shrink-0 gap-2">
                       <button
@@ -636,7 +636,7 @@ export default function AdminPage() {
                   <button
                     type="button"
                     onClick={handleCancelEdit}
-                    className="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-blue-700 transition hover:bg-blue-100"
+                    className="rounded-lg bg-panel px-4 py-2 text-sm font-semibold text-blue-700 transition hover:bg-blue-100"
                   >
                     編集をキャンセル
                   </button>
@@ -645,13 +645,13 @@ export default function AdminPage() {
             )}
 
             {/* 基本情報 */}
-            <div className="rounded-3xl bg-white p-8 shadow-lg ring-1 ring-gray-200">
-              <h2 className="mb-6 text-xl font-bold text-gray-900">基本情報</h2>
+            <div className="rounded-3xl bg-panel p-8 shadow-lg ring-1 ring-line">
+              <h2 className="mb-6 text-xl font-bold text-ink">基本情報</h2>
               <div className="space-y-4">
                 <div>
                   <label
                     htmlFor="title"
-                    className="mb-2 block text-sm font-semibold text-gray-700"
+                    className="mb-2 block text-sm font-semibold text-ink-2"
                   >
                     タイトル <span className="text-red-500">*</span>
                   </label>
@@ -661,7 +661,7 @@ export default function AdminPage() {
                     name="title"
                     value={formData.title}
                     onChange={handleInputChange}
-                    className="w-full rounded-xl border border-gray-300 px-4 py-3 text-gray-900 focus:border-[#0050a7] focus:outline-none focus:ring-2 focus:ring-[#0050a7]/20"
+                    className="w-full rounded-xl border border-line-2 px-4 py-3 text-ink focus:border-[#0050a7] focus:outline-none focus:ring-2 focus:ring-[#0050a7]/20"
                     required
                   />
                 </div>
@@ -670,7 +670,7 @@ export default function AdminPage() {
                   <div>
                     <label
                       htmlFor="category"
-                      className="mb-2 block text-sm font-semibold text-gray-700"
+                      className="mb-2 block text-sm font-semibold text-ink-2"
                     >
                       カテゴリー <span className="text-red-500">*</span>
                     </label>
@@ -679,7 +679,7 @@ export default function AdminPage() {
                       name="category"
                       value={formData.category}
                       onChange={handleInputChange}
-                      className="w-full rounded-xl border border-gray-300 px-4 py-3 text-gray-900 focus:border-[#0050a7] focus:outline-none focus:ring-2 focus:ring-[#0050a7]/20"
+                      className="w-full rounded-xl border border-line-2 px-4 py-3 text-ink focus:border-[#0050a7] focus:outline-none focus:ring-2 focus:ring-[#0050a7]/20"
                       required
                     >
                       <option value="製作">製作</option>
@@ -692,7 +692,7 @@ export default function AdminPage() {
                   <div>
                     <label
                       htmlFor="author"
-                      className="mb-2 block text-sm font-semibold text-gray-700"
+                      className="mb-2 block text-sm font-semibold text-ink-2"
                     >
                       投稿者氏名 <span className="text-red-500">*</span>
                     </label>
@@ -703,7 +703,7 @@ export default function AdminPage() {
                       value={formData.author}
                       onChange={handleInputChange}
                       placeholder="例: 山田太郎"
-                      className="w-full rounded-xl border border-gray-300 px-4 py-3 text-gray-900 focus:border-[#0050a7] focus:outline-none focus:ring-2 focus:ring-[#0050a7]/20"
+                      className="w-full rounded-xl border border-line-2 px-4 py-3 text-ink focus:border-[#0050a7] focus:outline-none focus:ring-2 focus:ring-[#0050a7]/20"
                       required
                     />
                   </div>
@@ -712,7 +712,7 @@ export default function AdminPage() {
                 <div>
                   <label
                     htmlFor="excerpt"
-                    className="mb-2 block text-sm font-semibold text-gray-700"
+                    className="mb-2 block text-sm font-semibold text-ink-2"
                   >
                     概要（短い説明） <span className="text-red-500">*</span>
                   </label>
@@ -722,7 +722,7 @@ export default function AdminPage() {
                     value={formData.excerpt}
                     onChange={handleInputChange}
                     rows={2}
-                    className="w-full rounded-xl border border-gray-300 px-4 py-3 text-gray-900 focus:border-[#0050a7] focus:outline-none focus:ring-2 focus:ring-[#0050a7]/20"
+                    className="w-full rounded-xl border border-line-2 px-4 py-3 text-ink focus:border-[#0050a7] focus:outline-none focus:ring-2 focus:ring-[#0050a7]/20"
                     required
                   />
                 </div>
@@ -730,7 +730,7 @@ export default function AdminPage() {
                 <div>
                   <label
                     htmlFor="image"
-                    className="mb-2 block text-sm font-semibold text-gray-700"
+                    className="mb-2 block text-sm font-semibold text-ink-2"
                   >
                     画像（オプション）
                   </label>
@@ -740,10 +740,10 @@ export default function AdminPage() {
                       id="imageFile"
                       accept="image/*"
                       onChange={handleImageChange}
-                      className="w-full rounded-xl border border-gray-300 px-4 py-3 text-gray-900 focus:border-[#0050a7] focus:outline-none focus:ring-2 focus:ring-[#0050a7]/20"
+                      className="w-full rounded-xl border border-line-2 px-4 py-3 text-ink focus:border-[#0050a7] focus:outline-none focus:ring-2 focus:ring-[#0050a7]/20"
                     />
                     {imagePreview && (
-                      <div className="relative h-48 w-full overflow-hidden rounded-xl border border-gray-300">
+                      <div className="relative h-48 w-full overflow-hidden rounded-xl border border-line-2">
                         <img
                           src={imagePreview}
                           alt="プレビュー"
@@ -777,17 +777,17 @@ export default function AdminPage() {
             </div>
 
             {/* 本文 */}
-            <div className="rounded-3xl bg-white p-8 shadow-lg ring-1 ring-gray-200">
-              <h2 className="mb-6 text-xl font-bold text-gray-900">本文コンテンツ</h2>
-              <p className="mb-4 text-sm text-gray-600">
+            <div className="rounded-3xl bg-panel p-8 shadow-lg ring-1 ring-line">
+              <h2 className="mb-6 text-xl font-bold text-ink">本文コンテンツ</h2>
+              <p className="mb-4 text-sm text-ink-2">
                 テキストや画像を組み合わせて記事を作成できます
               </p>
               <div className="space-y-4">
                 {formData.body.map((item, index) => (
-                  <div key={index} className="rounded-xl border border-gray-300 p-4">
+                  <div key={index} className="rounded-xl border border-line-2 p-4">
                     <div className="mb-3 flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-semibold text-gray-700">
+                        <span className="text-sm font-semibold text-ink-2">
                           {item.type === "text" ? "📝 テキスト" : "🖼️ 画像"} {index + 1}
                         </span>
                       </div>
@@ -808,22 +808,22 @@ export default function AdminPage() {
                         onChange={(e) => updateBodyItem(index, "content", e.target.value)}
                         rows={3}
                         placeholder="本文を入力してください"
-                        className="w-full rounded-xl border border-gray-300 px-4 py-3 text-gray-900 focus:border-[#0050a7] focus:outline-none focus:ring-2 focus:ring-[#0050a7]/20"
+                        className="w-full rounded-xl border border-line-2 px-4 py-3 text-ink focus:border-[#0050a7] focus:outline-none focus:ring-2 focus:ring-[#0050a7]/20"
                       />
                     ) : (
                       <div className="space-y-3">
                         <div>
-                          <label className="mb-1 block text-xs font-semibold text-gray-700">
+                          <label className="mb-1 block text-xs font-semibold text-ink-2">
                             画像ファイル <span className="text-red-500">*</span>
                           </label>
                           <input
                             type="file"
                             accept="image/*"
                             onChange={(e) => handleBodyImageChange(index, e)}
-                            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-[#0050a7] focus:outline-none focus:ring-2 focus:ring-[#0050a7]/20"
+                            className="w-full rounded-lg border border-line-2 px-3 py-2 text-sm text-ink focus:border-[#0050a7] focus:outline-none focus:ring-2 focus:ring-[#0050a7]/20"
                           />
                           {bodyImagePreviews[index] && (
-                            <div className="mt-2 relative h-32 w-full overflow-hidden rounded-lg border border-gray-300">
+                            <div className="mt-2 relative h-32 w-full overflow-hidden rounded-lg border border-line-2">
                               <img
                                 src={bodyImagePreviews[index]}
                                 alt="プレビュー"
@@ -850,7 +850,7 @@ export default function AdminPage() {
                           )}
                         </div>
                         <div>
-                          <label className="mb-1 block text-xs font-semibold text-gray-700">
+                          <label className="mb-1 block text-xs font-semibold text-ink-2">
                             代替テキスト（alt）
                           </label>
                           <input
@@ -858,11 +858,11 @@ export default function AdminPage() {
                             value={item.alt || ""}
                             onChange={(e) => updateBodyItem(index, "alt", e.target.value)}
                             placeholder="画像の説明"
-                            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-[#0050a7] focus:outline-none focus:ring-2 focus:ring-[#0050a7]/20"
+                            className="w-full rounded-lg border border-line-2 px-3 py-2 text-sm text-ink focus:border-[#0050a7] focus:outline-none focus:ring-2 focus:ring-[#0050a7]/20"
                           />
                         </div>
                         <div>
-                          <label className="mb-1 block text-xs font-semibold text-gray-700">
+                          <label className="mb-1 block text-xs font-semibold text-ink-2">
                             キャプション
                           </label>
                           <input
@@ -870,7 +870,7 @@ export default function AdminPage() {
                             value={item.caption || ""}
                             onChange={(e) => updateBodyItem(index, "caption", e.target.value)}
                             placeholder="画像の下に表示されるキャプション"
-                            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-[#0050a7] focus:outline-none focus:ring-2 focus:ring-[#0050a7]/20"
+                            className="w-full rounded-lg border border-line-2 px-3 py-2 text-sm text-ink focus:border-[#0050a7] focus:outline-none focus:ring-2 focus:ring-[#0050a7]/20"
                           />
                         </div>
                       </div>
@@ -898,7 +898,7 @@ export default function AdminPage() {
             </div>
 
             {/* 投稿ボタン */}
-            <div className="rounded-3xl bg-white p-8 shadow-lg ring-1 ring-gray-200">
+            <div className="rounded-3xl bg-panel p-8 shadow-lg ring-1 ring-line">
               {submitStatus.message && (
                 <div
                   className={`mb-4 rounded-xl p-4 ${
@@ -930,11 +930,11 @@ export default function AdminPage() {
         {/* 削除確認ダイアログ */}
         {deletingPost && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 px-4">
-            <div className="w-full max-w-md rounded-3xl bg-white p-8 shadow-2xl">
-              <h2 className="mb-4 text-2xl font-bold text-gray-900">
+            <div className="w-full max-w-md rounded-3xl bg-panel p-8 shadow-2xl">
+              <h2 className="mb-4 text-2xl font-bold text-ink">
                 記事を削除しますか？
               </h2>
-              <p className="mb-2 text-gray-700">
+              <p className="mb-2 text-ink-2">
                 「{deletingPost.title}」を削除します。
               </p>
               <p className="mb-6 text-sm text-red-600">
@@ -950,7 +950,7 @@ export default function AdminPage() {
                   type="button"
                   onClick={() => { setDeletingPost(null); setDeleteError(""); }}
                   disabled={isDeleting}
-                  className="flex-1 rounded-xl bg-gray-200 px-4 py-3 font-semibold text-gray-700 transition hover:bg-gray-300 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex-1 rounded-xl bg-panel-2 px-4 py-3 font-semibold text-ink-2 transition hover:bg-line-2 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   キャンセル
                 </button>

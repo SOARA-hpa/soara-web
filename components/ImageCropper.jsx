@@ -68,7 +68,7 @@ export default function ImageCropper({ image, onComplete, onCancel }) {
           <div className="flex gap-3">
             <button
               onClick={onCancel}
-              className="flex-1 rounded-xl bg-gray-600 px-6 py-3 font-semibold text-white transition hover:bg-gray-700"
+              className="flex-1 rounded-xl bg-panel-2 px-6 py-3 font-semibold text-ink transition hover:bg-line-2"
             >
               キャンセル
             </button>

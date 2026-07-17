@@ -62,7 +62,7 @@ export default function NavBar() {
         >
           <div className="relative h-12 w-56 overflow-hidden">
             <Image
-              src="/logos/soara_logo_yoko_transparent.png"
+              src="/logos/soara_logo_yoko_black_transparent.png"
               alt="SOARA"
               fill
               className="object-cover object-center"
@@ -81,11 +81,11 @@ export default function NavBar() {
             type="button"
             onClick={toggleLanguage}
             aria-pressed={language === "en"}
-            className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white/80 px-3 py-1.5 text-xs font-semibold text-gray-700 shadow-sm transition hover:border-gray-300 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#369bff]"
+            className="inline-flex items-center gap-2 rounded-full border border-line bg-panel/80 px-3 py-1.5 text-xs font-semibold text-ink-2 shadow-sm transition hover:border-line-2 hover:bg-panel-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#369bff]"
           >
-            <span className={language === "jp" ? "text-[#0050a7]" : ""}>JP</span>
-            <span className="h-3 w-px bg-gray-200" aria-hidden />
-            <span className={language === "en" ? "text-[#0050a7]" : ""}>EN</span>
+            <span className={language === "jp" ? "text-hud" : ""}>JP</span>
+            <span className="h-3 w-px bg-line" aria-hidden />
+            <span className={language === "en" ? "text-hud" : ""}>EN</span>
           </button>
           <a
             href="/supporters"
@@ -99,7 +99,7 @@ export default function NavBar() {
         <motion.button
           initial={{ rotate: 0 }}
           animate={{ rotate: isOpen ? 180 : 0 }}
-          className="lg:hidden rounded-xl p-2 text-gray-700 hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#369bff]"
+          className="lg:hidden rounded-xl p-2 text-ink-2 hover:bg-panel-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#369bff]"
           onClick={() => setIsOpen(!isOpen)}
           aria-label="メニューを開閉"
           aria-expanded={isOpen}
@@ -120,7 +120,7 @@ export default function NavBar() {
               onClick={() => setIsOpen(false)}
             />
             <motion.nav
-              className="pointer-events-auto lg:hidden fixed inset-x-4 top-20 z-50 rounded-2xl bg-white p-6 shadow-2xl"
+              className="pointer-events-auto lg:hidden fixed inset-x-4 top-20 z-50 rounded-2xl border border-line bg-panel p-6 shadow-2xl"
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}

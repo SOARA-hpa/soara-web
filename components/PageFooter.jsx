@@ -9,7 +9,7 @@ const PageFooter = () => {
   const { language } = useLanguage();
   const L = (jp, en) => (language === "en" ? en : jp);
   return (
-    <footer className="mt-16 border-t border-gray-200 bg-white/90">
+    <footer className="mt-16 border-t border-line bg-panel/90">
       <div className="mx-auto flex w-full max-w-screen-xl flex-col gap-10 px-6 py-12 lg:px-8">
         <div
           className="relative overflow-hidden rounded-3xl px-6 py-8 text-white shadow-soara sm:px-10"
@@ -42,7 +42,7 @@ const PageFooter = () => {
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link
                 href="/supporters"
-                className="inline-flex items-center justify-center rounded-xl bg-white px-5 py-3 text-base font-semibold text-[#0050a7] shadow-lg shadow-black/5 transition hover:translate-y-[-1px] hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex items-center justify-center rounded-xl bg-panel px-5 py-3 text-base font-semibold text-sky shadow-lg shadow-black/5 transition hover:translate-y-[-1px] hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 {L("ご支援の詳細はこちらから", "See support options")}
               </Link>
@@ -59,7 +59,7 @@ const PageFooter = () => {
         <div className="grid gap-10 lg:grid-cols-[1.6fr_1fr_1fr]">
           <div className="space-y-3">
             <div className="flex items-center gap-3">
-              <div className="relative h-11 w-11 overflow-hidden rounded-2xl shadow-soara ring-1 ring-gray-200">
+              <div className="relative h-11 w-11 overflow-hidden rounded-2xl shadow-soara ring-1 ring-line">
                 <Image
                   src="/logos/soaralogo_sky_square.jpg"
                   alt="SOARA ロゴ"
@@ -69,10 +69,10 @@ const PageFooter = () => {
                 />
               </div>
               <div>
-                <p className="text-sm uppercase tracking-[0.2em] text-gray-500">
+                <p className="text-sm uppercase tracking-[0.2em] text-ink-3">
                   TEAM SOARA
                 </p>
-                <p className="text-lg font-semibold text-gray-900">
+                <p className="text-lg font-semibold text-ink">
                   {L(
                     "高校生有志鳥人間チーム　SOARA",
                     "SOARA — High School Human-Powered Aircraft Team"
@@ -80,7 +80,7 @@ const PageFooter = () => {
                 </p>
               </div>
             </div>
-            <p className="text-sm leading-relaxed text-gray-600">
+            <p className="text-sm leading-relaxed text-ink-2">
               {L(
                 "学校も国境も越えて集まった高校生チームが、鳥人間コンテストで200mの滑空に挑みます。",
                 "A cross-school, cross-border high school team aiming for a 200m glide at the Birdman Contest."
@@ -91,7 +91,7 @@ const PageFooter = () => {
                 href="https://x.com/soara_hpa"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-gray-200 text-gray-700 transition hover:-translate-y-0.5 hover:border-[#369bff] hover:text-[#0050a7]"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-line text-ink-2 transition hover:-translate-y-0.5 hover:border-[#369bff] hover:text-sky"
               >
                 <Image
                   src="/images/x_logo_w.png"
@@ -105,7 +105,7 @@ const PageFooter = () => {
                 href="https://instagram.com/soara.hpa"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-gray-200 text-gray-700 transition hover:-translate-y-0.5 hover:border-[#369bff] hover:text-[#0050a7]"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-line text-ink-2 transition hover:-translate-y-0.5 hover:border-[#369bff] hover:text-sky"
               >
                 <Image
                   src="/images/instagram_logo.png"
@@ -118,40 +118,40 @@ const PageFooter = () => {
           </div>
 
           <div>
-            <p className="text-sm font-semibold text-gray-900">
+            <p className="text-sm font-semibold text-ink">
               {L("サイト内リンク", "Navigate")}
             </p>
-            <div className="mt-4 grid gap-2 text-sm text-gray-600 sm:grid-cols-2">
-              <Link className="hover:text-[#0050a7]" href="/">
+            <div className="mt-4 grid gap-2 text-sm text-ink-2 sm:grid-cols-2">
+              <Link className="hover:text-sky" href="/">
                 {L("ホーム", "Home")}
               </Link>
-              <Link className="hover:text-[#0050a7]" href="/about">
+              <Link className="hover:text-sky" href="/about">
                 {L("私たちについて", "About")}
               </Link>
-              <Link className="hover:text-[#0050a7]" href="/members">
+              <Link className="hover:text-sky" href="/members">
                 {L("メンバー", "Members")}
               </Link>
-              <Link className="hover:text-[#0050a7]" href="/aircraft">
+              <Link className="hover:text-sky" href="/aircraft">
                 {L("機体", "Aircraft")}
               </Link>
-              <Link className="hover:text-[#0050a7]" href="/supporters">
+              <Link className="hover:text-sky" href="/supporters">
                 {L("サポーター", "Supporters")}
               </Link>
-              <Link className="hover:text-[#0050a7]" href="/blog">
+              <Link className="hover:text-sky" href="/blog">
                 {L("活動報告", "Blog")}
               </Link>
-              <Link className="hover:text-[#0050a7]" href="/birdman">
+              <Link className="hover:text-sky" href="/birdman">
                 {L("鳥人間コンテストとは", "Birdman Contest")}
               </Link>
-              <Link className="hover:text-[#0050a7]" href="/contacts">
+              <Link className="hover:text-sky" href="/contacts">
                 {L("お問い合わせ", "Contacts")}
               </Link>
             </div>
           </div>
 
           <div>
-            <p className="text-sm font-semibold text-gray-900">Contact</p>
-            <div className="mt-4 space-y-2 text-sm text-gray-600">
+            <p className="text-sm font-semibold text-ink">Contact</p>
+            <div className="mt-4 space-y-2 text-sm text-ink-2">
               <p>Mail: soara.hpa@gmail.com</p>
               <p>Base: Tokyo, Japan</p>
               <p>
@@ -164,13 +164,13 @@ const PageFooter = () => {
           </div>
         </div>
 
-        <div className="flex flex-col gap-2 border-t border-gray-200 pt-6 text-sm text-gray-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-2 border-t border-line pt-6 text-sm text-ink-3 sm:flex-row sm:items-center sm:justify-between">
           <p>© Soara 2025. All rights reserved.</p>
           <div className="flex gap-4">
-            <Link href="/about#mission-detail" className="hover:text-[#0050a7]">
+            <Link href="/about#mission-detail" className="hover:text-sky">
               {L("ミッション", "Mission")}
             </Link>
-            <Link href="/supporters" className="hover:text-[#0050a7]">
+            <Link href="/supporters" className="hover:text-sky">
               {L("サポートについて", "About support")}
             </Link>
           </div>

@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono, Noto_Sans_JP } from "next/font/google";
+import { Chakra_Petch, Geist, Geist_Mono, Noto_Sans_JP } from "next/font/google";
 import "./globals.css";
 import NavBar from "../components/NavBar";
 import { LanguageProvider } from "../contexts/LanguageContext";
@@ -18,6 +18,13 @@ const geistMono = Geist_Mono({
 const notoSansJP = Noto_Sans_JP({
   variable: "--font-noto-sans-jp",
   subsets: ["latin"],
+});
+
+// 見出し用ディスプレイフォント(計器風の欧文)
+const chakraPetch = Chakra_Petch({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
 });
 
 export const metadata = {
@@ -52,10 +59,10 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="ja" className="bg-gray-50">
+    <html lang="ja" className="bg-canvas">
       <head />
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${notoSansJP.variable} antialiased flex flex-col w-full min-h-screen items-stretch bg-gray-50 text-gray-800`}
+        className={`${geistSans.variable} ${geistMono.variable} ${notoSansJP.variable} ${chakraPetch.variable} antialiased flex flex-col w-full min-h-screen items-stretch bg-canvas text-ink-2`}
       >
         <LoadingGate />
         <LanguageProvider>

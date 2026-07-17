@@ -14,8 +14,8 @@ const IMAGE_PLACEHOLDER_PATH =
 
 function PlaceholderImg({ label }) {
   return (
-    <div className="flex aspect-[4/3] items-center justify-center bg-gray-100 lg:aspect-auto lg:min-h-[260px]">
-      <div className="space-y-2 text-center text-gray-400">
+    <div className="flex aspect-[4/3] items-center justify-center bg-panel-2 lg:aspect-auto lg:min-h-[260px]">
+      <div className="space-y-2 text-center text-ink-3">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           className="mx-auto h-10 w-10"
@@ -65,7 +65,7 @@ function WingStructureComparison({ L }) {
   };
 
   return (
-    <div className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-gray-200">
+    <div className="overflow-hidden rounded-2xl bg-panel shadow-sm ring-1 ring-line">
       <div
         className="relative h-full w-full min-h-[400px] cursor-col-resize select-none"
         onMouseMove={handleMouseMove}
@@ -123,15 +123,15 @@ function WingStructureComparison({ L }) {
 
         {/* スライダーライン */}
         <div
-          className="absolute top-0 bottom-0 w-1 bg-white shadow-lg cursor-col-resize z-10"
+          className="absolute top-0 bottom-0 w-1 bg-panel shadow-lg cursor-col-resize z-10"
           style={{ left: `${sliderPosition}%` }}
           onMouseDown={handleMouseDown}
           onTouchStart={handleMouseDown}
         >
           {/* スライダーハンドル */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center ring-2 ring-gray-200">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-panel rounded-full shadow-lg flex items-center justify-center ring-2 ring-line">
             <svg
-              className="w-5 h-5 text-gray-600"
+              className="w-5 h-5 text-ink-2"
               fill="none"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -145,15 +145,15 @@ function WingStructureComparison({ L }) {
         </div>
 
         {/* ラベル */}
-        <div className="absolute top-4 left-4 rounded-full bg-white/90 px-4 py-2 text-xs font-semibold text-gray-700 shadow-sm ring-1 ring-gray-200 pointer-events-none">
+        <div className="absolute top-4 left-4 rounded-full bg-panel/90 px-4 py-2 text-xs font-semibold text-ink-2 shadow-sm ring-1 ring-line pointer-events-none">
           {L("プランク・フィルムなし", "Frame only")}
         </div>
-        <div className="absolute top-4 right-4 rounded-full bg-white/90 px-4 py-2 text-xs font-semibold text-gray-700 shadow-sm ring-1 ring-gray-200 pointer-events-none">
+        <div className="absolute top-4 right-4 rounded-full bg-panel/90 px-4 py-2 text-xs font-semibold text-ink-2 shadow-sm ring-1 ring-line pointer-events-none">
           {L("外皮あり", "With skin")}
         </div>
 
         {/* 操作説明 */}
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-white/90 px-4 py-2 text-xs font-semibold text-gray-700 shadow-sm ring-1 ring-gray-200 pointer-events-none">
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-panel/90 px-4 py-2 text-xs font-semibold text-ink-2 shadow-sm ring-1 ring-line pointer-events-none">
           {L(
             "スライダーをドラッグして比較",
             "Drag slider to compare"
@@ -163,7 +163,7 @@ function WingStructureComparison({ L }) {
         {/* 将来：3Dモデルビューアー（実装時にコメント解除） */}
         {/* <Suspense
           fallback={
-            <div className="flex h-full w-full min-h-[400px] items-center justify-center text-gray-500">
+            <div className="flex h-full w-full min-h-[400px] items-center justify-center text-ink-3">
               {L("3Dモデルを読み込み中...", "Loading 3D Model...")}
             </div>
           }
@@ -415,23 +415,23 @@ export default function AircraftPage() {
         aria-hidden
       />
       <div className="mx-auto flex w-full max-w-screen-xl flex-col gap-14">
-        <header className="rounded-3xl bg-white/90 p-8 shadow-soara ring-1 ring-gray-200">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-500">
+        <header className="rounded-3xl bg-panel/90 p-8 shadow-soara ring-1 ring-line">
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-ink-3">
             Aircraft
           </p>
           <div className="mt-3 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="space-y-2">
-              <h1 className="text-4xl font-bold text-gray-900 sm:text-5xl">
+              <h1 className="text-4xl font-bold text-ink sm:text-5xl">
                 {L("機体設計の歩み", "Aircraft Design Journey")}
               </h1>
-              <p className="text-lg text-gray-600">
+              <p className="text-lg text-ink-2">
                 {L(
                   "プロトタイプから本番機へ。挑戦の度に学びを反映し、設計と製作の再現性を高めています。",
                   "From prototype to production. We apply lessons from each challenge to improve our design and manufacturing process."
                 )}
               </p>
             </div>
-            <div className="inline-flex rounded-xl bg-gray-50 p-1 ring-1 ring-gray-200">
+            <div className="inline-flex rounded-xl bg-well p-1 ring-1 ring-line">
               {["X1", "X2", "X3"].map((id) => (
                 <button
                   key={id}
@@ -439,7 +439,7 @@ export default function AircraftPage() {
                   className={`rounded-lg px-4 py-2 text-sm font-semibold transition ${
                     selected === id
                       ? "bg-gradient-to-r from-[#369bff] to-[#0050a7] text-white shadow-soara"
-                      : "text-gray-700 hover:text-gray-900"
+                      : "text-ink-2 hover:text-ink"
                   }`}
                   aria-pressed={selected === id}
                 >
@@ -448,7 +448,7 @@ export default function AircraftPage() {
               ))}
             </div>
           </div>
-          <div className="mt-6 grid gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-gray-200 lg:grid-cols-3">
+          <div className="mt-6 grid gap-4 rounded-2xl bg-panel p-5 shadow-sm ring-1 ring-line lg:grid-cols-3">
             {developmentStories.map((story) => (
               <div
                 key={story.id}
@@ -467,17 +467,17 @@ export default function AircraftPage() {
                 }}
                 className={`space-y-2 rounded-xl p-4 shadow-inner ring-2 transition ${
                   selected === story.id
-                    ? "bg-gradient-to-br from-[#e6f4ff] via-white to-[#f5f7fa] ring-[#369bff]"
-                    : "bg-gray-50 ring-gray-100 hover:bg-white"
+                    ? "bg-gradient-to-br from-sky/10 via-panel to-well ring-[#369bff]"
+                    : "bg-well ring-line hover:bg-panel-2"
                 }`}
               >
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ink-3">
                   {story.period}
                 </p>
-                <h3 className="text-xl font-semibold text-gray-900">
+                <h3 className="text-xl font-semibold text-ink">
                   {story.title}
                 </h3>
-                <p className="text-sm leading-relaxed text-gray-700">
+                <p className="text-sm leading-relaxed text-ink-2">
                   {story.body}
                 </p>
               </div>
@@ -486,18 +486,18 @@ export default function AircraftPage() {
         </header>
 
         <section className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-          <div className="overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-2xl">
-            <div className="relative h-[360px] w-full bg-gray-50 sm:h-[420px]">
+          <div className="overflow-hidden rounded-3xl border border-line bg-panel shadow-2xl">
+            <div className="relative h-[360px] w-full bg-well sm:h-[420px]">
               <Suspense
                 fallback={
-                  <div className="flex h-full w-full items-center justify-center text-gray-500">
+                  <div className="flex h-full w-full items-center justify-center text-ink-3">
                     Loading 3D Model...
                   </div>
                 }
               >
                 <AircraftModel3D aircraft={selected} />
               </Suspense>
-              <div className="absolute bottom-4 left-4 rounded-full bg-white/90 px-4 py-2 text-sm font-semibold text-gray-700 shadow-sm ring-1 ring-gray-200">
+              <div className="absolute bottom-4 left-4 rounded-full bg-panel/90 px-4 py-2 text-sm font-semibold text-ink-2 shadow-sm ring-1 ring-line">
                 {L(
                   "マウスドラッグ：回転 / スクロール：拡大縮小",
                   "Drag: Rotate / Scroll: Zoom"
@@ -507,35 +507,35 @@ export default function AircraftPage() {
           </div>
 
           <div
-            className={`space-y-4 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-gray-200 overflow-hidden transition-all duration-300 ${
+            className={`space-y-4 rounded-3xl bg-panel p-6 shadow-sm ring-1 ring-line overflow-hidden transition-all duration-300 ${
               openSpecs ? "max-h-[1200px]" : "max-h-[520px]"
             } lg:min-h-[420px]`}
           >
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-500">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-ink-3">
               {aircraft.status}
             </p>
-            <h2 className="text-3xl font-bold text-gray-900">
+            <h2 className="text-3xl font-bold text-ink">
               SOARA-{selected}
             </h2>
-            <p className="text-base text-gray-700">{aircraft.note}</p>
+            <p className="text-base text-ink-2">{aircraft.note}</p>
             {specs.length > 0 ? (
-              <div className="grid gap-3 rounded-2xl bg-gray-50 p-4">
+              <div className="grid gap-3 rounded-2xl bg-well p-4">
                 {visibleSpecs.map((spec) => (
                   <div
                     key={spec.label}
-                    className="flex items-center justify-between rounded-xl bg-white px-4 py-3 shadow-sm ring-1 ring-gray-200"
+                    className="flex items-center justify-between rounded-xl bg-panel px-4 py-3 shadow-sm ring-1 ring-line"
                   >
-                    <span className="text-sm font-semibold text-gray-600">
+                    <span className="text-sm font-semibold text-ink-2">
                       {spec.label}
                     </span>
-                    <span className="text-base font-bold text-gray-900">
+                    <span className="text-base font-bold text-ink">
                       {spec.value}
                     </span>
                   </div>
                 ))}
               </div>
             ) : (
-              <div className="rounded-2xl bg-gray-50 p-4 text-sm text-gray-600">
+              <div className="rounded-2xl bg-well p-4 text-sm text-ink-2">
                 {L(
                   "詳細設計は公開準備中です。進捗はSNSとブログで随時お知らせします。",
                   "Detailed specs are being prepared. Updates will be shared on our SNS and blog."
@@ -545,17 +545,17 @@ export default function AircraftPage() {
             {openSpecs &&
               aircraft.materials &&
               aircraft.materials.length > 0 && (
-                <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-gray-200">
-                  <p className="text-sm font-semibold text-gray-700">
+                <div className="rounded-2xl bg-panel p-4 shadow-sm ring-1 ring-line">
+                  <p className="text-sm font-semibold text-ink-2">
                     {L("主要材料", "Key Materials")}
                   </p>
                   <div className="mt-3 grid gap-2">
                     {aircraft.materials.map((mat) => (
                       <div
                         key={mat.label}
-                        className="flex items-center justify-between rounded-lg bg-gray-50 px-3 py-2 text-sm text-gray-800 ring-1 ring-gray-100"
+                        className="flex items-center justify-between rounded-lg bg-well px-3 py-2 text-sm text-ink ring-1 ring-line"
                       >
-                        <span className="font-semibold text-gray-600">
+                        <span className="font-semibold text-ink-2">
                           {mat.label}
                         </span>
                         <span>{mat.value}</span>
@@ -569,7 +569,7 @@ export default function AircraftPage() {
               <button
                 type="button"
                 onClick={() => setOpenSpecs((v) => !v)}
-                className="inline-flex items-center gap-2 rounded-lg bg-gray-100 px-4 py-2 text-sm font-semibold text-gray-800 transition hover:bg-gray-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#369bff]"
+                className="inline-flex items-center gap-2 rounded-lg bg-panel-2 px-4 py-2 text-sm font-semibold text-ink transition hover:bg-panel-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#369bff]"
                 aria-expanded={openSpecs}
               >
                 {openSpecs
@@ -584,10 +584,10 @@ export default function AircraftPage() {
         {/* ── 機体構造の解説 ── */}
         <section className="space-y-10">
           <div className="space-y-3">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-500">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-ink-3">
               Structure
             </p>
-            <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl">
+            <h2 className="text-3xl font-bold text-ink sm:text-4xl">
               {L(
                 "翼構造を知る",
                 "Understanding Wing Structure"
@@ -599,17 +599,17 @@ export default function AircraftPage() {
           <div className="grid gap-8 lg:grid-cols-2">
             {/* 左半分：テキスト説明 */}
             <div className="space-y-6">
-              <div className="rounded-2xl bg-gradient-to-br from-[#e6f4ff] via-white to-[#f5f7fa] p-6 shadow-sm ring-1 ring-gray-200">
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#369bff]/10 px-3 py-1 text-xs font-semibold text-[#0050a7]">
+              <div className="rounded-2xl bg-gradient-to-br from-sky/10 via-panel to-well p-6 shadow-sm ring-1 ring-line">
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#369bff]/10 px-3 py-1 text-xs font-semibold text-sky">
                   Primary Structure
                 </span>
-                <h3 className="mt-3 text-xl font-semibold text-gray-900">
+                <h3 className="mt-3 text-xl font-semibold text-ink">
                   {L(
                     "一次構造 ― 揚力を支える骨格",
                     "Primary Structure — The Load-bearing Skeleton"
                   )}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-gray-700">
+                <p className="mt-2 text-sm leading-relaxed text-ink-2">
                   {L(
                     "主桁（CFRPパイプ）とかんざし（桁どうしを接合する内部パーツ）から成り、パイロットと機体自身の全重量を支えながら、飛行中に翼にかかる荷重を受け止めています。",
                     "Composed of the main spar (CFRP pipe) and kanzashi (internal joints connecting spars), this structure supports the full weight of the pilot and the aircraft while bearing the aerodynamic loads during flight."
@@ -617,17 +617,17 @@ export default function AircraftPage() {
                 </p>
               </div>
 
-              <div className="rounded-2xl bg-gray-50 p-6 shadow-sm ring-1 ring-gray-200">
-                <span className="inline-flex items-center gap-1 rounded-full bg-gray-200 px-3 py-1 text-xs font-semibold text-gray-700">
+              <div className="rounded-2xl bg-well p-6 shadow-sm ring-1 ring-line">
+                <span className="inline-flex items-center gap-1 rounded-full bg-panel-2 px-3 py-1 text-xs font-semibold text-ink-2">
                   Secondary Structure
                 </span>
-                <h3 className="mt-3 text-xl font-semibold text-gray-900">
+                <h3 className="mt-3 text-xl font-semibold text-ink">
                   {L(
                     "二次構造 ― 翼型を形づくる外装",
                     "Secondary Structure — Airfoil-shaping Skin"
                   )}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-gray-700">
+                <p className="mt-2 text-sm leading-relaxed text-ink-2">
                   {L(
                     "リブ・ストリンガー・プランク・後縁材・リブキャップ・フィルムといった部材で構成されており、翼の断面形状（翼型 GOE647）を正確に維持しながら、層流を保って抗力を抑える働きをしています。",
                     "Composed of ribs, stringers, planks, trailing-edge members, rib caps, and film, this structure accurately maintains the airfoil cross-section (GOE647) while preserving laminar flow and reducing drag."
@@ -642,14 +642,14 @@ export default function AircraftPage() {
 
           {/* 構造パーツ詳細 */}
           <div className="space-y-6">
-            <h3 className="text-2xl font-bold text-gray-900">
+            <h3 className="text-2xl font-bold text-ink">
               {L("各パーツの役割", "Role of Each Part")}
             </h3>
 
             {/* ── 主桁 (CFRP) ── */}
-            <div className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-gray-200">
+            <div className="overflow-hidden rounded-2xl bg-panel shadow-sm ring-1 ring-line">
               <div className="grid lg:grid-cols-[1fr_1.2fr]">
-                <div className="relative aspect-[3/2] lg:aspect-auto lg:min-h-[360px] bg-gray-50">
+                <div className="relative aspect-[3/2] lg:aspect-auto lg:min-h-[360px] bg-well">
                   <img
                     src="/images/structure/cfrp_3.png"
                     alt={L(
@@ -660,35 +660,35 @@ export default function AircraftPage() {
                   />
                 </div>
                 <div className="flex flex-col justify-center p-6 lg:p-8">
-                  <span className="inline-flex w-fit items-center gap-1 rounded-full bg-[#369bff]/10 px-3 py-1 text-xs font-semibold text-[#0050a7]">
+                  <span className="inline-flex w-fit items-center gap-1 rounded-full bg-[#369bff]/10 px-3 py-1 text-xs font-semibold text-sky">
                     {L("一次構造", "Primary")}
                   </span>
-                  <h4 className="mt-3 text-xl font-semibold text-gray-900">
+                  <h4 className="mt-3 text-xl font-semibold text-ink">
                     {L(
                       "主桁 ― CFRP パイプ",
                       "Main Spar — CFRP Pipe"
                     )}
                   </h4>
-                  <p className="mt-2 text-sm leading-relaxed text-gray-700">
+                  <p className="mt-2 text-sm leading-relaxed text-ink-2">
                     {L(
                       "写真中央の3人で抱えている炭素繊維強化プラスチック（CFRP）製のパイプで、いわば翼の背骨にあたる最も重要な部材です。SOARAでは0-1-3-4-5-6番の左右合わせて計11本の桁を使って翼幅18.8mを構成しており、東京理科大学の鳥人間サークル鳥科さまを通じて、有限会社スリーホープ製のものを購入しました。",
                       "Made of carbon-fiber-reinforced plastic (CFRP), this is the most critical structural member — essentially the backbone of the wing. SOARA uses eleven spars (Nos. 0-1-3-4-5-6) to span 18.8 m, purchased through TORICA, the Birdman club at Tokyo University of Science, and manufactured by Three Hope Co., Ltd."
                     )}
                   </p>
                   <div className="mt-4 grid grid-cols-2 gap-2">
-                    <div className="rounded-lg bg-gray-50 px-3 py-2 text-sm ring-1 ring-gray-100">
-                      <span className="block text-xs font-semibold text-gray-500">
+                    <div className="rounded-lg bg-well px-3 py-2 text-sm ring-1 ring-line">
+                      <span className="block text-xs font-semibold text-ink-3">
                         {L("材料", "Material")}
                       </span>
-                      <span className="font-medium text-gray-800">
+                      <span className="font-medium text-ink">
                         P3252S-12 / HRX350G125S
                       </span>
                     </div>
-                    <div className="rounded-lg bg-gray-50 px-3 py-2 text-sm ring-1 ring-gray-100">
-                      <span className="block text-xs font-semibold text-gray-500">
+                    <div className="rounded-lg bg-well px-3 py-2 text-sm ring-1 ring-line">
+                      <span className="block text-xs font-semibold text-ink-3">
                         {L("本数", "Count")}
                       </span>
-                      <span className="font-medium text-gray-800">
+                      <span className="font-medium text-ink">
                         {L(
                           "11 本（2番桁は不使用）",
                           "11 pipes (No. 2 not used)"
@@ -701,29 +701,29 @@ export default function AircraftPage() {
             </div>
 
             {/* ── かんざし ── */}
-            <div className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-gray-200">
+            <div className="overflow-hidden rounded-2xl bg-panel shadow-sm ring-1 ring-line">
               <div className="grid lg:grid-cols-[1.2fr_1fr]">
                 <div className="flex flex-col justify-center p-6 lg:p-8">
-                  <span className="inline-flex w-fit items-center gap-1 rounded-full bg-[#369bff]/10 px-3 py-1 text-xs font-semibold text-[#0050a7]">
+                  <span className="inline-flex w-fit items-center gap-1 rounded-full bg-[#369bff]/10 px-3 py-1 text-xs font-semibold text-sky">
                     {L("一次構造", "Primary")}
                   </span>
-                  <h4 className="mt-3 text-xl font-semibold text-gray-900">
+                  <h4 className="mt-3 text-xl font-semibold text-ink">
                     {L(
                       "かんざし ― 桁接合パーツ",
                       "Kanzashi — Spar Joint"
                     )}
                   </h4>
-                  <p className="mt-2 text-sm leading-relaxed text-gray-700">
+                  <p className="mt-2 text-sm leading-relaxed text-ink-2">
                     {L(
                       "隣り合う桁の内側に差し込んで接合するための円筒状のパーツです。SOARAでは2番桁を抜いた構成にしているため、1番桁と3番桁を繋ぐかんざしを新たに製作しました。鳥科さまのかんざしをベースに、その上から3mmヒノキ棒を巻いたうえでガラス繊維を1層積層してエポキシ樹脂で固めています。",
                       "A cylindrical part inserted inside adjacent spars to join them together. Since SOARA omits spar No. 2, we fabricated a new kanzashi to connect spars No. 1 and No. 3. Starting from a TORICA kanzashi, we laminated 3 mm of glass fiber on top and cured it with epoxy resin."
                     )}
                   </p>
-                  <div className="mt-4 rounded-lg bg-gray-50 px-3 py-2 text-sm ring-1 ring-gray-100">
-                    <span className="block text-xs font-semibold text-gray-500">
+                  <div className="mt-4 rounded-lg bg-well px-3 py-2 text-sm ring-1 ring-line">
+                    <span className="block text-xs font-semibold text-ink-3">
                       {L("材料", "Material")}
                     </span>
-                    <span className="font-medium text-gray-800">
+                    <span className="font-medium text-ink">
                       {L(
                         "GFRP（ガラス繊維 + エポキシ樹脂）",
                         "GFRP (Glass fiber + Epoxy resin)"
@@ -731,7 +731,7 @@ export default function AircraftPage() {
                     </span>
                   </div>
                 </div>
-                <div className="relative aspect-[3/2] lg:aspect-auto lg:min-h-[360px] bg-gray-50">
+                <div className="relative aspect-[3/2] lg:aspect-auto lg:min-h-[360px] bg-well">
                   <img
                     src="/images/structure/kanzashi.png"
                     alt={L("かんざし写真", "Kanzashi photo")}
@@ -742,9 +742,9 @@ export default function AircraftPage() {
             </div>
 
             {/* ── リブ ── */}
-            <div className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-gray-200">
+            <div className="overflow-hidden rounded-2xl bg-panel shadow-sm ring-1 ring-line">
               <div className="grid lg:grid-cols-[1fr_1.2fr]">
-                <div className="relative aspect-[3/2] lg:aspect-auto lg:min-h-[360px] bg-gray-50">
+                <div className="relative aspect-[3/2] lg:aspect-auto lg:min-h-[360px] bg-well">
                   <img
                     src="/images/structure/ribs.png"
                     alt={L(
@@ -755,38 +755,38 @@ export default function AircraftPage() {
                   />
                 </div>
                 <div className="flex flex-col justify-center p-6 lg:p-8">
-                  <span className="inline-flex w-fit items-center gap-1 rounded-full bg-gray-200 px-3 py-1 text-xs font-semibold text-gray-700">
+                  <span className="inline-flex w-fit items-center gap-1 rounded-full bg-panel-2 px-3 py-1 text-xs font-semibold text-ink-2">
                     {L("二次構造", "Secondary")}
                   </span>
-                  <h4 className="mt-3 text-xl font-semibold text-gray-900">
+                  <h4 className="mt-3 text-xl font-semibold text-ink">
                     {L(
                       "リブ ― 翼の断面形状を保つ",
                       "Rib — Maintaining the Airfoil Shape"
                     )}
                   </h4>
-                  <p className="mt-2 text-sm leading-relaxed text-gray-700">
+                  <p className="mt-2 text-sm leading-relaxed text-ink-2">
                     {L(
                       "翼型GOE647の断面形状を維持するための骨組みで、翼の「肋骨」のような存在です。10mm厚のスタイロフォームを重力式スライサーでスライスし、MDFレーザーカット製のマスターに沿って電熱線で切り出しています。翼弦1.4mの矩形翼なので全リブが同じ形状になり、製作を大幅に効率化できました。",
                       "These are the framework that maintains the GOE647 airfoil cross-section — essentially the \"ribs\" of the wing. We slice 10 mm Styrofoam with a gravity slicer and cut them with a hot wire along an MDF laser-cut master template. Since the wing is rectangular with a 1.4 m chord, all ribs share the same shape, which greatly streamlined production."
                     )}
                   </p>
                   <div className="mt-4 grid grid-cols-2 gap-2">
-                    <div className="rounded-lg bg-gray-50 px-3 py-2 text-sm ring-1 ring-gray-100">
-                      <span className="block text-xs font-semibold text-gray-500">
+                    <div className="rounded-lg bg-well px-3 py-2 text-sm ring-1 ring-line">
+                      <span className="block text-xs font-semibold text-ink-3">
                         {L("材料", "Material")}
                       </span>
-                      <span className="font-medium text-gray-800">
+                      <span className="font-medium text-ink">
                         {L(
                           "10mm スタイロフォーム",
                           "10 mm Styrofoam"
                         )}
                       </span>
                     </div>
-                    <div className="rounded-lg bg-gray-50 px-3 py-2 text-sm ring-1 ring-gray-100">
-                      <span className="block text-xs font-semibold text-gray-500">
+                    <div className="rounded-lg bg-well px-3 py-2 text-sm ring-1 ring-line">
+                      <span className="block text-xs font-semibold text-ink-3">
                         {L("材料（マスター）", "Material (Master)")}
                       </span>
-                      <span className="font-medium text-gray-800">
+                      <span className="font-medium text-ink">
                         {L(
                           "MDF レーザーカット",
                           "MDF laser-cut"
@@ -799,29 +799,29 @@ export default function AircraftPage() {
             </div>
 
             {/* ── ストリンガー ── */}
-            <div className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-gray-200">
+            <div className="overflow-hidden rounded-2xl bg-panel shadow-sm ring-1 ring-line">
               <div className="grid lg:grid-cols-[1.2fr_1fr]">
                 <div className="flex flex-col justify-center p-6 lg:p-8">
-                  <span className="inline-flex w-fit items-center gap-1 rounded-full bg-gray-200 px-3 py-1 text-xs font-semibold text-gray-700">
+                  <span className="inline-flex w-fit items-center gap-1 rounded-full bg-panel-2 px-3 py-1 text-xs font-semibold text-ink-2">
                     {L("二次構造", "Secondary")}
                   </span>
-                  <h4 className="mt-3 text-xl font-semibold text-gray-900">
+                  <h4 className="mt-3 text-xl font-semibold text-ink">
                     {L(
                       "ストリンガー ― 外皮の凹みを防ぐ",
                       "Stringer — Preventing Skin Dents"
                     )}
                   </h4>
-                  <p className="mt-2 text-sm leading-relaxed text-gray-700">
+                  <p className="mt-2 text-sm leading-relaxed text-ink-2">
                     {L(
                       "リブとリブの間でフィルム（外皮）が凹んでしまうのを防ぐための縦通材です。3×5mmのヒノキ角材を、断面の長辺（5mm）が翼表面に対して垂直に立つように配置して曲げ剛性を高めています。圧力のかかるプランク端に配置し、強度を補っています。",
                       "A longitudinal member that prevents the film (skin) from sagging between ribs. We orient 3×5 mm Japanese cypress strips with the long side (5 mm) perpendicular to the wing surface to maximize bending stiffness. They stop 30 mm short of the plank edge to ensure a smooth transition to the film."
                     )}
                   </p>
-                  <div className="mt-4 rounded-lg bg-gray-50 px-3 py-2 text-sm ring-1 ring-gray-100">
-                    <span className="block text-xs font-semibold text-gray-500">
+                  <div className="mt-4 rounded-lg bg-well px-3 py-2 text-sm ring-1 ring-line">
+                    <span className="block text-xs font-semibold text-ink-3">
                       {L("材料", "Material")}
                     </span>
-                    <span className="font-medium text-gray-800">
+                    <span className="font-medium text-ink">
                       {L(
                         "3×5mm ヒノキ角材",
                         "3×5 mm Japanese cypress"
@@ -829,7 +829,7 @@ export default function AircraftPage() {
                     </span>
                   </div>
                 </div>
-                <div className="relative aspect-[3/2] lg:aspect-auto lg:min-h-[360px] bg-gray-50">
+                <div className="relative aspect-[3/2] lg:aspect-auto lg:min-h-[360px] bg-well">
                   <img
                     src="/images/structure/stringers.JPG"
                     alt={L("ストリンガー写真", "Stringer photo")}
@@ -840,9 +840,9 @@ export default function AircraftPage() {
             </div>
 
             {/* ── プランク ── */}
-            <div className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-gray-200">
+            <div className="overflow-hidden rounded-2xl bg-panel shadow-sm ring-1 ring-line">
               <div className="grid lg:grid-cols-[1fr_1.2fr]">
-                <div className="relative aspect-[3/2] lg:aspect-auto lg:min-h-[360px] bg-gray-50">
+                <div className="relative aspect-[3/2] lg:aspect-auto lg:min-h-[360px] bg-well">
                   <img
                     src="/images/structure/plank.png"
                     alt={L(
@@ -853,26 +853,26 @@ export default function AircraftPage() {
                   />
                 </div>
                 <div className="flex flex-col justify-center p-6 lg:p-8">
-                  <span className="inline-flex w-fit items-center gap-1 rounded-full bg-gray-200 px-3 py-1 text-xs font-semibold text-gray-700">
+                  <span className="inline-flex w-fit items-center gap-1 rounded-full bg-panel-2 px-3 py-1 text-xs font-semibold text-ink-2">
                     {L("二次構造", "Secondary")}
                   </span>
-                  <h4 className="mt-3 text-xl font-semibold text-gray-900">
+                  <h4 className="mt-3 text-xl font-semibold text-ink">
                     {L(
                       "プランク ― 前縁の形状を守る",
                       "Plank — Preserving Leading-edge Shape"
                     )}
                   </h4>
-                  <p className="mt-2 text-sm leading-relaxed text-gray-700">
+                  <p className="mt-2 text-sm leading-relaxed text-ink-2">
                     {L(
                       "翼の前縁を覆って、正確な曲面形状を保つことで層流を維持するパーツです。前縁は空気が最初に触れる部分なので、ここの精度が揚力と抗力にそのまま影響します。SOARAでは軽量で加工しやすいスチレンペーパーを採用しました。",
                       "This part covers the leading edge of the wing and maintains an accurate curved shape to preserve laminar flow. Since the leading edge is the first point of contact with the air, its precision directly affects lift and drag. SOARA chose lightweight, easy-to-process styrene paper."
                     )}
                   </p>
-                  <div className="mt-4 rounded-lg bg-gray-50 px-3 py-2 text-sm ring-1 ring-gray-100">
-                    <span className="block text-xs font-semibold text-gray-500">
+                  <div className="mt-4 rounded-lg bg-well px-3 py-2 text-sm ring-1 ring-line">
+                    <span className="block text-xs font-semibold text-ink-3">
                       {L("材料", "Material")}
                     </span>
-                    <span className="font-medium text-gray-800">
+                    <span className="font-medium text-ink">
                       {L(
                         "2mm 厚スチレンペーパー",
                         "2 mm styrene paper"
@@ -884,29 +884,29 @@ export default function AircraftPage() {
             </div>
 
             {/* ── リブキャップ ── */}
-            <div className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-gray-200">
+            <div className="overflow-hidden rounded-2xl bg-panel shadow-sm ring-1 ring-line">
               <div className="grid lg:grid-cols-[1.2fr_1fr]">
                 <div className="flex flex-col justify-center p-6 lg:p-8">
-                  <span className="inline-flex w-fit items-center gap-1 rounded-full bg-gray-200 px-3 py-1 text-xs font-semibold text-gray-700">
+                  <span className="inline-flex w-fit items-center gap-1 rounded-full bg-panel-2 px-3 py-1 text-xs font-semibold text-ink-2">
                     {L("二次構造", "Secondary")}
                   </span>
-                  <h4 className="mt-3 text-xl font-semibold text-gray-900">
+                  <h4 className="mt-3 text-xl font-semibold text-ink">
                     {L(
                       "リブキャップ ― リブの縁を補強",
                       "Rib Cap — Reinforcing Rib Edges"
                     )}
                   </h4>
-                  <p className="mt-2 text-sm leading-relaxed text-gray-700">
+                  <p className="mt-2 text-sm leading-relaxed text-ink-2">
                     {L(
                       "リブの上下縁に貼り付けて、フィルムの張力からリブを守るための補強材です。一般的にはバルサ材が使われますが、SOARAでは20mm幅で精度を出しやすいヒノキ材を採用しています。後縁付近では後縁材との段差が生まれないよう、先に後縁材を貼ってからリブキャップを直交させて接合しています。",
                       "A reinforcement bonded to the upper and lower edges of each rib to protect it from film tension. While balsa is commonly used, SOARA chose Japanese cypress for its ease of achieving precision at 20 mm width. Near the trailing edge, the trailing-edge member is applied first, and then the rib cap is joined perpendicularly to avoid any step."
                     )}
                   </p>
-                  <div className="mt-4 rounded-lg bg-gray-50 px-3 py-2 text-sm ring-1 ring-gray-100">
-                    <span className="block text-xs font-semibold text-gray-500">
+                  <div className="mt-4 rounded-lg bg-well px-3 py-2 text-sm ring-1 ring-line">
+                    <span className="block text-xs font-semibold text-ink-3">
                       {L("材料", "Material")}
                     </span>
-                    <span className="font-medium text-gray-800">
+                    <span className="font-medium text-ink">
                       {L(
                         "ヒノキ材（20mm 幅）",
                         "Japanese cypress (20 mm width)"
@@ -914,7 +914,7 @@ export default function AircraftPage() {
                     </span>
                   </div>
                 </div>
-                <div className="relative aspect-[3/2] lg:aspect-auto lg:min-h-[360px] bg-gray-50">
+                <div className="relative aspect-[3/2] lg:aspect-auto lg:min-h-[360px] bg-well">
                   <img
                     src="/images/structure/ribcaps.JPG"
                     alt={L("リブキャップ写真", "Rib cap photo")}
@@ -925,9 +925,9 @@ export default function AircraftPage() {
             </div>
 
             {/* ── 後縁材 ── */}
-            <div className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-gray-200">
+            <div className="overflow-hidden rounded-2xl bg-panel shadow-sm ring-1 ring-line">
               <div className="grid lg:grid-cols-[1fr_1.2fr]">
-                <div className="relative aspect-[3/2] lg:aspect-auto lg:min-h-[360px] bg-gray-50">
+                <div className="relative aspect-[3/2] lg:aspect-auto lg:min-h-[360px] bg-well">
                   <img
                     src="/images/structure/trailingedge.png"
                     alt={L("後縁材写真", "Trailing-edge member photo")}
@@ -935,26 +935,26 @@ export default function AircraftPage() {
                   />
                 </div>
                 <div className="flex flex-col justify-center p-6 lg:p-8">
-                  <span className="inline-flex w-fit items-center gap-1 rounded-full bg-gray-200 px-3 py-1 text-xs font-semibold text-gray-700">
+                  <span className="inline-flex w-fit items-center gap-1 rounded-full bg-panel-2 px-3 py-1 text-xs font-semibold text-ink-2">
                     {L("二次構造", "Secondary")}
                   </span>
-                  <h4 className="mt-3 text-xl font-semibold text-gray-900">
+                  <h4 className="mt-3 text-xl font-semibold text-ink">
                     {L(
                       "後縁材 ― 翼の最後尾を鋭く",
                       "Trailing-edge Member — A Sharp Wing Tail"
                     )}
                   </h4>
-                  <p className="mt-2 text-sm leading-relaxed text-gray-700">
+                  <p className="mt-2 text-sm leading-relaxed text-ink-2">
                     {L(
                       "翼の最後尾を鋭く仕上げて、空気の流れをきれいに切ることで抗力を減らすパーツです。SOARAではヒノキとスタイロフォームを組み合わせた複合構造を採用しました。リブの後縁20mmを上下から1mm厚のヒノキで挟み、リブ間には斜めにスライスしたスタイロを挿入しています。（写真は試作なのでヒノキのみです）",
                       "This part sharpens the trailing edge of the wing so that the airflow separates cleanly, reducing drag. SOARA uses a composite of Japanese cypress and Styrofoam — the last 20 mm of each rib is sandwiched between 1 mm cypress sheets, and diagonally sliced Styrofoam is inserted between the ribs."
                     )}
                   </p>
-                  <div className="mt-4 rounded-lg bg-gray-50 px-3 py-2 text-sm ring-1 ring-gray-100">
-                    <span className="block text-xs font-semibold text-gray-500">
+                  <div className="mt-4 rounded-lg bg-well px-3 py-2 text-sm ring-1 ring-line">
+                    <span className="block text-xs font-semibold text-ink-3">
                       {L("材料", "Material")}
                     </span>
-                    <span className="font-medium text-gray-800">
+                    <span className="font-medium text-ink">
                       {L(
                         "1mm ヒノキ + スタイロフォーム",
                         "1 mm Japanese cypress + Styrofoam"

@@ -22,10 +22,10 @@ export const translations = {
     brand: 'SOARA',
     nav: {
       home: 'ホーム',
-      about: 'について',
+      about: 'チーム紹介',
       supporters: 'サポーター', 
       blog: '活動報告',
-      birdman: '鳥人間',
+      birdman: '鳥人間とは',
       aircraft: '機体',
       members: 'メンバー',
       contacts: 'お問い合わせ'

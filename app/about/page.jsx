@@ -228,7 +228,7 @@ export default function AboutPage() {
                     <div className="space-y-3">
                       <a
                         href="#mission-detail"
-                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-base font-semibold text-[#0050a7] shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-panel px-5 py-3 text-base font-semibold text-sky shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                       >
                         {L("もっと詳しく", "Learn more")}
                         <span aria-hidden>→</span>
@@ -249,14 +249,14 @@ export default function AboutPage() {
 
         <section className="space-y-8">
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.85fr)]">
-            <div className="rounded-[32px] border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-500">
+            <div className="rounded-[32px] border border-line bg-panel p-6 shadow-sm sm:p-8">
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-ink-3">
                 {L("About Our Name", "About Our Name")}
               </p>
-              <h3 className="mt-3 text-2xl font-bold leading-tight text-gray-900 sm:text-3xl">
+              <h3 className="mt-3 text-2xl font-bold leading-tight text-ink sm:text-3xl">
                 {L("SOARAという名前", contentData.home.aboutName.title)}
               </h3>
-              <p className="mt-4 whitespace-pre-line text-base leading-8 text-gray-700 sm:text-lg">
+              <p className="mt-4 whitespace-pre-line text-base leading-8 text-ink-2 sm:text-lg">
                 {L(
                   contentData.home.aboutName.text,
                   "“SOARA” is a coined word combining “soar” with “A,” the first letter of the alphabet, to express a first takeoff toward the future."
@@ -264,12 +264,12 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="flex h-full flex-col rounded-[32px] border border-[#369bff]/20 bg-gradient-to-br from-[#e6f4ff] via-white to-[#f5f7fa] p-6 shadow-sm sm:p-8">
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-500">
+            <div className="flex h-full flex-col rounded-[32px] border border-[#369bff]/20 bg-gradient-to-br from-sky/10 via-panel to-well p-6 shadow-sm sm:p-8">
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-ink-3">
                 {L("Our Logo", "Our Logo")}
               </p>
               <div className="mt-5 flex flex-1 flex-col gap-4">
-                <article className="flex min-h-[148px] flex-1 items-center gap-4 rounded-[28px] border border-white/70 bg-white/80 p-4 shadow-sm backdrop-blur sm:gap-5 sm:p-5">
+                <article className="flex min-h-[148px] flex-1 items-center gap-4 rounded-[28px] border border-line bg-panel/85 p-4 shadow-sm backdrop-blur sm:gap-5 sm:p-5">
                   <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-[22px] bg-[radial-gradient(circle_at_top,rgba(0,212,255,0.18),transparent_52%),linear-gradient(180deg,#f8fbff_0%,#edf5ff_100%)] p-3 sm:h-28 sm:w-28">
                     <img
                       src="/logos/soaralogo_sky_square.jpg"
@@ -278,10 +278,10 @@ export default function AboutPage() {
                     />
                   </div>
                   <div className="min-w-0 space-y-2">
-                    <h3 className="text-lg font-semibold text-gray-900">
+                    <h3 className="text-lg font-semibold text-ink">
                       {L("Team Logo", "Team Logo")}
                     </h3>
-                    <p className="text-sm leading-7 text-gray-700">
+                    <p className="text-sm leading-7 text-ink-2">
                       {L(
                         "野村恭平デザイン。チームのロゴです。背景には山口の空をそのまま使用しています。",
                         "Designed by Kyohei Nomura. This is the team logo, featuring a background of Yamaguchi’s sky."
@@ -290,7 +290,7 @@ export default function AboutPage() {
                   </div>
                 </article>
 
-                <article className="flex min-h-[148px] flex-1 items-center gap-4 rounded-[28px] border border-white/70 bg-white/80 p-4 shadow-sm backdrop-blur sm:gap-5 sm:p-5">
+                <article className="flex min-h-[148px] flex-1 items-center gap-4 rounded-[28px] border border-line bg-panel/85 p-4 shadow-sm backdrop-blur sm:gap-5 sm:p-5">
                   <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-[22px] bg-[radial-gradient(circle_at_top,rgba(54,155,255,0.18),transparent_52%),linear-gradient(180deg,#f8fbff_0%,#edf5ff_100%)] p-3 sm:h-28 sm:w-28">
                     <img
                       src="/logos/Regius_logo_tp.png"
@@ -299,10 +299,10 @@ export default function AboutPage() {
                     />
                   </div>
                   <div className="min-w-0 space-y-2">
-                    <h3 className="text-lg font-semibold text-gray-900">
+                    <h3 className="text-lg font-semibold text-ink">
                       {L("Regius Logo", "Regius Logo")}
                     </h3>
-                    <p className="text-sm leading-7 text-gray-700">
+                    <p className="text-sm leading-7 text-ink-2">
                       {L(
                         "野村恭平デザイン。2026機体「Regius」のロゴです。グッズなどに使用されます。",
                         "Designed by Kyohei Nomura. This is the logo for our 2026 aircraft, Regius, and will be used on merchandise and more."
@@ -318,11 +318,11 @@ export default function AboutPage() {
         <section id="mission-detail" className="space-y-6">
           <div className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-[#0050a7]" />
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-500">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-ink-3">
               Mission Detail
             </p>
           </div>
-          <h2 className="text-3xl font-bold text-gray-900">
+          <h2 className="text-3xl font-bold text-ink">
             {L("2つの目標", "Two Goals")}
           </h2>
           <div className="grid gap-6 md:grid-cols-2">
@@ -331,19 +331,19 @@ export default function AboutPage() {
               return (
                 <article
                   key={story.id}
-                  className="relative overflow-hidden rounded-2xl border border-gray-200 bg-white p-6 shadow-sm"
+                  className="relative overflow-hidden rounded-2xl border border-line bg-panel p-6 shadow-sm"
                 >
-                  <div className="absolute inset-0 bg-gradient-to-br from-[#e6f4ff] to-transparent opacity-40" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-sky/10 to-transparent opacity-40" />
                   <div className="relative z-10 space-y-3">
-                    <span className="inline-flex rounded-full bg-[#0050a7]/10 px-3 py-1 text-xs font-semibold text-[#0050a7]">
+                    <span className="inline-flex rounded-full bg-[#0050a7]/10 px-3 py-1 text-xs font-semibold text-sky">
                       {story.badge}
                     </span>
-                    <h3 className="text-xl font-semibold text-gray-900">
+                    <h3 className="text-xl font-semibold text-ink">
                       {pick(story.title)}
                     </h3>
-                    <p className="text-gray-700">{pick(story.summary)}</p>
+                    <p className="text-ink-2">{pick(story.summary)}</p>
                     {isOpen && (
-                      <div className="space-y-3 rounded-xl bg-[#f5f7fa] p-4 text-sm leading-relaxed text-gray-700 ring-1 ring-[#369bff]/20">
+                      <div className="space-y-3 rounded-xl bg-well p-4 text-sm leading-relaxed text-ink-2 ring-1 ring-[#369bff]/20">
                         {pick(story.paragraphs).map((p, idx) => (
                           <p key={idx}>{p}</p>
                         ))}
@@ -352,7 +352,7 @@ export default function AboutPage() {
                     <button
                       type="button"
                       onClick={() => toggleMission(story.id)}
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-[#0050a7] hover:text-[#003d80] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#369bff]"
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-sky hover:text-soara-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#369bff]"
                       aria-expanded={isOpen}
                     >
                       {isOpen ? L("閉じる", "Close") : L("もっと見る", "Read more")}
@@ -368,30 +368,30 @@ export default function AboutPage() {
         <section id="goals" className="space-y-6">
           <div className="flex items-center gap-2">
             <span className="inline-flex h-2 w-2 rounded-full bg-[#00d4ff]" aria-hidden />
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-500">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-ink-3">
               Goal
             </p>
           </div>
-          <h2 className="text-3xl font-bold text-gray-900">
+          <h2 className="text-3xl font-bold text-ink">
             {L(
               "2026年7月、琵琶湖で200mの滑空を実現する",
               "Achieve a 200m glide at Lake Biwa in July 2026"
             )}
           </h2>
-          <p className="text-lg leading-relaxed text-gray-700">
+          <p className="text-lg leading-relaxed text-ink-2">
             {L(
               "鳥人間コンテスト滑空機部門で200mを記録することが、SOARAの指標です。高校生チームが未だ突破したことのない第二の壁を超えることで、次世代の可能性を示します。",
               "Our benchmark is a 200m glide in the Birdman Contest glider division. By crossing this second barrier—never achieved by a high school team—we aim to show the potential of the next generation."
             )}
           </p>
 
-          <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-200">
+          <div className="rounded-2xl bg-panel p-6 shadow-sm ring-1 ring-line">
             <div className="flex flex-col gap-4 md:flex-row md:items-center">
               <div className="flex-1">
-                <p className="text-sm font-semibold text-gray-600">
+                <p className="text-sm font-semibold text-ink-2">
                   {L("壁の分析（サマリー）", "Barrier analysis (summary)")}
                 </p>
-                <div className="mt-2 rounded-lg bg-gray-50 px-3 py-2 text-sm text-gray-700 ring-1 ring-gray-200">
+                <div className="mt-2 rounded-lg bg-well px-3 py-2 text-sm text-ink-2 ring-1 ring-line">
                   {L(
                     "過去25年の記録から壁の位置と要因を分析し、ギャップ頻度とサイズを可視化しました。",
                     "We analyzed 25 years of records to locate barriers and visualize gap frequency and size."
@@ -400,23 +400,23 @@ export default function AboutPage() {
                 <button
                   type="button"
                   onClick={() => setOpenWallAnalysis((v) => !v)}
-                  className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#0050a7] hover:text-[#003d80] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#369bff]"
+                  className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-sky hover:text-soara-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#369bff]"
                   aria-expanded={openWallAnalysis}
                 >
                   {openWallAnalysis ? L("閉じる", "Close") : L("もっと見る", "Read more")}
                   <span aria-hidden>{openWallAnalysis ? "▲" : "▼"}</span>
                 </button>
               </div>
-              <div className="flex flex-1 items-center justify-center rounded-xl bg-gray-50 p-6">
+              <div className="flex flex-1 items-center justify-center rounded-xl bg-well p-6">
                 <img
                   src="/analysis/gap-frequency-average.png"
                   alt="距離レンジ別のギャップ分析"
-                  className="w-full max-w-md rounded-lg border border-gray-200 bg-white p-3 shadow-sm"
+                  className="w-full max-w-md rounded-lg border border-line bg-panel p-3 shadow-sm"
                 />
               </div>
             </div>
             {openWallAnalysis && (
-              <div className="mt-4 space-y-3 rounded-xl bg-[#f5f7fa] p-4 text-sm leading-relaxed text-gray-700 ring-1 ring-[#369bff]/20">
+              <div className="mt-4 space-y-3 rounded-xl bg-well p-4 text-sm leading-relaxed text-ink-2 ring-1 ring-[#369bff]/20">
                 <p>{L("なぜ200mを実現したいのか", "Why 200 meters?")}</p>
                 <p>
                   {L(
@@ -449,7 +449,7 @@ export default function AboutPage() {
                   )}
                 </p>
                 <p>{L("主要な\"壁\"のハードル値", "Key barrier hurdle values")}</p>
-                <ul className="space-y-1 pl-4 text-gray-700">
+                <ul className="space-y-1 pl-4 text-ink-2">
                   <li>
                     {L(
                       "1位: 350-375m / 頻度13回 / 平均58.5m / ハードル値761",
@@ -482,14 +482,14 @@ export default function AboutPage() {
                   </li>
                 </ul>
                 <div className="grid gap-4 md:grid-cols-2">
-                  <div className="flex items-center justify-center rounded-xl bg-white p-3 shadow-sm ring-1 ring-gray-200">
+                  <div className="flex items-center justify-center rounded-xl bg-panel p-3 shadow-sm ring-1 ring-line">
                     <img
                       src="/analysis/gap-frequency-average.png"
                       alt="距離レンジ別のギャップ分析"
                       className="w-full rounded-md object-contain"
                     />
                   </div>
-                  <div className="flex items-center justify-center rounded-xl bg-white p-3 shadow-sm ring-1 ring-gray-200">
+                  <div className="flex items-center justify-center rounded-xl bg-panel p-3 shadow-sm ring-1 ring-line">
                     <img
                       src="/analysis/gap-position-size.png"
                       alt="全ギャップの位置とサイズ"
@@ -525,11 +525,11 @@ export default function AboutPage() {
             )}
           </div>
 
-          <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-200">
-            <p className="text-sm font-semibold text-gray-600">
+          <div className="rounded-2xl bg-panel p-6 shadow-sm ring-1 ring-line">
+            <p className="text-sm font-semibold text-ink-2">
               {L("目標を設定した具体的理由", "Reasons for the target")}
             </p>
-            <p className="mt-3 text-gray-700">
+            <p className="mt-3 text-ink-2">
               {L(
                 "・高校生記録153mを上回るためには、揚抗比・安定性・操縦技術の両立が不可欠です。\n・経験豊富な大学・社会人チームが多く位置する東京を拠点に先輩方から学び、より安全で高性能な機体を目指します。",
                 "• To surpass the 153 m high school record, we must balance L/D, stability, and piloting skills.\n• Based in Tokyo, we can collaborate with experienced university and adult teams to improve design and build quality."
@@ -550,7 +550,7 @@ export default function AboutPage() {
             </a>
             <a
               href="/supporters"
-              className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-base font-semibold text-[#0050a7] ring-1 ring-gray-200 transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0050a7]"
+              className="inline-flex items-center gap-2 rounded-xl bg-panel px-5 py-3 text-base font-semibold text-sky ring-1 ring-line transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0050a7]"
             >
               {L("応援・協賛について", "Support & sponsorship")}
             </a>
@@ -560,27 +560,27 @@ export default function AboutPage() {
         <section id="history" className="space-y-6">
           <div className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-[#00d4ff]" />
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-500">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-ink-3">
               Timeline
             </p>
           </div>
-          <h2 className="text-3xl font-bold text-gray-900">
+          <h2 className="text-3xl font-bold text-ink">
             {L("これまでの歩み", "Our timeline")}
           </h2>
-          <div className="grid gap-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-200 lg:grid-cols-2">
+          <div className="grid gap-4 rounded-2xl bg-panel p-6 shadow-sm ring-1 ring-line lg:grid-cols-2">
             {history.map((item) => (
               <div
                 key={`${item.year}-${item.month}-${item.title}`}
-                className="flex gap-4 rounded-xl p-4 transition hover:bg-gray-50"
+                className="flex gap-4 rounded-xl p-4 transition hover:bg-panel-2"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#e6f4ff] text-sm font-bold text-[#0050a7]">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-sky/15 text-sm font-bold text-sky">
                   {item.year}.{item.month}
                 </div>
                 <div className="space-y-1">
-                  <h4 className="text-lg font-semibold text-gray-900">
+                  <h4 className="text-lg font-semibold text-ink">
                     {item.title}
                   </h4>
-                  <p className="text-sm text-gray-700">{item.description}</p>
+                  <p className="text-sm text-ink-2">{item.description}</p>
                 </div>
               </div>
             ))}
@@ -590,14 +590,14 @@ export default function AboutPage() {
         <section className="space-y-6">
           <div className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-[#00d4ff]" />
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-500">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-ink-3">
               Uniqueness
             </p>
           </div>
-          <h2 className="text-3xl font-bold text-gray-900">
+          <h2 className="text-3xl font-bold text-ink">
             {L("SOARAの独自性", "What makes SOARA unique")}
           </h2>
-          <p className="text-lg leading-relaxed text-gray-700">
+          <p className="text-lg leading-relaxed text-ink-2">
             {L(
               "SOARAは他の鳥人間チームと比較し、2つの独自性を持っていると考えています。",
               "Compared to other Birdman teams, SOARA stands out in two ways."
@@ -662,16 +662,16 @@ export default function AboutPage() {
               return (
                 <article
                   key={item.id}
-                  className="relative overflow-hidden rounded-2xl border border-gray-200 bg-white p-6 shadow-sm"
+                  className="relative overflow-hidden rounded-2xl border border-line bg-panel p-6 shadow-sm"
                 >
-                  <div className="absolute inset-0 bg-gradient-to-br from-[#e6f4ff] to-transparent opacity-40" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-sky/10 to-transparent opacity-40" />
                   <div className="relative z-10 space-y-3">
-                    <h3 className="text-xl font-semibold text-gray-900">
+                    <h3 className="text-xl font-semibold text-ink">
                       {pick(item.title)}
                     </h3>
-                    <p className="text-gray-700">{pick(item.summary)}</p>
+                    <p className="text-ink-2">{pick(item.summary)}</p>
                     {isOpen && (
-                      <div className="space-y-2 rounded-xl bg-[#f5f7fa] p-4 text-sm leading-relaxed text-gray-700 ring-1 ring-[#369bff]/20">
+                      <div className="space-y-2 rounded-xl bg-well p-4 text-sm leading-relaxed text-ink-2 ring-1 ring-[#369bff]/20">
                         {pick(item.details).map((d, idx) => (
                           <p key={idx}>{d}</p>
                         ))}
@@ -680,7 +680,7 @@ export default function AboutPage() {
                     <button
                       type="button"
                       onClick={() => toggleMission(item.id)}
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-[#0050a7] hover:text-[#003d80] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#369bff]"
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-sky hover:text-soara-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#369bff]"
                       aria-expanded={isOpen}
                     >
                       {isOpen ? L("閉じる", "Close") : L("もっと見る", "Read more")}

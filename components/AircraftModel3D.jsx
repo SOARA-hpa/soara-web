@@ -135,7 +135,7 @@ export default function AircraftModel3D({ aircraft = 'X1', className = '' }) {
           <span>{autoRotate ? '自動回転: ON' : '自動回転: OFF'}</span>
         </button>
         {!isActualModel && (
-          <p className="text-xs text-gray-400 mt-2">
+          <p className="text-xs text-ink-3 mt-2">
             3Dモデル準備中（プレースホルダー表示）
           </p>
         )}

@@ -30,17 +30,17 @@ export default function LoadingOverlay({ exiting = false }) {
       <div className="absolute inset-0 soara-grid opacity-35" aria-hidden />
       <div className="relative mx-6 flex w-full max-w-screen-sm flex-col items-center text-center">
         <Image
-          src="/logos/soara_logo_yoko_transparent.png"
+          src="/logos/soara_logo_yoko_black_transparent.png"
           alt="SOARA"
           width={320}
           height={72}
           priority
           className="drop-shadow-[0_14px_30px_rgba(54,155,255,0.2)]"
         />
-        <p className="mt-6 text-xl font-semibold text-gray-800 sm:text-2xl">
+        <p className="mt-6 text-xl font-semibold text-ink sm:text-2xl">
           Loading...
         </p>
-        <p className="mt-2 text-sm text-gray-500">
+        <p className="mt-2 text-sm text-ink-3">
           ページを読み込み中です
         </p>
         <div className="mt-8 flex items-center justify-center gap-2" aria-hidden>

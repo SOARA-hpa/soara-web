@@ -1,3 +1,5 @@
+> 📝 サイトの編集方法は **EDITING_GUIDE.md** を参照してください。文章・画像・Instagram投稿は data/content.json の編集だけで更新できます。
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
 ## Getting Started
