@@ -37,7 +37,7 @@ export default function NavLinks({ containerStyles }) {
             className="group relative"
           >
             <motion.span
-              className={`relative z-10 inline-block rounded-lg px-2 py-1 text-sm capitalize transition-colors duration-200 ${
+              className={`relative z-10 inline-block whitespace-nowrap rounded-lg px-2 py-1 text-sm capitalize transition-colors duration-200 ${
                 isActive ? "text-hud" : "text-ink-2 hover:text-ink"
               }`}
               initial={{ y: 0 }}

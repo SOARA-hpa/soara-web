@@ -218,7 +218,7 @@ export default function SupportersPage() {
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 rounded-xl border border-line px-4 py-2 text-sm font-semibold text-ink transition hover:border-[#369bff] hover:text-sky"
                 >
-                  <img src="/images/x_logo_w.png" alt="X" className="h-4 w-4 invert" />
+                  <img src="/images/x_logo_w.png" alt="X" className="h-4 w-4" />
                   @soara_hpa
                 </a>
               </div>

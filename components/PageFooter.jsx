@@ -98,7 +98,7 @@ const PageFooter = () => {
                   alt="X (Twitter)"
                   width={18}
                   height={18}
-                  className="invert"
+                  
                 />
               </a>
               <a

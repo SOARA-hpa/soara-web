@@ -60,7 +60,7 @@ export default function NavBar() {
           href="/"
           className="flex items-center rounded-xl px-2 py-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#369bff]"
         >
-          <div className="relative h-12 w-56 overflow-hidden">
+          <div className="relative h-11 w-44 overflow-hidden">
             <Image
               src="/logos/soara_logo_yoko_black_transparent.png"
               alt="SOARA"
@@ -72,9 +72,9 @@ export default function NavBar() {
           </div>
         </a>
 
-        <nav className="group hidden items-center gap-8 lg:flex">
+        <nav className="group hidden items-center gap-5 lg:flex">
           <NavLinks
-            containerStyles="flex items-center gap-6 font-semibold"
+            containerStyles="flex items-center gap-4 font-semibold"
             isScrolled={isScrolled}
           />
           <button
