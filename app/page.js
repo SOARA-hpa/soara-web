@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import contentData from "../data/content.json";
 import InstagramFeed from "../components/InstagramFeed";
+import CrowdfundingCard from "../components/CrowdfundingCard";
 import { useLanguage } from "../contexts/LanguageContext";
 
 // ▼ ヒーローの写真スライドとメンバー顔写真は data/content.json で編集できます
@@ -349,6 +350,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <CrowdfundingCard />
 
       <section id="main-hero" className="relative isolate overflow-hidden px-6 pb-16 pt-28 sm:px-8 lg:px-12">
         <div

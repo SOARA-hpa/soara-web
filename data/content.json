@@ -344,5 +344,26 @@
       "en": "Follow our daily progress on Instagram and X"
     },
     "posts": []
+  },
+  "crowdfunding": {
+    "_comment": "▼ クラウドファンディング導線。金額・支援者数は手動更新(CAMPFIREページの数字を転記)。enabled を false にすると全ページから非表示",
+    "enabled": true,
+    "url": "https://camp-fire.jp/projects/954507/view",
+    "endDate": "2026-09-30T23:59:59+09:00",
+    "targetAmount": 1000000,
+    "currentAmount": 221500,
+    "supporters": 5,
+    "title": {
+      "jp": "クラウドファンディング挑戦中",
+      "en": "Crowdfunding now live"
+    },
+    "message": {
+      "jp": "機体製作と琵琶湖への遠征のため、CAMPFIREにて支援を募っています。皆さまの応援が、文字通り私たちの翼になります。",
+      "en": "We are raising funds on CAMPFIRE to complete our aircraft and reach Lake Biwa. Your support literally becomes our wings."
+    },
+    "note": {
+      "jp": "All-in方式・目標未達でもリターンをお届けします",
+      "en": "All-in: rewards are delivered even if the goal is not reached"
+    }
   }
 }

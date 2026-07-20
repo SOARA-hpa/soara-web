@@ -13,6 +13,7 @@
 | ミッション・2026年目標の文言 | `home.missions` / `home.goal2026` |
 | メンバー数・学校数 | `meta.members` / `meta.schools` |
 | ブログ記事 | `/admin` ページから追加(`data/posts.json` に保存) |
+| **クラファンの金額・支援者数の更新** | `crowdfunding.currentAmount` / `supporters` にCAMPFIREの数字を転記。終了したら `enabled: false` |
 
 ## Instagram投稿の載せ方(APIキー不要)
 

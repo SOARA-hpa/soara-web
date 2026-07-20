@@ -1,6 +1,7 @@
 "use client";
 
 import { useLanguage } from "../../contexts/LanguageContext";
+import CrowdfundingCard from "../../components/CrowdfundingCard";
 
 export default function SupportersPage() {
   const { language } = useLanguage();
@@ -43,6 +44,8 @@ export default function SupportersPage() {
             </div>
           </div>
         </header>
+
+        <CrowdfundingCard bare />
 
         <section className="rounded-3xl border border-line bg-panel p-8 shadow-sm">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">

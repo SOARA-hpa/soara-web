@@ -4,6 +4,7 @@ import NavBar from "../components/NavBar";
 import { LanguageProvider } from "../contexts/LanguageContext";
 import PageFooter from "../components/PageFooter";
 import LoadingGate from "../components/LoadingGate";
+import CrowdfundingBanner from "../components/CrowdfundingBanner";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -70,6 +71,7 @@ export default function RootLayout({ children }) {
             <NavBar />
             <main className="flex-1">{children}</main>
             <PageFooter />
+            <CrowdfundingBanner />
           </div>
         </LanguageProvider>
       </body>
