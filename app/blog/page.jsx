@@ -6,6 +6,9 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { X, Plus } from "lucide-react";
 import { useLanguage } from "../../contexts/LanguageContext";
+// ▼ 記事は data/posts.json をビルド時に直接読み込みます(静的サイトのためAPI不要)
+//   記事の追加・編集はローカルで /admin を開くか、posts.json を直接編集してください
+import postsData from "../../data/posts.json";
 
 const modalMotion = {
   initial: { opacity: 0, scale: 0.98, y: 12 },
@@ -17,34 +20,7 @@ export default function BlogPage() {
   const { language } = useLanguage();
   const L = (jp, en) => (language === "en" ? en : jp);
   const [activePost, setActivePost] = useState(null);
-  const [posts, setPosts] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchPosts = async () => {
-      try {
-        const response = await fetch("/api/posts");
-        const data = await response.json();
-        setPosts(data);
-      } catch (error) {
-        console.error("Failed to fetch posts:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchPosts();
-  }, []);
-
-  if (loading) {
-    return (
-      <div className="flex min-h-screen items-center justify-center">
-        <div className="text-xl text-ink-2">
-          {L("読み込み中...", "Loading...")}
-        </div>
-      </div>
-    );
-  }
+  const posts = Array.isArray(postsData) ? postsData : [];
 
   return (
     <div className="relative flex flex-col px-6 pb-20 pt-24 sm:px-8 lg:px-12">
