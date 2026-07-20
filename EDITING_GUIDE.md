@@ -9,6 +9,7 @@
 | お知らせ(News)の追加 | `data/content.json` → `home.notifications` に1行追加 |
 | トップの写真スライドを差し替え | 画像を `public/images/pics/` に置き、`home.heroImages` に追記 |
 | メンバー顔写真の追加 | 画像を `public/images/people/` に置き、`home.faceGallery` に追記 |
+| **メンバー欄の追加・編集・並び替え** | `data/members.json` を編集（詳細は `data/MEMBERS_HOWTO.md`） |
 | **Instagram投稿の表示** | `instagram.posts` に投稿URLを追加(下記参照) |
 | ミッション・2026年目標の文言 | `home.missions` / `home.goal2026` |
 | メンバー数・学校数 | `meta.members` / `meta.schools` |

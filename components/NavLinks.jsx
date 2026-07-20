@@ -38,17 +38,18 @@ export default function NavLinks({ containerStyles, variant = "desktop", onNavig
                 href={fileLink.filePath}
                 onClick={onNavigate}
                 aria-current={isActive ? "page" : undefined}
-                className={`flex items-center justify-between rounded-xl px-4 py-3 text-base font-semibold transition ${
-                  isActive
-                    ? "bg-sky/10 text-hud"
-                    : "text-ink-2 active:bg-panel-2 hover:bg-panel-2 hover:text-ink"
+                className={`relative flex items-center justify-between rounded-lg py-2.5 pl-4 pr-3 text-base font-semibold transition active:bg-panel-2 ${
+                  isActive ? "text-hud" : "text-ink-2 hover:bg-panel-2 hover:text-ink"
                 }`}
               >
+                {isActive && (
+                  <span
+                    aria-hidden
+                    className="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-full bg-hud shadow-[0_0_8px_rgba(0,212,255,0.8)]"
+                  />
+                )}
                 {navLabels[fileLink.fileName]}
-                <span
-                  aria-hidden
-                  className={isActive ? "text-hud" : "text-ink-3"}
-                >
+                <span aria-hidden className={isActive ? "text-hud" : "text-ink-3/50"}>
                   →
                 </span>
               </Link>
