@@ -120,23 +120,37 @@ export default function NavBar() {
               onClick={() => setIsOpen(false)}
             />
             <motion.nav
-              className="pointer-events-auto lg:hidden fixed inset-x-4 top-20 z-50 rounded-2xl border border-line bg-panel p-6 shadow-2xl"
+              className="pointer-events-auto lg:hidden fixed inset-x-4 top-20 z-50 max-h-[calc(100dvh-6.5rem)] overflow-y-auto rounded-2xl border border-line bg-panel p-3 shadow-2xl"
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.2 }}
             >
               <NavLinks
-                containerStyles="flex flex-col gap-4 text-left"
-                isScrolled
+                variant="mobile"
+                containerStyles="flex flex-col gap-0.5"
+                onNavigate={() => setIsOpen(false)}
               />
-              <a
-                href="/supporters"
-                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#369bff] to-[#0050a7] px-4 py-3 text-white shadow-soara transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#369bff]"
-              >
-                Support
-                <span aria-hidden>→</span>
-              </a>
+              <div className="mt-3 flex items-center gap-3 border-t border-line px-1 pt-3">
+                <button
+                  type="button"
+                  onClick={toggleLanguage}
+                  aria-pressed={language === "en"}
+                  className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-line bg-panel-2/60 px-4 py-3 text-sm font-semibold text-ink-2 transition hover:border-line-2"
+                >
+                  <span className={language === "jp" ? "text-hud" : ""}>JP</span>
+                  <span className="h-3.5 w-px bg-line" aria-hidden />
+                  <span className={language === "en" ? "text-hud" : ""}>EN</span>
+                </button>
+                <a
+                  href="/supporters"
+                  onClick={() => setIsOpen(false)}
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#369bff] to-[#0050a7] px-4 py-3 font-semibold text-white shadow-soara transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#369bff]"
+                >
+                  {language === "en" ? "Support us" : "支援・サポート"}
+                  <span aria-hidden>→</span>
+                </a>
+              </div>
             </motion.nav>
           </>
         )}

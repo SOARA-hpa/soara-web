@@ -17,10 +17,47 @@ const links = [
   { filePath: "/contacts", fileName: "contacts" },
 ];
 
-export default function NavLinks({ containerStyles }) {
+export default function NavLinks({ containerStyles, variant = "desktop", onNavigate }) {
   const pathName = usePathname();
   const { language } = useLanguage();
   const navLabels = translations[language]?.nav || translations.en.nav;
+
+  // モバイル: 全幅・大きめタップ領域のリスト
+  if (variant === "mobile") {
+    return (
+      <ul className={containerStyles}>
+        {links.map((fileLink) => {
+          const isActive =
+            fileLink.filePath === "/"
+              ? pathName === "/"
+              : pathName.startsWith(fileLink.filePath);
+
+          return (
+            <li key={fileLink.filePath}>
+              <Link
+                href={fileLink.filePath}
+                onClick={onNavigate}
+                aria-current={isActive ? "page" : undefined}
+                className={`flex items-center justify-between rounded-xl px-4 py-3 text-base font-semibold transition ${
+                  isActive
+                    ? "bg-sky/10 text-hud"
+                    : "text-ink-2 active:bg-panel-2 hover:bg-panel-2 hover:text-ink"
+                }`}
+              >
+                {navLabels[fileLink.fileName]}
+                <span
+                  aria-hidden
+                  className={isActive ? "text-hud" : "text-ink-3"}
+                >
+                  →
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    );
+  }
 
   return (
     <ul className={containerStyles}>
