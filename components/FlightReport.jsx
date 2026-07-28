@@ -142,7 +142,7 @@ export default function FlightReport() {
             </p>
 
             {/* 主役: 一言だけ。記録や数字は載せない */}
-            <h1 className="mt-5 text-[3.75rem] font-bold leading-[0.95] tracking-tight text-white drop-shadow-[0_6px_30px_rgba(0,0,0,0.6)] sm:text-[6rem] lg:text-[8rem]">
+            <h1 className="mt-5 text-[3rem] font-bold leading-[1.02] tracking-tight text-white drop-shadow-[0_6px_30px_rgba(0,0,0,0.6)] sm:text-[5rem] lg:text-[7rem]">
               {pick(fr.headline)}
             </h1>
 
