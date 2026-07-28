@@ -279,3 +279,17 @@ h6 {
     animation: none;
   }
 }
+
+/* 飛行報告ヒーローの軌跡アニメーション */
+@keyframes frTrail {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="animate-[frTrail"] {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}

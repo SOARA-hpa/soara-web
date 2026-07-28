@@ -375,7 +375,7 @@
     }
   },
   "flightReport": {
-    "_comment": "▼ 大会フライトの報告バナー。enabled: false で非表示。photo に飛行写真のパスを入れると背景に使われます(未設定なら現在のヒーロー画像)。",
+    "_comment": "▼ 大会フライトの報告バナー。enabled: false で非表示。photo は空文字なら軌跡グラフィック表示。自分たちで撮影した写真のみ使用可(大会公式映像・放送画面は権利者に無断で使用できません)。",
     "enabled": true,
     "eyebrow": {
       "jp": "2026.07.25 第48回鳥人間コンテスト 滑空機部門",
@@ -393,7 +393,7 @@
       "jp": "支えてくださったすべての皆さまへ、心より感謝申し上げます。",
       "en": "Our deepest thanks to everyone who supported us."
     },
-    "photo": "/images/pics/soarafront.jpg",
+    "photo": "",
     "broadcast": {
       "enabled": true,
       "date": "2026-09-02T19:00:00+09:00",

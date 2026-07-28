@@ -70,23 +70,65 @@ export default function FlightReport() {
   return (
     <section className="relative isolate left-1/2 right-1/2 w-screen -translate-x-1/2 overflow-hidden bg-canvas">
       <div className="relative min-h-[88vh]">
-        {fr.photo && (
-          <img
-            src={fr.photo}
-            alt=""
-            className="absolute inset-0 h-full w-full object-cover"
+        {fr.photo ? (
+          <>
+            <img
+              src={fr.photo}
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover"
+              aria-hidden
+            />
+            <div
+              className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,13,23,0.72)_0%,rgba(7,13,23,0.58)_38%,rgba(7,13,23,0.88)_78%,rgba(7,13,23,0.97)_100%)]"
+              aria-hidden
+            />
+          </>
+        ) : (
+          // 写真を使わない場合: 夜明けの空を思わせるグラデーションで見せる
+          <div
+            className="absolute inset-0 bg-[linear-gradient(175deg,#0a1b33_0%,#0b2a4a_28%,#0a1322_62%,#070d17_100%)]"
             aria-hidden
           />
         )}
-        <div
-          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,13,23,0.72)_0%,rgba(7,13,23,0.58)_38%,rgba(7,13,23,0.88)_78%,rgba(7,13,23,0.97)_100%)]"
-          aria-hidden
-        />
         <div
           className="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(0,212,255,0.20),transparent_42%),radial-gradient(circle_at_82%_8%,rgba(54,155,255,0.18),transparent_38%)]"
           aria-hidden
         />
         <div className="absolute inset-0 soara-grid opacity-20" aria-hidden />
+
+        {/* 滑空の軌跡: 写真の代わりに機体の飛行を線で描く(自前のSVG) */}
+        {!fr.photo && (
+          <svg
+            className="absolute inset-0 h-full w-full"
+            viewBox="0 0 1200 700"
+            preserveAspectRatio="xMidYMid slice"
+            aria-hidden
+          >
+            <defs>
+              <linearGradient id="fr-trail" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#00d4ff" stopOpacity="0" />
+                <stop offset="45%" stopColor="#00d4ff" stopOpacity="0.55" />
+                <stop offset="100%" stopColor="#4db3ff" stopOpacity="0.9" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M-40 210 C 280 250, 520 330, 780 430 S 1120 590, 1260 640"
+              fill="none"
+              stroke="url(#fr-trail)"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              className="motion-safe:[stroke-dasharray:1800] motion-safe:[stroke-dashoffset:1800] motion-safe:animate-[frTrail_2.8s_ease-out_0.3s_forwards]"
+            />
+            <path
+              d="M-40 260 C 300 300, 560 380, 820 470 S 1140 620, 1260 670"
+              fill="none"
+              stroke="#33507a"
+              strokeWidth="1"
+              strokeOpacity="0.5"
+              strokeDasharray="6 10"
+            />
+          </svg>
+        )}
 
         <div className="relative mx-auto flex min-h-[88vh] max-w-screen-xl flex-col justify-end px-6 pb-14 pt-32 sm:px-8 sm:pb-16 lg:px-12 lg:pb-20">
           <div
