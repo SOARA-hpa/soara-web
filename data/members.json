@@ -11,9 +11,9 @@
   {
     "name": "清水駿",
     "englishName": "Shun Shimizu",
-    "school": "-",
+    "school": "東京電機大学高等学校",
     "grade": "1年",
-    "position": "副代表 | IT | 製作",
+    "position": "副代表 | IT | 製作 | マーケティング",
     "image": "/images/people/Shimizu.jpg",
     "introduction": "ワクワクするものが好きです。小学校の時からずっと興味を持っていた、「空を飛ぶこと」に関われるとワクワクしてこのチームに入りました。このプロジェクトを成功させるため、尽力したいと思います。"
   },
@@ -96,7 +96,7 @@
     "school": "山口県立山口高等学校",
     "grade": "3年",
     "position": "ブランディングマネージャー",
-    "image": "/images/people/Nomura-new.jpg",
+    "image": "/images/people/Nomura.jpg",
     "introduction": "この度デザインで関わらせていただいております、野村恭平と申します。活動場所から遠く離れた地域からの参加とはなっておりますが、できるだけ貢献し、様々なことをプロジェクトメンバーから学んでゆきたいです。"
   },
   {
@@ -278,5 +278,14 @@
     "position": "製作",
     "image": "/images/people/Watanabe.jpg",
     "introduction": "ものづくりや設計に興味があり、これまで電気自動車の設計や製作に取り組んできました。まだ経験は多くありませんが、とりあえず手を動かすということを大切にしながら学んでいます。軽量化や構造といった要素に関心があり、基礎から着実に理解を深めていきたいと考えています。SOARAでは、チームの一員としてできることを増やしながら、機体作りに貢献できればと思います。"
+  },
+  {
+    "name": "高橋八雲",
+    "englishName": "Yakumo Takahashi",
+    "school": "東京電機大学高等学校",
+    "grade": "1年",
+    "position": "製作",
+    "image": "/images/yakumoyukari.png",
+    "introduction": ""
   }
 ]
