@@ -11,8 +11,28 @@ import contentData from "../data/content.json";
 import { useLanguage } from "../contexts/LanguageContext";
 
 export function useCrowdfunding() {
-  const cf = contentData.crowdfunding || {};
+  const base = contentData.crowdfunding || {};
+  // 初期値は content.json、その後 /api/crowdfunding でCAMPFIREの最新値に自動更新
+  const [live, setLive] = useState(null);
   const [daysLeft, setDaysLeft] = useState(null);
+
+  useEffect(() => {
+    if (!base.enabled) return;
+    let cancelled = false;
+    fetch("/api/crowdfunding")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!cancelled && data && typeof data.currentAmount === "number") {
+          setLive(data);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [base.enabled]);
+
+  const cf = { ...base, ...(live || {}) };
 
   useEffect(() => {
     if (!cf.endDate) return;
@@ -25,7 +45,7 @@ export function useCrowdfunding() {
       ? Math.min(100, Math.round((cf.currentAmount / cf.targetAmount) * 100))
       : 0;
   const active =
-    Boolean(cf.enabled && cf.url) && (daysLeft === null || daysLeft > 0);
+    Boolean(base.enabled && cf.url) && (daysLeft === null || daysLeft > 0);
 
   return { cf, daysLeft, percent, active };
 }

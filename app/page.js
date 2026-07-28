@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import contentData from "../data/content.json";
 import InstagramFeed from "../components/InstagramFeed";
 import CrowdfundingCard from "../components/CrowdfundingCard";
+import FlightReport from "../components/FlightReport";
 import { useLanguage } from "../contexts/LanguageContext";
 
 // ▼ ヒーローの写真スライドとメンバー顔写真は data/content.json で編集できます
@@ -14,43 +15,6 @@ const faceGallery = contentData.home.faceGallery || [];
 
 // メインヒーロー背景画像に重ねる夜間オーバーレイ(数値を下げると背景が透けます)
 const heroOverlay = `linear-gradient(180deg, rgba(7,13,23,0.86) 0%, rgba(8,16,29,0.80) 50%, rgba(6,11,20,0.94) 100%)`;
-
-const countdownTargetMs = new Date("2026-07-26T10:00:00+09:00").getTime();
-
-function getCountdownParts(nowMs) {
-  const diffMs = Math.max(countdownTargetMs - nowMs, 0);
-  const totalSeconds = Math.floor(diffMs / 1000);
-  const days = Math.floor(totalSeconds / 86400);
-  const hours = Math.floor((totalSeconds % 86400) / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-
-  return {
-    days: String(days).padStart(3, "0"),
-    hours: String(hours).padStart(2, "0"),
-    minutes: String(minutes).padStart(2, "0"),
-    seconds: String(seconds).padStart(2, "0"),
-  };
-}
-
-function CountdownStrip({ label, value, finished }) {
-  return (
-    <div className="min-w-0">
-      <div
-        className={`font-data relative inline-flex min-w-[7.5rem] items-center justify-center rounded-2xl border bg-well/80 px-5 py-4 text-3xl font-bold tracking-wider shadow-sm transition duration-500 ease-out sm:min-w-[8.5rem] sm:px-6 sm:py-5 sm:text-4xl ${
-          finished
-            ? "border-red-400/40 text-red-400"
-            : "border-hud/25 text-hud [text-shadow:0_0_18px_rgba(0,212,255,0.45)]"
-        }`}
-      >
-        {Number(value)}
-        <span className="absolute bottom-2 right-3 text-[10px] font-semibold tracking-[0.16em] text-ink-3 sm:bottom-2.5 sm:right-4 sm:text-xs">
-          {label}
-        </span>
-      </div>
-    </div>
-  );
-}
 
 function MissionCard({ mission }) {
   const videoRef = useRef(null);
@@ -141,8 +105,6 @@ export default function Home() {
   const [reduceMotion, setReduceMotion] = useState(false);
   const intervalRef = useRef(null);
   const [faceIndex, setFaceIndex] = useState(0);
-  const [showAnnouncementCopy, setShowAnnouncementCopy] = useState(false);
-  const [countdown, setCountdown] = useState(() => getCountdownParts(Date.now()));
   const meta = contentData.meta || { members: 21, schools: 13, schoolsNote: "全国13校・アメリカ含む" };
   const homeMissions =
     language === "en"
@@ -270,24 +232,7 @@ export default function Home() {
     return () => clearInterval(interval);
   }, []);
 
-  useEffect(() => {
-    const timeout = setTimeout(() => {
-      setShowAnnouncementCopy(true);
-    }, 3000);
 
-    return () => clearTimeout(timeout);
-  }, []);
-
-  useEffect(() => {
-    const tick = () => {
-      setCountdown(getCountdownParts(Date.now()));
-    };
-
-    tick();
-    const interval = setInterval(tick, 1000);
-
-    return () => clearInterval(interval);
-  }, []);
 
 
   const goToSlide = (nextIndex) => {
@@ -299,57 +244,7 @@ export default function Home() {
   return (
     <div className="relative flex min-h-screen flex-col">
       <div className="pointer-events-none absolute inset-0 soara-grid" aria-hidden />
-      <section className="relative isolate left-1/2 right-1/2 w-screen -translate-x-1/2 overflow-hidden bg-[#07111f]">
-        <div className="relative min-h-screen">
-          <img
-            src="/images/web-hero-01.png"
-            alt=""
-            className="absolute inset-0 hidden h-full w-full object-cover lg:block"
-            aria-hidden
-          />
-          <img
-            src="/images/web-hero-02.png"
-            alt=""
-            className="absolute inset-0 h-full w-full object-cover lg:hidden"
-            aria-hidden
-          />
-          <div
-            className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,17,31,0.16)_0%,rgba(7,17,31,0.36)_35%,rgba(7,17,31,0.78)_72%,rgba(7,17,31,0.94)_100%)]"
-            aria-hidden
-          />
-          <div
-            className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(54,155,255,0.28),transparent_28%),radial-gradient(circle_at_top_right,rgba(0,212,255,0.18),transparent_24%)]"
-            aria-hidden
-          />
-          <div className="absolute inset-0 soara-grid opacity-15" aria-hidden />
-
-          <div className="relative mx-auto flex min-h-screen max-w-screen-xl items-end px-6 pb-10 pt-32 sm:px-8 sm:pb-14 lg:px-12 lg:pb-16">
-            <div
-              className={`max-w-3xl rounded-[32px] border border-white/15 bg-[#07111f]/48 p-6 text-white shadow-2xl backdrop-blur-md transition-all duration-1000 sm:p-8 lg:p-10 ${
-                showAnnouncementCopy
-                  ? "translate-y-0 opacity-100"
-                  : "translate-y-6 opacity-0"
-              }`}
-            >
-              <p className="text-sm font-semibold uppercase tracking-[0.24em] text-white/70">
-                2026 Birdman Contest
-              </p>
-              <h1 className="mt-4 text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
-                {L(
-                  "鳥人間コンテスト2026に出場します！",
-                  "SOARA will compete in the 2026 Birdman Contest."
-                )}
-              </h1>
-              <p className="mt-4 max-w-2xl text-lg leading-8 text-white/84 sm:text-xl">
-                {L(
-                  "書類審査に通過し、無事大会への出場権を獲得しました。",
-                  "Our volunteer high school team has earned its place on the starting line at Lake Biwa."
-                )}
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <FlightReport />
 
       <CrowdfundingCard />
 
@@ -373,7 +268,7 @@ export default function Home() {
             <div className="space-y-4">
               <p className="inline-flex items-center gap-3 text-sm uppercase tracking-[0.2em] text-hud">
                 <span className="h-px w-8 bg-hud/60" aria-hidden />
-                2026 Birdman Contest Glider Project
+                2026 Birdman Contest Glider Division
               </p>
               <h1 className="text-4xl font-bold leading-tight text-ink sm:text-5xl lg:text-[52px]">
                 {L("常識の向こうへ、", "Beyond the limits,")}
@@ -389,14 +284,14 @@ export default function Home() {
             <div className="max-w-2xl space-y-8 text-lg leading-relaxed text-ink-2">
               <p>
                 {L(
-                  `全国と海外から集まった${meta.members}人の高校生が、2026年鳥人間コンテスト滑空機部門で200mの滑空を目指す史上初のチームが「SOARA」です。`,
-                  `SOARA is the first-ever team of ${meta.members} high school students from across Japan and overseas aiming for a 200m glide in the 2026 Birdman Contest glider division.`
+                  `全国と海外から集まった${meta.members}人の高校生が、史上初の高校生有志チームとして2026年鳥人間コンテスト滑空機部門に出場しました。`,
+                  `SOARA is a team of ${meta.members} high school students from across Japan and overseas — the first-ever volunteer high school team to compete in the Birdman Contest glider division.`
                 )}
               </p>
               <p>
                 {L(
-                  "自分たちで飛行機を作り上げる夢を叶えつつ、ともにものづくりを楽しむ仲間を増やしながら琵琶湖を目指します。",
-                  "We pursue the dream of building our own aircraft while growing a community that enjoys making together—on the way to Lake Biwa."
+                  "自分たちで設計し、自分たちの手で作った機体で琵琶湖の空へ。挑戦はここで終わりではなく、ものづくりを楽しむ仲間を増やしながら次の一歩へ進みます。",
+                  "We designed and built our aircraft ourselves, and flew it over Lake Biwa. The challenge does not end here — we keep growing a community that enjoys making things."
                 )}
                 </p>
               </div>
@@ -427,41 +322,6 @@ export default function Home() {
               </a>
             </div>
 
-            {(() => {
-              const finished = countdown.days === "000" && countdown.hours === "00" && countdown.minutes === "00" && countdown.seconds === "00";
-              return (
-                <div className="hud-glow relative overflow-hidden rounded-[28px] border border-hud/20 bg-panel/80 p-5 backdrop-blur sm:p-6">
-                  <div className="pointer-events-none absolute inset-0 soara-grid opacity-40" aria-hidden />
-                  <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-                    <div className="space-y-2">
-                      <p className="text-sm font-semibold uppercase tracking-[0.2em] text-ink-3">
-                        Countdown
-                      </p>
-                      <p className="text-2xl font-bold text-ink sm:text-3xl">
-                        {finished
-                          ? L("とうとう大会当日となり、フライトに臨んでいます。", "The day has come — we are taking flight.")
-                          : L("本番まであと", "Time remaining until The Competition")
-                        }
-                      </p>
-                    </div>
-                    {!finished && (
-                      <p className="text-sm leading-7 text-ink-2">
-                        {L(
-                          <>滑空機部門の実施される7月26日に向けて、<br />今この瞬間も準備が進んでいます。</>,
-                          <>Preparation continues every second as we approach<br />the glider division start on July 26.</>,
-                        )}
-                      </p>
-                    )}
-                  </div>
-                  <div className="mt-6 grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-cols-4 xl:gap-x-10">
-                    <CountdownStrip label={L("日", "Days")} value={countdown.days} finished={finished} />
-                    <CountdownStrip label={L("時間", "Hours")} value={countdown.hours} finished={finished} />
-                    <CountdownStrip label={L("分", "Minutes")} value={countdown.minutes} finished={finished} />
-                    <CountdownStrip label={L("秒", "Seconds")} value={countdown.seconds} finished={finished} />
-                  </div>
-                </div>
-              );
-            })()}
           </div>
 
           <div className="relative flex h-full flex-col">

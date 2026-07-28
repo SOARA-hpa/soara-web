@@ -82,8 +82,8 @@ const PageFooter = () => {
             </div>
             <p className="text-sm leading-relaxed text-ink-2">
               {L(
-                "学校も国境も越えて集まった高校生チームが、鳥人間コンテストで200mの滑空に挑みます。",
-                "A cross-school, cross-border high school team aiming for a 200m glide at the Birdman Contest."
+                "学校も国境も越えて集まった高校生チームが、自分たちで作った機体で鳥人間コンテストに挑みました。",
+                "A cross-school, cross-border high school team that flew its own aircraft at the Birdman Contest."
               )}
             </p>
             <div className="flex gap-3">
