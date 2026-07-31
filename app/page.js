@@ -1,7 +1,10 @@
 ﻿"use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import Image from "next/image";
+import { BookOpen, Compass, Plane, Radio, Rocket, Users } from "lucide-react";
 import contentData from "../data/content.json";
 import InstagramFeed from "../components/InstagramFeed";
 import CrowdfundingCard from "../components/CrowdfundingCard";
@@ -12,88 +15,151 @@ import { useLanguage } from "../contexts/LanguageContext";
 //   (home.heroImages / home.faceGallery)
 const heroImages = contentData.home.heroImages || [];
 const faceGallery = contentData.home.faceGallery || [];
+const exploreIcons = [Compass, Plane, Users, BookOpen, Rocket, Radio];
+const WHEEL_THRESHOLD = 28;
+const TOUCH_THRESHOLD = 42;
 
 // メインヒーロー背景画像に重ねる夜間オーバーレイ(数値を下げると背景が透けます)
 const heroOverlay = `linear-gradient(180deg, rgba(7,13,23,0.86) 0%, rgba(8,16,29,0.80) 50%, rgba(6,11,20,0.94) 100%)`;
 
-function MissionCard({ mission }) {
+function HomeIntro({ phase, onEnter, language }) {
+  const [mounted, setMounted] = useState(false);
+  const L = (jp, en) => (language === "en" ? en : jp);
+  useEffect(() => setMounted(true), []);
+  const intro = (
+    <section
+      className="soara-home-intro"
+      data-phase={phase}
+      role="dialog"
+      aria-modal="true"
+      aria-label="SOARA introduction"
+    >
+      <div className="soara-home-intro-sidebar-guide" aria-hidden="true" />
+      <div className="soara-home-intro-logo" aria-hidden="true">
+        <Image
+          src="/logos/soara_logo_yoko_black_transparent.png"
+          alt=""
+          fill
+          sizes="(max-width: 767px) 240px, (max-width: 1440px) 440px, 560px"
+          className="object-contain brightness-0 invert"
+          priority
+        />
+      </div>
+      <div className="soara-home-intro-content">
+        <p className="soara-home-intro-eyebrow">
+          <span aria-hidden="true" />
+          2026 Birdman Contest Glider Division
+        </p>
+        <h1 className="soara-home-intro-title">
+          <span className="soara-home-intro-title-line soara-home-intro-title-line-first">
+            {L("常識の向こうへ、", "Beyond the limits,")}
+          </span>
+          <span className="soara-home-intro-title-line soara-home-intro-title-line-second">
+            {language === "en" ? "beyond the blue sky." : <><span>碧空</span>の彼方へ。</>}
+          </span>
+        </h1>
+        <button
+          type="button"
+          className="soara-home-intro-enter"
+          onClick={onEnter}
+          aria-label="SOARA公式サイトを見る"
+        >
+          <span>SCROLL TO ENTER</span>
+          <span aria-hidden="true">↓</span>
+        </button>
+      </div>
+    </section>
+  );
+
+  if (!mounted) {
+    return <div className="soara-home-intro-fallback" aria-hidden="true" />;
+  }
+  return createPortal(intro, document.body);
+}
+
+function MissionBlock({ mission, index, reduceMotion }) {
+  const blockRef = useRef(null);
   const videoRef = useRef(null);
   const [currentVideoIndex, setCurrentVideoIndex] = useState(0);
-  const [isHovering, setIsHovering] = useState(false);
-
-  // 単一動画か複数動画かを判定
+  const [isInView, setIsInView] = useState(false);
+  const [isRevealed, setIsRevealed] = useState(false);
   const videos = mission.videos || (mission.video ? [mission.video] : []);
-  const hasMultipleVideos = videos.length > 1;
   const currentVideo = videos[currentVideoIndex];
+  const hasMultipleVideos = videos.length > 1;
+  const number = String(index + 1).padStart(2, "0");
+  const englishTitle = index === 0 ? "FLY THE DREAM" : "SHARE THE JOY OF MAKING";
 
-  // 動画インデックスが変わったら新しい動画を再生
   useEffect(() => {
-    if (isHovering && videoRef.current) {
-      videoRef.current.play().catch(err => console.log("Video play failed:", err));
-    }
-  }, [currentVideoIndex, isHovering]);
+    const block = blockRef.current;
+    if (!block) return undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsInView(entry.isIntersecting);
+        if (entry.isIntersecting) {
+          setIsRevealed(true);
+        }
+      },
+      { threshold: 0.5, rootMargin: "0px 0px -8% 0px" },
+    );
+    observer.observe(block);
+    return () => observer.disconnect();
+  }, []);
 
-  const handleMouseEnter = () => {
-    setIsHovering(true);
-    if (videoRef.current) {
-      videoRef.current.play().catch(err => console.log("Video play failed:", err));
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (isInView && !reduceMotion) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
     }
-  };
-
-  const handleMouseLeave = () => {
-    setIsHovering(false);
-    if (videoRef.current) {
-      videoRef.current.pause();
-      videoRef.current.currentTime = 0;
-    }
-    // マウスを離したら最初の動画にリセット
-    setCurrentVideoIndex(0);
-  };
+  }, [isInView, reduceMotion, currentVideoIndex]);
 
   const handleVideoEnded = () => {
     if (hasMultipleVideos) {
-      // 複数動画の場合、次の動画に進む（最後の動画なら最初に戻る）
-      setCurrentVideoIndex((prev) => (prev + 1) % videos.length);
+      setCurrentVideoIndex((current) => (current + 1) % videos.length);
     }
   };
 
+  const englishTitleLines = index === 1 ? ["SHARE THE JOY", "OF MAKING"] : [englishTitle];
+
   return (
-    <article
-      className="group relative flex flex-col justify-center overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-panel to-well shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
-      style={{ minHeight: "350px" }}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+    <section
+      ref={blockRef}
+      className={`soara-mission-block ${isRevealed || reduceMotion ? "is-revealed" : ""}`}
+      data-direction={index === 0 ? "right" : "left"}
     >
-      {/* 背景動画 */}
       {currentVideo && (
         <video
           key={currentVideo}
           ref={videoRef}
-          className="absolute inset-0 h-full w-full object-cover opacity-70 transition-opacity duration-300 group-hover:opacity-100"
+          className="soara-mission-video"
           muted
           loop={!hasMultipleVideos}
           playsInline
+          preload="metadata"
+          aria-hidden="true"
           onEnded={handleVideoEnded}
         >
           <source src={currentVideo} type="video/mp4" />
         </video>
       )}
-
-      {/* オーバーレイ */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#070d17]/85 via-[#0a1322]/75 to-[#070d17]/85 transition group-hover:from-[#070d17]/60 group-hover:via-[#0a1322]/50 group-hover:to-[#070d17]/60" />
-
-      {/* コンテンツ */}
-      <div className="relative z-10 w-full space-y-6 p-8">
-        <div className="space-y-4">
-          <h3 className="text-2xl font-bold text-ink whitespace-pre-line leading-tight">
-            {mission.title}
-          </h3>
-          <p className="text-base text-ink-2 leading-relaxed">
-            {mission.description}
-          </p>
-        </div>
+      <div className="soara-mission-video-overlay" aria-hidden="true" />
+      <div className="soara-mission-center-statement">
+        <span className="soara-mission-number">{number}</span>
+        <h3 className="soara-mission-english-title">
+          {englishTitleLines.map((line) => <span key={line}>{line}</span>)}
+        </h3>
+        <p className="soara-mission-japanese-title">{mission.title}</p>
       </div>
-    </article>
+      <div className="soara-mission-description">
+        <p className="soara-mission-description-eyebrow">{number} / {englishTitle}</p>
+        <h3 className="soara-mission-description-title">{mission.title}</h3>
+        <p className="soara-mission-description-body">{mission.description}</p>
+        {mission.credit && <p className="soara-mission-source">{mission.credit}</p>}
+      </div>
+      <p className="soara-mission-scroll-guide" aria-hidden="true">SCROLL TO REVEAL <span>↓</span></p>
+    </section>
   );
 }
 
@@ -103,8 +169,14 @@ export default function Home() {
   const pick = (entry) => (language === "en" ? entry.en : entry.jp);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [reduceMotion, setReduceMotion] = useState(false);
-  const intervalRef = useRef(null);
   const [faceIndex, setFaceIndex] = useState(0);
+  const [introPhase, setIntroPhase] = useState("visible");
+  const heroTitleRef = useRef(null);
+  const postSloganRef = useRef(null);
+  const introExitTimerRef = useRef(null);
+  const introScrollTimerRef = useRef(null);
+  const introWheelDeltaRef = useRef(0);
+  const introTouchStartRef = useRef(null);
   const meta = contentData.meta || { members: 21, schools: 13, schoolsNote: "全国13校・アメリカ含む" };
   const homeMissions =
     language === "en"
@@ -142,6 +214,10 @@ export default function Home() {
             "We analyze past records, design for stability, and prepare the team to break the next barrier in the glider division.",
         }
       : contentData.home.goal2026;
+  const goalHeadlineLines =
+    language === "jp" && goal2026.headline === "私たちが挑んだ「200m」という壁"
+      ? ["私たちが挑んだ、", "「200m」", "という壁"]
+      : [goal2026.headline];
   const pageNavigation =
     language === "en"
       ? [
@@ -210,6 +286,29 @@ export default function Home() {
       : contentData.home.notifications;
 
   useEffect(() => {
+    const isIntroActive = introPhase === "visible" || introPhase === "leaving";
+    const surface = document.querySelector(".soara-surface");
+    if (!isIntroActive) {
+      surface?.removeAttribute("inert");
+      surface?.removeAttribute("data-intro-state");
+      document.body.classList.remove("soara-intro-open");
+      return undefined;
+    }
+    surface?.setAttribute("inert", "");
+    surface?.setAttribute("data-intro-state", introPhase);
+    document.body.classList.add("soara-intro-open");
+    return () => {
+      surface?.removeAttribute("inert");
+      document.body.classList.remove("soara-intro-open");
+    };
+  }, [introPhase]);
+
+  useEffect(() => () => {
+    if (introExitTimerRef.current) window.clearTimeout(introExitTimerRef.current);
+    if (introScrollTimerRef.current) window.clearTimeout(introScrollTimerRef.current);
+  }, []);
+
+  useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     setReduceMotion(media.matches);
     const handler = (event) => setReduceMotion(event.matches);
@@ -218,12 +317,23 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    if (reduceMotion) return;
-    intervalRef.current = setInterval(() => {
+    if (reduceMotion || heroImages.length <= 1) return;
+    const timer = window.setTimeout(() => {
       setCurrentSlide((prev) => (prev + 1) % heroImages.length);
     }, 4500);
-    return () => clearInterval(intervalRef.current);
-  }, [reduceMotion]);
+    return () => window.clearTimeout(timer);
+  }, [currentSlide, reduceMotion]);
+
+  useEffect(() => {
+    if (heroImages.length < 2) return;
+    const next = heroImages[(currentSlide + 1) % heroImages.length];
+    const previous = heroImages[(currentSlide - 1 + heroImages.length) % heroImages.length];
+    [next, previous].forEach((slide) => {
+      const image = new window.Image();
+      image.src = slide.src;
+      image.decode?.().catch(() => {});
+    });
+  }, [currentSlide]);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -241,14 +351,69 @@ export default function Home() {
     setCurrentSlide(safeIndex);
   };
 
+  const startIntroExit = useCallback(() => {
+    if (introPhase === "leaving" || introPhase === "entered") return;
+    window.scrollTo(0, 0);
+    setIntroPhase("leaving");
+    window.dispatchEvent(new CustomEvent("soara:site-entered"));
+    introScrollTimerRef.current = window.setTimeout(() => {
+      const target = postSloganRef.current;
+      if (target) {
+        const mobileHeaderOffset = window.innerWidth < 1024 ? 68 : 0;
+        window.scrollTo(0, target.getBoundingClientRect().top + window.scrollY - mobileHeaderOffset);
+      }
+    }, reduceMotion ? 0 : 220);
+    introExitTimerRef.current = window.setTimeout(() => {
+      setIntroPhase("entered");
+      postSloganRef.current?.focus({ preventScroll: true });
+    }, reduceMotion ? 200 : 1080);
+  }, [introPhase, reduceMotion]);
+
+  useEffect(() => {
+    if (introPhase !== "visible") return undefined;
+    const onWheel = (event) => {
+      if (event.deltaY <= 0) return;
+      introWheelDeltaRef.current += event.deltaY;
+      if (introWheelDeltaRef.current >= WHEEL_THRESHOLD) startIntroExit();
+    };
+    const onTouchStart = (event) => {
+      const touch = event.touches[0];
+      introTouchStartRef.current = touch ? { x: touch.clientX, y: touch.clientY } : null;
+    };
+    const onTouchMove = (event) => {
+      const touch = event.touches[0];
+      const start = introTouchStartRef.current;
+      if (!touch || !start) return;
+      const deltaY = start.y - touch.clientY;
+      const deltaX = Math.abs(start.x - touch.clientX);
+      if (deltaY >= TOUCH_THRESHOLD && deltaY > deltaX) startIntroExit();
+    };
+    const onKeyDown = (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (["ArrowDown", "PageDown", " ", "Enter"].includes(event.key)) {
+        event.preventDefault();
+        startIntroExit();
+      }
+    };
+    window.addEventListener("wheel", onWheel, { passive: true });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: true });
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [introPhase, startIntroExit]);
+
   return (
-    <div className="relative flex min-h-screen flex-col">
+    <div className="soara-home relative flex min-h-screen flex-col">
+      {introPhase !== "entered" && (
+        <HomeIntro phase={introPhase} onEnter={startIntroExit} language={language} />
+      )}
       <div className="pointer-events-none absolute inset-0 soara-grid" aria-hidden />
-      <FlightReport />
-
-      <CrowdfundingCard />
-
-      <section id="main-hero" className="relative isolate overflow-hidden px-6 pb-16 pt-28 sm:px-8 lg:px-12">
+      <section id="main-hero" className="soara-home-hero theme-dark-gradient relative isolate overflow-hidden px-6 pb-16 pt-28 sm:px-8 lg:px-12">
         <div
           className="absolute inset-0 -z-20 bg-cover bg-center bg-no-repeat"
           style={{ backgroundImage: "url('/images/website-hero-mk3.png')" }}
@@ -263,25 +428,28 @@ export default function Home() {
           className="pointer-events-none absolute inset-0 -z-5 soara-grid opacity-100 mix-blend-multiply"
           aria-hidden
         />
-        <div className="mx-auto grid max-w-screen-xl items-start gap-10 lg:grid-cols-[1.05fr_0.95fr]">
-          <div className="space-y-8">
+        <div className="soara-hero-shell">
+          <div className="soara-hero-content space-y-8">
             <div className="space-y-4">
-              <p className="inline-flex items-center gap-3 text-sm uppercase tracking-[0.2em] text-hud">
+              <p className="soara-hero-eyebrow inline-flex items-center gap-3 text-sm uppercase tracking-[0.2em] text-hud">
                 <span className="h-px w-8 bg-hud/60" aria-hidden />
                 2026 Birdman Contest Glider Division
               </p>
-              <h1 className="text-4xl font-bold leading-tight text-ink sm:text-5xl lg:text-[52px]">
-                {L("常識の向こうへ、", "Beyond the limits,")}
-                <br />
-                {L("碧空の彼方へ。", "beyond the blue sky.")}
+              <h1 ref={heroTitleRef} tabIndex={-1} className="soara-hero-slogan text-4xl font-bold leading-tight text-ink sm:text-5xl lg:text-[52px]">
+                <span className="soara-hero-slogan-line soara-hero-slogan-line-first">
+                  {L("常識の向こうへ、", "Beyond the limits,")}
+                </span>
+                <span className="soara-hero-slogan-line soara-hero-slogan-line-second">
+                  {L("碧空の彼方へ。", "beyond the blue sky.")}
+                </span>
               </h1>
-              <p className="mt-3 text-base font-semibold tracking-tight text-ink sm:text-lg lg:text-xl">
+              <p className="soara-hero-english mt-3 text-base font-semibold tracking-tight text-ink sm:text-lg lg:text-xl">
                 {L(
                   "Beyond the limits, beyond the blue sky.",
                   "A high school team aiming to soar at Birdman 2026."
                 )}
               </p>
-            <div className="max-w-2xl space-y-8 text-lg leading-relaxed text-ink-2">
+            <div className="soara-hero-description max-w-2xl space-y-8 text-lg leading-relaxed text-ink-2">
               <p>
                 {L(
                   `全国と海外から集まった${meta.members}人の高校生が、史上初の高校生有志チームとして2026年鳥人間コンテスト滑空機部門に出場しました。`,
@@ -297,7 +465,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+            <div className="soara-hero-actions flex flex-col gap-4 sm:flex-row sm:items-center">
               <a
                 href="/supporters"
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#369bff] to-[#0050a7] px-6 py-3 text-base font-semibold text-white shadow-soara transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#369bff]"
@@ -324,20 +492,34 @@ export default function Home() {
 
           </div>
 
-          <div className="relative flex h-full flex-col">
+        </div>
+      </section>
+
+      <div ref={postSloganRef} id="home-after-slogan" tabIndex={-1}>
+        <FlightReport />
+      </div>
+
+      <CrowdfundingCard />
+
+      <section className="soara-intro-media-section">
+          <div className="soara-hero-media-grid relative">
             <div className="absolute inset-0 -z-10 translate-x-6 translate-y-6 rounded-3xl bg-gradient-to-br from-sky/10 via-panel to-well blur-2xl" />
-            <div className="relative overflow-hidden rounded-3xl border border-line bg-panel shadow-2xl">
+            <div className="soara-hero-carousel relative overflow-hidden rounded-3xl border border-line bg-panel shadow-2xl">
               <div className="absolute inset-0 bg-gradient-to-t from-black/35 to-black/0" />
-              <div className="relative h-[360px] w-full overflow-hidden sm:h-[420px]">
+              <div className="soara-carousel-viewport relative h-[360px] w-full overflow-hidden sm:h-[420px]">
                 {heroImages.map((image, index) => (
-                  <img
+                  <div
                     key={image.src}
-                    src={image.src}
-                    alt={pick(image.caption)}
-                    className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
-                      index === currentSlide ? "opacity-100" : "opacity-0"
-                    }`}
-                  />
+                    aria-hidden={index !== currentSlide}
+                    className={`soara-carousel-slide ${index === currentSlide ? "is-active" : ""}`}
+                  >
+                    <img
+                      src={image.src}
+                      alt={pick(image.caption)}
+                      className="h-full w-full object-cover"
+                      decoding="async"
+                    />
+                  </div>
                 ))}
               </div>
               <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-3 rounded-xl bg-black/40 px-4 py-3 text-white backdrop-blur">
@@ -387,18 +569,18 @@ export default function Home() {
                 ))}
               </div>
             </div>
-            <div className="mt-4 rounded-2xl border border-line bg-panel/90 p-4 shadow-sm lg:mt-auto">
+            <div className="soara-member-preview-stack mt-4 rounded-2xl border border-line bg-panel/90 p-4 shadow-sm lg:mt-auto">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ink-3">
                 Meet the Faces
               </p>
-              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              <div className="mt-3 grid gap-3">
                 {[0, 1].map((offset) => {
                   const src = faceGallery[(faceIndex + offset) % faceGallery.length];
                   return (
                     <Link
                       key={src}
                       href="/members"
-                      className="group relative block h-36 overflow-hidden rounded-xl bg-panel-2 ring-1 ring-line"
+                      className="soara-member-preview-item group relative block h-36 overflow-hidden rounded-xl bg-panel-2 ring-1 ring-line"
                     >
                       <img
                         src={src}
@@ -406,7 +588,7 @@ export default function Home() {
                         className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                         loading="lazy"
                       />
-                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/45 to-transparent px-3 py-2 text-xs font-semibold text-white">
+                      <div className="soara-member-preview-label absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/45 to-transparent px-3 py-2 text-xs font-semibold text-white">
                         {L("メンバー紹介へ →", "Meet the members →")}
                       </div>
                     </Link>
@@ -415,49 +597,56 @@ export default function Home() {
               </div>
             </div>
           </div>
-        </div>
       </section>
 
-      <section className="bg-panel px-6 py-16 sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-screen-xl space-y-12">
-          <div className="text-center">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-ink-3">
-              Mission
+      <section className="soara-home-mission" aria-labelledby="mission-title">
+        <header className="soara-mission-intro">
+          <div className="soara-mission-intro-inner">
+            <p className="soara-mission-intro-eyebrow">Mission</p>
+            <h2 id="mission-title" className="soara-mission-intro-title">
+              {L("SOARAのミッション", "SOARA’s Mission")}
+            </h2>
+            <p className="soara-mission-intro-lead">
+              {L(
+                "飛ばす夢とものづくりの楽しさ、両方を次世代に届けるための2本柱です。",
+                "Two pillars to deliver both the dream of flight and the joy of making to the next generation."
+              )}
             </p>
-              <h2 className="mt-2 text-3xl font-bold text-ink sm:text-4xl">
-                {L("SOARAのミッション", "SOARA’s Mission")}
-              </h2>
-              <p className="mt-3 text-lg text-ink-2">
-                {L(
-                  "飛ばす夢とものづくりの楽しさ、両方を次世代に届けるための2本柱です。",
-                  "Two pillars to deliver both the dream of flight and the joy of making to the next generation."
-                )}
-              </p>
-            </div>
-          <div className="grid gap-6 md:grid-cols-2">
-            {homeMissions.map((mission) => (
-              <div key={mission.title} className="space-y-2">
-                <MissionCard mission={mission} />
-                {mission.credit && (
-                  <p className="text-right text-xs text-ink-3">
-                    {mission.credit}
-                  </p>
-                )}
-              </div>
-            ))}
           </div>
+        </header>
+        <div className="soara-mission-stage">
+          {homeMissions.map((mission, index) => (
+            <MissionBlock
+              key={mission.title}
+              mission={mission}
+              index={index}
+              reduceMotion={reduceMotion}
+            />
+          ))}
         </div>
       </section>
 
-      <section className="px-6 py-16 sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-screen-xl overflow-hidden rounded-3xl border border-[#369bff]/20 bg-gradient-to-br from-sky/10 via-panel to-well shadow-soara">
-          <div className="grid gap-10 p-10 lg:grid-cols-[1.1fr_0.9fr] lg:p-12">
-            <div className="space-y-5">
+      <section className="soara-home-target theme-light px-6 py-16 sm:px-8 lg:px-12">
+        <div className="soara-challenge-inner mx-auto max-w-screen-xl overflow-hidden rounded-3xl border border-[#369bff]/20 bg-gradient-to-br from-sky/10 via-panel to-well shadow-soara">
+          <div className="soara-challenge-layout grid gap-10 p-10 lg:p-12">
+            <div className="soara-challenge-copy space-y-5">
               <p className="text-sm font-semibold uppercase tracking-[0.2em] text-ink-3">
                 {goal2026.label}
               </p>
-              <h3 className="text-3xl font-bold text-ink">
-                {goal2026.headline}
+              <h3 className="soara-challenge-title text-3xl font-bold text-ink">
+                {goalHeadlineLines.map((line, index) => (
+                  <span key={`${line}-${index}`}>
+                    {line === "「200m」" ? (
+                      <span className="soara-challenge-distance">
+                        <span className="soara-challenge-bracket soara-challenge-bracket-open">「</span>
+                        200m
+                        <span className="soara-challenge-bracket soara-challenge-bracket-close">」</span>
+                      </span>
+                    ) : (
+                      line
+                    )}
+                  </span>
+                ))}
               </h3>
               <p className="text-lg leading-relaxed text-ink-2 whitespace-pre-line">
                 {goal2026.description}
@@ -478,7 +667,7 @@ export default function Home() {
                 </a>
               </div>
             </div>
-            <div className="relative lg:-mt-6">
+            <div className="soara-challenge-media relative lg:-mt-6">
               <div className="absolute inset-0 -z-10 translate-x-4 translate-y-4 rounded-2xl bg-gradient-to-br from-[#369bff]/25 via-panel to-transparent blur-2xl" />
               <div className="space-y-4">
                 <div className="overflow-hidden rounded-2xl border border-line bg-panel shadow-lg">
@@ -508,9 +697,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-panel px-6 py-16 sm:px-8 lg:px-12">
+      <section className="soara-explore-section theme-dark bg-panel px-6 py-16 sm:px-8 lg:px-12">
         <div className="mx-auto max-w-screen-xl space-y-10">
-          <div className="text-center">
+          <div className="soara-explore-heading text-center">
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-ink-3">
               Explore
             </p>
@@ -519,36 +708,39 @@ export default function Home() {
             </h3>
           </div>
           <div className="grid gap-6 md:grid-cols-2">
-            {pageNavigation.map((nav) => (
+            {pageNavigation.map((nav, index) => {
+              const ExploreIcon = exploreIcons[index % exploreIcons.length];
+              return (
               <a
                 key={nav.href}
                 href={nav.href}
-                className="group relative block overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-panel to-well p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                className="soara-explore-card group relative block overflow-hidden p-7"
               >
-                <div className="absolute inset-0 bg-gradient-to-r from-[#369bff]/8 to-transparent opacity-0 transition group-hover:opacity-100" />
                 <div className="relative flex items-start gap-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-sky/15 text-2xl">
-                    {nav.icon}
+                  <div className="soara-explore-icon flex h-11 w-11 shrink-0 items-center justify-center">
+                    <ExploreIcon aria-hidden="true" strokeWidth={1.65} />
                   </div>
                   <div className="space-y-2">
                     <h4 className="text-xl font-semibold text-ink">
                       {nav.title}
                     </h4>
                     <p className="text-sm text-ink-2">{nav.description}</p>
-                    <span className="inline-flex items-center gap-1 text-sm font-semibold text-sky">
-                      {L("詳しく見る →", "Learn more →")}
+                    <span className="soara-explore-link inline-flex items-center gap-2 text-sm font-semibold text-sky">
+                      {L("詳しく見る", "Learn more")}
+                      <span aria-hidden>→</span>
                     </span>
                   </div>
                 </div>
               </a>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
       <InstagramFeed />
 
-      <section className="px-6 pb-20 sm:px-8 lg:px-12">
+      <section className="soara-home-news theme-light px-6 pb-20 sm:px-8 lg:px-12">
         <div className="mx-auto max-w-screen-xl space-y-6">
           <div className="flex items-center justify-between">
             <div>

@@ -171,7 +171,7 @@ export default function AboutPage() {
   const introPanelTranslate = 68 - introReveal * 68;
 
   return (
-    <div className="relative flex flex-col px-6 pb-20 pt-24 sm:px-8 lg:px-12">
+    <div className="soara-team-page relative flex flex-col px-6 pb-20 pt-24 sm:px-8 lg:px-12">
       <div className="absolute inset-0 soara-grid pointer-events-none" aria-hidden />
       <div className="mx-auto flex w-full max-w-screen-xl flex-col gap-14">
         <section
@@ -206,20 +206,20 @@ export default function AboutPage() {
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="h-2 w-2 rounded-full bg-[#00d4ff]" />
-                        <p className="text-sm font-semibold uppercase tracking-[0.24em] text-white/68">
+                        <p className="soara-team-hero-eyebrow text-sm font-semibold uppercase tracking-[0.24em] text-white/68">
                           Team Story
                         </p>
                       </div>
-                      <h1 className="mt-4 text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
+                      <h1 className="soara-team-hero-title mt-4 text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
                         {pick(introTitle)}
                       </h1>
-                      <p className="mt-4 max-w-2xl text-xl font-semibold leading-tight text-white sm:text-2xl lg:text-3xl">
+                      <p className="soara-team-hero-lead mt-4 max-w-2xl text-xl font-semibold leading-tight text-white sm:text-2xl lg:text-3xl">
                         {L(
                           "史上初の難題に挑むため集った若き挑戦者たち",
                           "Young challengers united to take on an unprecedented challenge"
                         )}
                       </p>
-                      <div className="mt-6 space-y-4 text-base leading-8 text-white/84 sm:text-lg">
+                      <div className="soara-team-hero-description mt-6 space-y-4 text-base leading-8 text-white/84 sm:text-lg">
                       {introList.map((para, idx) => (
                         <p key={idx}>{para}</p>
                       ))}

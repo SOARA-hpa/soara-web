@@ -69,7 +69,7 @@ export default function RootLayout({ children }) {
         <LanguageProvider>
           <div className="soara-surface flex min-h-screen flex-col">
             <NavBar />
-            <main className="flex-1">{children}</main>
+            <main className="site-main flex-1">{children}</main>
             <PageFooter />
             <CrowdfundingBanner />
           </div>

@@ -104,7 +104,7 @@ function WingStructureComparison({ L }) {
           <img
             src="/images/structure/wing-structure-before.png"
             alt={L("翼構造（骨組みのみ）", "Wing structure (frame only)")}
-            className="h-full w-full object-cover"
+            className="soara-wing-structure-before-image h-full w-full object-cover"
             onError={() => {
               setShowBefore(false);
             }}
@@ -409,12 +409,32 @@ export default function AircraftPage() {
   const visibleSpecs = openSpecs ? specs : specs.slice(0, 3);
 
   return (
-    <div className="relative flex flex-col px-6 pb-20 pt-24 sm:px-8 lg:px-12">
+    <div className="soara-aircraft-page relative flex flex-col pb-20">
       <div
         className="absolute inset-0 soara-grid pointer-events-none"
         aria-hidden
       />
-      <div className="mx-auto flex w-full max-w-screen-xl flex-col gap-14">
+      <div className="soara-aircraft-content mx-auto flex w-full max-w-screen-xl flex-col gap-14">
+        <section className="soara-aircraft-viewer-hero theme-dark" aria-label={L("機体3Dビューア", "Aircraft 3D viewer")}>
+          <div className="soara-aircraft-canvas">
+            <Suspense fallback={<div className="soara-aircraft-loading">SOARA-{selected}<span>LOADING AIRCRAFT MODEL</span></div>}>
+              <AircraftModel3D aircraft={selected} />
+            </Suspense>
+          </div>
+          <div className="soara-aircraft-viewer-header">
+            <p>{aircraft.status}</p>
+            <h1>SOARA-{selected}</h1>
+            <span>{aircraft.note}</span>
+          </div>
+          <div className="soara-aircraft-selector" role="tablist" aria-label={L("機体を選択", "Select aircraft")}>
+            {["X1", "X2", "X3"].map((id, index) => (
+              <button key={id} type="button" role="tab" aria-selected={selected === id} onClick={() => { setSelected(id); setOpenSpecs(false); }}>
+                <span aria-hidden>{String(index + 1).padStart(2, "0")}</span> SOARA-{id}
+              </button>
+            ))}
+          </div>
+          <a href="#aircraft-details" className="soara-aircraft-scroll">SCROLL TO EXPLORE <span aria-hidden>↓</span></a>
+        </section>
         <header className="rounded-3xl bg-panel/90 p-8 shadow-soara ring-1 ring-line">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-ink-3">
             Aircraft
@@ -431,7 +451,7 @@ export default function AircraftPage() {
                 )}
               </p>
             </div>
-            <div className="inline-flex rounded-xl bg-well p-1 ring-1 ring-line">
+            <div className="soara-aircraft-journey-selector inline-flex rounded-xl bg-well p-1 ring-1 ring-line">
               {["X1", "X2", "X3"].map((id) => (
                 <button
                   key={id}
@@ -485,8 +505,8 @@ export default function AircraftPage() {
           </div>
         </header>
 
-        <section className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-          <div className="overflow-hidden rounded-3xl border border-line bg-panel shadow-2xl">
+        <section id="aircraft-details" className="soara-aircraft-details grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+          {false && (<div className="overflow-hidden rounded-3xl border border-line bg-panel shadow-2xl">
             <div className="relative h-[360px] w-full bg-well sm:h-[420px]">
               <Suspense
                 fallback={
@@ -504,7 +524,7 @@ export default function AircraftPage() {
                 )}
               </div>
             </div>
-          </div>
+          </div>)}
 
           <div
             className={`space-y-4 rounded-3xl bg-panel p-6 shadow-sm ring-1 ring-line overflow-hidden transition-all duration-300 ${

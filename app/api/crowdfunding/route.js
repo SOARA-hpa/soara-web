@@ -36,10 +36,21 @@ export async function GET() {
   if (!cf.url) return NextResponse.json(fallback);
 
   try {
-    const res = await fetch(cf.url, {
+    const controller = new AbortController();
+    let timeout;
+    const request = fetch(cf.url, {
       headers: { "User-Agent": "SOARA-Website/1.0 (+https://soarahpa.com)" },
       next: { revalidate },
+      signal: controller.signal,
+    }).catch(() => null);
+    const expires = new Promise((resolve) => {
+      timeout = setTimeout(() => {
+        controller.abort();
+        resolve(null);
+      }, 8000);
     });
+    const res = await Promise.race([request, expires]);
+    clearTimeout(timeout);
     if (!res.ok) return NextResponse.json(fallback);
 
     const html = await res.text();

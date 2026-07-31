@@ -82,7 +82,7 @@ export default function AircraftModel3D({ aircraft = 'X1', className = '' }) {
     <div className={`w-full h-full relative ${className}`}>
       <Canvas
         shadows
-        dpr={[1, 2]}
+        dpr={[1, 1.75]}
         gl={{ antialias: true }}
         style={{ background: 'transparent' }}
       >
@@ -114,7 +114,7 @@ export default function AircraftModel3D({ aircraft = 'X1', className = '' }) {
       </Canvas>
 
       {/* コントロールパネル */}
-      <div className="absolute bottom-4 left-4 bg-black/70 backdrop-blur-sm rounded-lg p-3 text-white z-10">
+      <div className="soara-aircraft-model-controls absolute bottom-4 left-4 bg-black/70 backdrop-blur-sm rounded-lg p-3 text-white z-10">
         <button
           onClick={() => setAutoRotate(!autoRotate)}
           className="flex items-center gap-2 text-sm hover:text-blue-400 transition-colors"
@@ -142,7 +142,7 @@ export default function AircraftModel3D({ aircraft = 'X1', className = '' }) {
       </div>
 
       {/* 操作説明 */}
-      <div className="absolute top-4 right-4 bg-black/70 backdrop-blur-sm rounded-lg p-3 text-white text-xs z-10">
+      <div className="soara-aircraft-model-instructions absolute top-4 right-4 bg-black/70 backdrop-blur-sm rounded-lg p-3 text-white text-xs z-10">
         <p className="font-semibold mb-1">操作方法:</p>
         <ul className="space-y-1 text-gray-300">
           <li>• ドラッグ: 回転</li>

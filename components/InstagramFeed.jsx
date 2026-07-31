@@ -14,6 +14,7 @@
  */
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import contentData from "../data/content.json";
 import { useLanguage } from "../contexts/LanguageContext";
 
@@ -88,7 +89,7 @@ export default function InstagramFeed() {
   useInstagramEmbedScript(hasPosts);
 
   return (
-    <section className="relative px-6 py-16 sm:px-8 lg:px-12">
+    <section className="soara-social-section theme-dark relative px-6 py-16 sm:px-8 lg:px-12">
       <div className="mx-auto max-w-screen-xl space-y-10">
         <div className="text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-hud">
@@ -113,8 +114,18 @@ export default function InstagramFeed() {
             href={ig.profileUrl || "https://www.instagram.com/soara.hpa/"}
             target="_blank"
             rel="noopener noreferrer"
-            className="group mx-auto flex max-w-2xl flex-col items-center gap-3 rounded-3xl border border-line bg-panel p-10 text-center shadow-sm transition hover:-translate-y-1 hover:border-line-2 hover:shadow-soara"
+            className="soara-instagram-profile-card group relative isolate mx-auto flex min-h-[220px] max-w-2xl flex-col items-center justify-center gap-3 overflow-hidden rounded-lg border border-line p-10 text-center transition hover:-translate-y-1 hover:border-line-2"
           >
+            <Image
+              src="/images/social/instagram-card-bg.webp"
+              alt=""
+              aria-hidden="true"
+              fill
+              sizes="(max-width: 768px) 92vw, 630px"
+              className="soara-instagram-profile-image object-cover"
+            />
+            <span className="soara-instagram-profile-overlay" aria-hidden="true" />
+            <span className="soara-instagram-profile-content">
             <span className="text-sm font-semibold uppercase tracking-[0.2em] text-ink-3">
               Instagram
             </span>
@@ -127,6 +138,7 @@ export default function InstagramFeed() {
             <span className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-sky group-hover:text-soara-200">
               {language === "en" ? "Open profile" : "プロフィールを見る"}
               <span aria-hidden>↗</span>
+            </span>
             </span>
           </a>
         )}
@@ -145,7 +157,7 @@ export default function InstagramFeed() {
             href={ig.xUrl || "https://x.com/soara_hpa"}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl border border-line bg-panel px-6 py-3 text-base font-semibold text-ink shadow-lg transition hover:bg-panel-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-2"
+            className="soara-social-x-button inline-flex items-center gap-2 rounded-xl border border-line bg-panel px-6 py-3 text-base font-semibold text-ink shadow-lg transition hover:bg-panel-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-2"
           >
             {language === "en" ? "Follow on X" : "Xをフォロー"}
             <span aria-hidden>↗</span>

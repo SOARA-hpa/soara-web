@@ -68,7 +68,7 @@ export default function FlightReport() {
   if (!fr.enabled) return null;
 
   return (
-    <section className="relative isolate left-1/2 right-1/2 w-screen -translate-x-1/2 overflow-hidden bg-canvas">
+    <section className="theme-dark relative isolate left-1/2 right-1/2 w-screen -translate-x-1/2 overflow-hidden bg-canvas">
       <div className="relative min-h-[88vh]">
         {fr.photo ? (
           <>

@@ -1,7 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
+import { AnimatePresence, motion } from "framer-motion";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import contentData from "../../data/content.json";
 import membersData from "../../data/members.json";
 import { useLanguage } from "../../contexts/LanguageContext";
@@ -13,14 +16,85 @@ const members = membersData;
 
 const MembersPage = () => {
   const [hoveredMember, setHoveredMember] = useState(null);
+  const [activeIndex, setActiveIndex] = useState(null);
+  const triggerRefs = useRef([]);
+  const profileContentRef = useRef(null);
+  const profileDialogRef = useRef(null);
+  const openedFromIndexRef = useRef(null);
+  const profileWasOpenRef = useRef(false);
   const { language } = useLanguage();
   const L = (jp, en) => (language === "en" ? en : jp);
+  const activeMember = activeIndex === null ? null : members[activeIndex];
+  const isProfileOpen = activeIndex !== null;
+
+  useEffect(() => {
+    if (activeIndex === null) return;
+    const scrollY = window.scrollY;
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    const previousStyles = {
+      overflow: document.body.style.overflow,
+      position: document.body.style.position,
+      top: document.body.style.top,
+      width: document.body.style.width,
+      paddingRight: document.body.style.paddingRight,
+    };
+    const move = (direction) => {
+      setActiveIndex((index) => (index + direction + members.length) % members.length);
+    };
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") setActiveIndex(null);
+      if (event.key === "ArrowLeft") move(-1);
+      if (event.key === "ArrowRight") move(1);
+      if (event.key !== "Tab") return;
+      const focusable = profileDialogRef.current?.querySelectorAll(
+        'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])',
+      );
+      if (!focusable?.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.body.style.overflow = "hidden";
+    document.body.style.position = "fixed";
+    document.body.style.top = `-${scrollY}px`;
+    document.body.style.width = "100%";
+    document.body.style.paddingRight = `${scrollbarWidth}px`;
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      Object.assign(document.body.style, previousStyles);
+      window.scrollTo(0, scrollY);
+      triggerRefs.current[openedFromIndexRef.current]?.focus();
+    };
+  // Keep the page lock stable while moving between members.
+  }, [isProfileOpen]);
+
+  useEffect(() => {
+    if (activeIndex === null) {
+      profileWasOpenRef.current = false;
+      return;
+    }
+    requestAnimationFrame(() => {
+      profileContentRef.current?.scrollTo({ top: 0, behavior: "auto" });
+      if (!profileWasOpenRef.current) {
+        profileDialogRef.current?.querySelector("button")?.focus();
+      }
+      profileWasOpenRef.current = true;
+    });
+  }, [activeIndex]);
 
   return (
-    <div className="relative flex flex-col px-6 pb-20 pt-24 sm:px-8 lg:px-12">
+    <div className="soara-members-page theme-light relative flex flex-col pb-20 pt-24">
       <div className="absolute inset-0 soara-grid pointer-events-none" aria-hidden />
-      <div className="mx-auto flex w-full max-w-screen-xl flex-col gap-10">
-        <header className="space-y-3 rounded-3xl bg-panel/90 p-8 shadow-soara ring-1 ring-line">
+      <div className="flex w-full flex-col gap-10">
+        <header className="soara-members-header mx-auto w-full max-w-screen-xl space-y-3 px-6 sm:px-8 lg:px-12">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-ink-3">
             Members
           </p>
@@ -38,8 +112,8 @@ const MembersPage = () => {
           </p>
         </header>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {members.map((member) => {
+        <div className="soara-members-grid grid grid-cols-1">
+          {members.map((member, index) => {
             const displayImage =
               hoveredMember === member.name && member.altImage
                 ? member.altImage
@@ -47,42 +121,63 @@ const MembersPage = () => {
             const displayName = language === "en" ? member.englishName : member.name;
             const subName = language === "en" ? member.name : member.englishName;
             return (
-            <div
+            <article
               key={member.name}
-              className="flex h-full flex-col rounded-2xl bg-panel p-6 shadow-sm ring-1 ring-line transition hover:-translate-y-1 hover:shadow-lg"
+              className={`soara-member-unit ${Math.floor(index / 2) % 2 === 1 ? "soara-member-unit-reverse" : ""}`}
+              ref={(node) => { triggerRefs.current[index] = node; }}
+              role="button"
+              tabIndex={0}
+              aria-label={L(`${member.name}のプロフィールを開く`, `Open ${member.englishName}'s profile`)}
+              onClick={() => {
+                openedFromIndexRef.current = index;
+                setActiveIndex(index);
+              }}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  openedFromIndexRef.current = index;
+                  setActiveIndex(index);
+                }
+              }}
               onMouseEnter={() => setHoveredMember(member.name)}
               onMouseLeave={() => setHoveredMember(null)}
             >
-              <div className="mb-4 flex justify-center">
-                <div className="relative h-32 w-32 overflow-hidden rounded-2xl ring-2 ring-sky/25">
+              <div className="soara-member-photo relative overflow-hidden">
+                <motion.div
+                  className="absolute inset-0"
+                  layoutId={`member-photo-${member.name}`}
+                  transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                >
                   <Image
                     src={displayImage}
                     alt={member.name}
                     fill
                     className="object-cover"
-                    sizes="128px"
+                    sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 25vw"
                   />
-                </div>
+                </motion.div>
               </div>
-              <div className="flex items-center justify-center gap-2">
-                <span className="rounded-full bg-sky/15 px-3 py-1 text-xs font-semibold text-sky">
+              <div className="soara-member-info">
+              <div className="flex items-center gap-2">
+                <span className="soara-member-role text-xs font-semibold text-sky">
                   {member.position}
                 </span>
               </div>
-              <h2 className="mt-3 text-center text-2xl font-bold text-ink">
+              <h2 className="soara-member-name mt-3 text-2xl font-bold text-ink">
                 {displayName}
               </h2>
-              <p className="text-center text-sm text-ink-3">
+              <p className="soara-member-name-english text-sm text-ink-3">
                 {subName}
               </p>
-              <div className="mt-3 text-center text-sm text-ink-2">
+              <div className="soara-member-school mt-3 text-sm text-ink-2">
                 <p>{member.school}</p>
                 <p>{member.grade}</p>
               </div>
-              <p className="mt-4 flex-1 text-sm leading-relaxed text-ink-2">
+              <p className="soara-member-bio mt-4 flex-1 text-sm leading-relaxed text-ink-2">
                 {member.introduction}
               </p>
-            </div>
+              </div>
+            </article>
             );
           })}
         </div>
@@ -115,6 +210,88 @@ const MembersPage = () => {
           </div>
         </div>
       </div>
+
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {activeMember && (
+              <>
+                <motion.div
+                  className="soara-member-profile-overlay"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.25 }}
+                  onMouseDown={(event) => {
+                    if (event.target === event.currentTarget) setActiveIndex(null);
+                  }}
+                />
+                <motion.article
+                  ref={profileDialogRef}
+                  className="soara-member-profile-view"
+                  role="dialog"
+                  aria-modal="true"
+                  aria-labelledby="member-profile-title"
+                  initial={{ opacity: 0, scale: 0.985, y: 10 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.985, y: 10 }}
+                  transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <motion.div
+                    className="soara-member-profile-photo"
+                    layoutId={`member-photo-${activeMember.name}`}
+                    transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    <Image
+                      src={activeMember.image}
+                      alt={activeMember.name}
+                      fill
+                      sizes="(max-width: 1023px) 100vw, 50vw"
+                      className="object-cover"
+                    />
+                  </motion.div>
+                  <div ref={profileContentRef} className="soara-member-profile-content">
+                    <button
+                      type="button"
+                      className="soara-member-profile-close"
+                      onClick={() => setActiveIndex(null)}
+                      aria-label={L("メンバー詳細を閉じる", "Close member profile")}
+                    >
+                      <X aria-hidden="true" />
+                    </button>
+                    <p className="soara-member-profile-index" aria-hidden="true">
+                      {String(activeIndex + 1).padStart(2, "0")}
+                    </p>
+                    <p className="soara-member-profile-role">{activeMember.position}</p>
+                    <h2 id="member-profile-title" className="soara-member-profile-name">
+                      {language === "en" ? activeMember.englishName : activeMember.name}
+                    </h2>
+                    <p className="soara-member-profile-name-en">
+                      {language === "en" ? activeMember.name : activeMember.englishName}
+                    </p>
+                    <div className="soara-member-profile-school">
+                      <p>{activeMember.school}</p>
+                      <p>{activeMember.grade}</p>
+                    </div>
+                    <p className="soara-member-profile-bio">{activeMember.introduction}</p>
+                    <nav className="soara-member-profile-nav" aria-label={L("メンバーを移動", "Browse members")}>
+                      <button type="button" onClick={() => setActiveIndex((index) => (index - 1 + members.length) % members.length)}>
+                        <ChevronLeft aria-hidden="true" />
+                        <span>{L("前のメンバー", "Previous")}</span>
+                      </button>
+                      <span aria-live="polite">{activeIndex + 1} / {members.length}</span>
+                      <button type="button" onClick={() => setActiveIndex((index) => (index + 1) % members.length)}>
+                        <span>{L("次のメンバー", "Next")}</span>
+                        <ChevronRight aria-hidden="true" />
+                      </button>
+                    </nav>
+                  </div>
+                </motion.article>
+              </>
+            )}
+          </AnimatePresence>,
+          document.body,
+        )}
     </div>
   );
 };

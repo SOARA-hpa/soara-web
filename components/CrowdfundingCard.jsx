@@ -19,16 +19,21 @@ export function useCrowdfunding() {
   useEffect(() => {
     if (!base.enabled) return;
     let cancelled = false;
-    fetch("/api/crowdfunding")
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 10000);
+    fetch("/api/crowdfunding", { signal: controller.signal })
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (!cancelled && data && typeof data.currentAmount === "number") {
           setLive(data);
         }
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => window.clearTimeout(timeout));
     return () => {
       cancelled = true;
+      controller.abort();
+      window.clearTimeout(timeout);
     };
   }, [base.enabled]);
 
@@ -40,20 +45,23 @@ export function useCrowdfunding() {
     setDaysLeft(Math.max(0, Math.ceil(diff / 86400000)));
   }, [cf.endDate]);
 
-  const percent =
-    cf.targetAmount > 0
-      ? Math.min(100, Math.round((cf.currentAmount / cf.targetAmount) * 100))
+  const safeCurrentAmount = Number(cf.currentAmount) || 0;
+  const safeTargetAmount = Number(cf.targetAmount) || 0;
+  const progressPercentage =
+    safeTargetAmount > 0
+      ? Math.min(100, Math.max(0, (safeCurrentAmount / safeTargetAmount) * 100))
       : 0;
+  const percent = Math.round(progressPercentage);
   const active =
     Boolean(base.enabled && cf.url) && (daysLeft === null || daysLeft > 0);
 
-  return { cf, daysLeft, percent, active };
+  return { cf, daysLeft, percent, progressPercentage, active };
 }
 
 export default function CrowdfundingCard({ bare = false }) {
   const { language } = useLanguage();
   const pick = (entry) => (entry ? (language === "en" ? entry.en : entry.jp) : "");
-  const { cf, daysLeft, percent, active } = useCrowdfunding();
+  const { cf, daysLeft, percent, progressPercentage, active } = useCrowdfunding();
 
   if (!active) return null;
 
@@ -92,10 +100,17 @@ export default function CrowdfundingCard({ bare = false }) {
                   {(cf.targetAmount ?? 0).toLocaleString()}円
                 </span>
               </div>
-              <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-well">
+              <div
+                className="soara-crowdfunding-progress"
+                role="progressbar"
+                aria-label={language === "en" ? "Crowdfunding progress" : "クラウドファンディング達成率"}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={percent}
+              >
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#369bff] to-hud shadow-[0_0_12px_rgba(0,212,255,0.6)] transition-all duration-700"
-                  style={{ width: `${percent}%` }}
+                  className="soara-crowdfunding-progress-fill"
+                  style={{ width: `${progressPercentage}%` }}
                 />
               </div>
               <div className="mt-2 flex justify-between text-sm">

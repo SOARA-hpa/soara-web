@@ -22,6 +22,24 @@ export default function NavLinks({ containerStyles, variant = "desktop", onNavig
   const { language } = useLanguage();
   const navLabels = translations[language]?.nav || translations.en.nav;
 
+  if (variant === "sidebar") {
+    return (
+      <ul className="soara-sidebar-links">
+        {links.map((fileLink, index) => {
+          const isActive = fileLink.filePath === "/" ? pathName === "/" : pathName.startsWith(fileLink.filePath);
+          return (
+            <li key={fileLink.filePath}>
+              <Link href={fileLink.filePath} aria-current={isActive ? "page" : undefined} className="soara-sidebar-link">
+                <span className="soara-nav-number" aria-hidden>{String(index + 1).padStart(2, "0")}</span>
+                <span>{navLabels[fileLink.fileName]}</span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    );
+  }
+
   // モバイル: 全幅・大きめタップ領域のリスト
   if (variant === "mobile") {
     return (

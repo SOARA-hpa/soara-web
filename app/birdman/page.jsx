@@ -1,16 +1,17 @@
 "use client";
 
 import Link from "next/link";
+import { ExternalLink } from "lucide-react";
 import { useLanguage } from "../../contexts/LanguageContext";
 
 export default function BirdmanPage() {
   const { language } = useLanguage();
   const L = (jp, en) => (language === "en" ? en : jp);
   return (
-    <div className="relative flex flex-col px-6 pb-20 pt-24 sm:px-8 lg:px-12">
+    <div className="soara-birdman-page theme-light relative flex flex-col px-6 pb-20 pt-24 sm:px-8 lg:px-12">
       <div className="absolute inset-0 soara-grid pointer-events-none" aria-hidden />
-      <div className="mx-auto flex w-full max-w-screen-xl flex-col gap-12">
-        <header className="rounded-3xl bg-panel/90 p-8 shadow-soara ring-1 ring-line">
+      <div className="soara-birdman-page-inner mx-auto flex w-full max-w-screen-xl flex-col gap-12">
+        <header className="soara-birdman-header">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-ink-3">
             Birdman Contest
           </p>
@@ -27,27 +28,36 @@ export default function BirdmanPage() {
           </p>
         </header>
 
-        <section className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-          <div className="space-y-4">
+        <section className="soara-birdman-overview-grid grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+          <div className="soara-birdman-overview-column space-y-4">
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-ink-3">
               {L("概要", "Overview")}
             </p>
-            <div className="rounded-2xl bg-panel p-6 shadow-sm ring-1 ring-line">
+            <div className="soara-birdman-content-block rounded-2xl bg-panel p-6 shadow-sm ring-1 ring-line">
               <p className="text-base leading-relaxed text-ink-2">
                 {L(
                   "鳥人間コンテストは、読売テレビが番組撮影の一環として毎年7月に主催する、人力飛行機が琵琶湖を舞台に飛行距離を競う大会です。2026年で第48回の開催を迎え、大学生・社会人を中心とする多様なチームが参加しています。グライダーのように滑空する滑空機部門とパイロットが漕いでプロペラを回す人力プロペラ機部門があり、SOARAは滑空機部門での出場を目指しています。",
                   "The Birdman Contest is held every July by Yomiuri TV as part of a broadcast production, where human-powered aircraft compete for distance over Lake Biwa. The 48th edition takes place in 2026, with teams from universities and working adults. There are two divisions: gliders that soar like sailplanes and human-powered propeller aircraft. SOARA aims to compete in the glider division."
                 )}
               </p>
-              <div className="mt-4 rounded-xl bg-panel-2 ring-1 ring-dashed ring-line-2">
+              <a
+                href="https://www.ytv.co.jp/birdman/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="soara-official-site-link mt-4"
+              >
+                <span>{L("公式サイトへ", "Official website")}</span>
+                <ExternalLink aria-hidden="true" strokeWidth={1.8} />
+              </a>
+              <div className="soara-birdman-image-wrap mt-4 rounded-xl bg-panel-2 ring-1 ring-dashed ring-line-2">
                 <img
                   src="/images/icons/torikon.jpg"
                   alt="鳥人間コンテストのイメージ"
-                  className="h-80 w-full rounded-xl object-cover"
+                  className="soara-birdman-image h-80 w-full rounded-xl object-cover"
                 />
               
               </div>
-              <p className="mt-2 text-xs text-ink-3">
+              <p className="soara-birdman-caption mt-2 text-xs text-ink-3">
                 {L(
                   "人力プロペラ機部門 | 出典：ytv公式",
                   "Human-powered propeller division | Source: YTV official"
@@ -57,11 +67,11 @@ export default function BirdmanPage() {
             </div>
           </div>
 
-          <div className="space-y-4">
+          <div className="soara-birdman-details-column space-y-4">
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-ink-3">
               {L("大会について", "Event details")}
             </p>
-            <div className="rounded-2xl bg-panel p-6 shadow-sm ring-1 ring-line">
+            <div className="soara-birdman-content-block rounded-2xl bg-panel p-6 shadow-sm ring-1 ring-line">
               <ul className="space-y-3 text-base text-ink-2">
                 <li>{L("・会場: 琵琶湖・松原水泳場", "• Venue: Lake Biwa, Matsubara Beach")}</li>
                 <li>{L("・競技: 滑空機部門、人力プロペラ機部門（2026）", "• Divisions: Glider, Human-powered propeller (2026)")}</li>
@@ -69,14 +79,14 @@ export default function BirdmanPage() {
                 <li>{L("・備考: 高校生チームは過去23年に渡り記録なし", "• Note: No recorded high school team results for 23 years")}</li>
               </ul>
               <br/>
-              <div className="mt-4 rounded-xl bg-panel-2 ring-1 ring-dashed ring-line-2">
+              <div className="soara-birdman-image-wrap mt-4 rounded-xl bg-panel-2 ring-1 ring-dashed ring-line-2">
                 <img
                   src="/images/icons/hope.png"
                   alt="鳥人間コンテスト滑空機部門のイメージ"
-                  className="h-80 w-full rounded-xl object-cover"
+                  className="soara-birdman-image h-80 w-full rounded-xl object-cover"
                 />
               </div>
-              <p className="mt-2 text-xs text-ink-3">
+              <p className="soara-birdman-caption mt-2 text-xs text-ink-3">
                 {L(
                   "滑空機部門 | 出典：ytv公式鳥人間コンテストYoutubeチャンネル",
                   "Glider division | Source: YTV official Birdman Contest YouTube"
@@ -86,11 +96,11 @@ export default function BirdmanPage() {
           </div>
         </section>
 
-        <section className="space-y-4">
+        <section className="soara-birdman-aircraft-section space-y-4">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-ink-3">
             {L("機体について", "About the aircraft")}
           </p>
-          <div className="rounded-2xl bg-panel p-6 shadow-sm ring-1 ring-line">
+          <div className="soara-birdman-content-block rounded-2xl bg-panel p-6 shadow-sm ring-1 ring-line">
             <div className="grid gap-4 md:grid-cols-2">
               <div className="flex h-full flex-col space-y-3">
                 <h3 className="text-xl font-semibold text-ink">
@@ -127,18 +137,18 @@ export default function BirdmanPage() {
                 </ul>
               </div>
               <div className="flex h-full flex-col gap-4">
-                <div className="flex-1 overflow-hidden rounded-xl bg-panel-2 ring-1 ring-line">
+                <div className="soara-birdman-image-wrap flex-1 overflow-hidden rounded-xl bg-panel-2 ring-1 ring-line">
                   <img
                     src="/images/機体説明-01.png"
                     alt="SOARA-X2の機体説明図"
-                    className="h-full w-full object-cover"
+                    className="soara-birdman-image h-full w-full object-cover"
                   />
                 </div>
-                <div className="flex-1 overflow-hidden rounded-xl bg-panel-2 ring-1 ring-line">
+                <div className="soara-birdman-image-wrap flex-1 overflow-hidden rounded-xl bg-panel-2 ring-1 ring-line">
                   <img
                     src="/images/機体説明-02.png"
                     alt="SOARA-X2の機体説明図"
-                    className="h-full w-full object-cover"
+                    className="soara-birdman-image h-full w-full object-cover"
                   />
                 </div>
               </div>

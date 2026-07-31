@@ -21,6 +21,23 @@
    ========================================================================== */
 
 :root {
+  --soara-black: #05070a;
+  --soara-black-soft: #0c1015;
+  --soara-surface: #121820;
+  --soara-surface-light: #19212b;
+  --soara-white: #ffffff;
+  --soara-off-white: #f4f7f9;
+  --soara-gray-light: #d9e0e5;
+  --soara-gray: #8f9ba6;
+  --soara-gray-dark: #48525c;
+  --soara-sky: #68d7ff;
+  --soara-sky-bright: #2fc5fa;
+  --soara-sky-dark: #159dcc;
+  --soara-border-dark: rgba(255, 255, 255, 0.14);
+  --soara-border-light: rgba(5, 7, 10, 0.13);
+  --soara-sky-soft: rgba(104, 215, 255, 0.12);
+  --sidebar-width: clamp(260px, 18.18vw, 340px);
+  --soara-transition: 180ms cubic-bezier(.2,.7,.2,1);
   --soara-50: #e6f4ff;
   --soara-100: #b3deff;
   --soara-200: #80c8ff;
@@ -33,19 +50,319 @@
   --radius-card: 20px;
 }
 
+/* ===========================================================================
+   BEYOND THE BLUE — shared shell and interaction layer
+   These selectors deliberately sit above the existing utility-first pages: data,
+   routes, component APIs and image handling remain untouched.
+   =========================================================================== */
+
+html { background: var(--soara-black); scroll-behavior: smooth; }
+body { background: var(--soara-black); overflow-x: hidden; }
+
+.soara-surface {
+  background: var(--soara-black);
+  min-width: 0;
+}
+
+.site-main {
+  width: calc(100% - var(--sidebar-width));
+  margin-left: var(--sidebar-width);
+  min-width: 0;
+}
+
+.site-main > div { min-width: 0; }
+
+:where(a, button, input, textarea, select):focus-visible {
+  outline: 2px solid var(--soara-sky) !important;
+  outline-offset: 3px;
+}
+
+/* Vertical airframe navigation ------------------------------------------------ */
+.soara-navigation { position: relative; z-index: 50; }
+.soara-sidebar {
+  position: fixed; inset: 0 auto 0 0; z-index: 60;
+  display: flex; width: var(--sidebar-width); height: 100dvh;
+  flex-direction: column; background: rgba(5, 7, 10, .96);
+  border-right: 1px solid var(--soara-border-dark); backdrop-filter: blur(10px);
+}
+.soara-sidebar-top { display: flex; min-height: 112px; align-items: center; justify-content: flex-start; padding: 24px 28px; border-bottom: 1px solid var(--soara-border-dark); }
+.soara-logo { display: flex; align-items: center; gap: 7px; color: var(--soara-white); text-decoration: none; }
+.soara-sidebar .soara-logo-image { width: clamp(185px, 13vw, 210px); height: 64px; max-width: 100%; overflow: hidden; }
+.soara-sidebar .soara-logo-image img { object-fit: cover !important; transform: scale(1.25); }
+.soara-logo-mark { color: var(--soara-sky); font: 600 8px/1 var(--font-geist-mono), monospace; letter-spacing: .08em; writing-mode: vertical-rl; }
+.soara-sidebar-nav { flex: 1; overflow-y: auto; padding-block: 14px; }
+.soara-sidebar-links { display: grid; margin: 0; padding: 10px 18px; list-style: none; }
+.soara-sidebar-link {
+  position: relative; display: flex; min-height: 56px; align-items: center; gap: 18px;
+  padding: 10px 22px; color: rgba(255,255,255,.63); font-size: 11px; font-weight: 700; letter-spacing: .14em; line-height: 1.15; text-align: left; text-decoration: none; text-transform: uppercase; transition: color var(--soara-transition), background-color var(--soara-transition);
+}
+.soara-sidebar-link::after { position: absolute; top: 50%; right: -1px; width: 2px; height: 0; background: var(--soara-sky); content: ""; transform: translateY(-50%); transition: height var(--soara-transition); }
+.soara-sidebar-link:hover, .soara-sidebar-link[aria-current="page"] { color: var(--soara-white); background: rgba(255,255,255,.025); }
+.soara-sidebar-link:hover::after, .soara-sidebar-link[aria-current="page"]::after { height: 30px; }
+.soara-sidebar-link[aria-current="page"] .soara-nav-number { color: var(--soara-sky); }
+.soara-nav-number { width: 20px; color: var(--soara-gray); font: 500 10px/1 var(--font-geist-mono), monospace; letter-spacing: .04em; }
+.soara-sidebar-bottom { display: grid; gap: 18px; padding: 24px 40px 30px; border-top: 1px solid var(--soara-border-dark); }
+.soara-sidebar-support { color: var(--soara-white); font-size: 10px; font-weight: 700; letter-spacing: .14em; text-align: left; text-decoration: none; text-transform: uppercase; }
+.soara-sidebar-support span { color: var(--soara-sky); }
+.soara-language-switch { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; background: transparent; color: var(--soara-gray); font: 600 9px/1 var(--font-geist-mono), monospace; letter-spacing: .08em; cursor: pointer; }
+.soara-language-switch i { width: 1px; height: 11px; background: var(--soara-gray-dark); }
+.soara-language-switch .is-current { color: var(--soara-sky); }
+.soara-mobile-bar, .soara-mobile-menu { display: none; }
+
+/* First-visit brand intro --------------------------------------------------- */
+body.soara-intro-open { overflow: hidden; }
+.soara-surface[data-intro-state="visible"] .site-main,
+.soara-surface[data-intro-state="leaving"] .site-main { opacity: .7; transform: translateY(10vh); }
+.soara-surface[data-intro-state="leaving"] .site-main { opacity: 1; transform: translateY(0); transition: opacity 650ms ease, transform 950ms cubic-bezier(.22,1,.36,1); }
+.soara-sidebar,
+.soara-mobile-bar,
+.soara-sidebar-links > li {
+  transition: transform 620ms cubic-bezier(.22,1,.36,1), opacity 320ms ease;
+}
+.soara-navigation-intro-hidden { pointer-events: none; }
+.soara-navigation-intro-hidden .soara-sidebar { pointer-events: none; }
+.soara-navigation-intro-hidden .soara-mobile-bar { opacity: 0; transform: translateY(-100%); }
+.soara-navigation-intro-hidden .soara-sidebar-links > li { opacity: 0; transform: translateX(-10px); }
+.soara-navigation .soara-sidebar { isolation: isolate; background: transparent !important; }
+.soara-navigation .soara-sidebar::before { position: absolute; inset: 0; z-index: 0; content: ""; background: var(--soara-black); border-right: 1px solid var(--border-on-dark); transform: scaleX(1); transform-origin: left center; transition: transform 650ms cubic-bezier(.22,1,.36,1); }
+.soara-navigation .soara-sidebar > * { position: relative; z-index: 1; }
+.soara-navigation-intro-hidden .soara-sidebar::before { transform: scaleX(0); }
+.soara-navigation-intro-hidden .soara-sidebar > * { opacity: 0; transform: translateX(-18px); }
+.soara-navigation.site-entered .soara-sidebar > * { opacity: 1; transform: translateX(0); transition: opacity 380ms ease 430ms, transform 500ms cubic-bezier(.22,1,.36,1) 430ms; }
+.soara-navigation.site-entered .soara-sidebar-links > li:nth-child(1) { transition-delay: 30ms; }
+.soara-navigation.site-entered .soara-sidebar-links > li:nth-child(2) { transition-delay: 80ms; }
+.soara-navigation.site-entered .soara-sidebar-links > li:nth-child(3) { transition-delay: 130ms; }
+.soara-navigation.site-entered .soara-sidebar-links > li:nth-child(4) { transition-delay: 180ms; }
+.soara-navigation.site-entered .soara-sidebar-links > li:nth-child(5) { transition-delay: 230ms; }
+.soara-navigation.site-entered .soara-sidebar-links > li:nth-child(6) { transition-delay: 280ms; }
+.soara-home-intro-fallback,
+.soara-home-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  min-height: 100dvh;
+  overflow: hidden;
+  color: var(--soara-white);
+  background: radial-gradient(circle at 68% 34%, #10263a 0%, #07121e 38%, #020508 76%);
+}
+.soara-home-intro { isolation: isolate; transition: opacity 760ms cubic-bezier(.22,1,.36,1); }
+.soara-home-intro-logo { position: absolute; z-index: 3; top: clamp(38px,6vh,80px); left: clamp(48px,6vw,112px); width: clamp(380px,28vw,560px); height: clamp(92px,8vw,140px); opacity: 0; transform: translateY(-12px); animation: soara-intro-reveal 520ms cubic-bezier(.22,1,.36,1) 180ms both; transition: opacity 340ms ease, transform 720ms cubic-bezier(.22,1,.36,1); }
+.soara-home-intro::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background: linear-gradient(105deg, rgba(2,5,8,.42), transparent 58%);
+  animation: soara-intro-background 400ms ease both;
+}
+.soara-home-intro-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: min(calc(100% - 80px), 1280px);
+  min-height: 100dvh;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  margin-inline: auto;
+  padding: clamp(130px,18vh,210px) 0 clamp(80px,10vh,140px);
+}
+.soara-home-intro-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  color: var(--soara-sky);
+  font-size: clamp(.72rem,1vw,.95rem);
+  font-weight: 700;
+  letter-spacing: .22em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: soara-intro-reveal 560ms cubic-bezier(.22,1,.36,1) 450ms both;
+}
+.soara-home-intro-eyebrow > span {
+  width: clamp(36px,4vw,64px);
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: soara-intro-line 600ms cubic-bezier(.22,1,.36,1) 200ms both;
+}
+.soara-home-intro-title {
+  margin: clamp(18px,3vh,36px) 0 0;
+  color: var(--soara-white);
+  font-size: clamp(4.4rem,9vw,10.5rem);
+  font-weight: 800;
+  line-height: .9;
+  letter-spacing: -.07em;
+}
+.soara-home-intro-title-line {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(40px);
+  clip-path: inset(100% 0 0 0);
+  animation: soara-intro-title-reveal 760ms cubic-bezier(.22,1,.36,1) both;
+}
+.soara-home-intro-title-line-first { animation-delay: 700ms; }
+.soara-home-intro-title-line-second { animation-delay: 900ms; }
+.soara-home-intro-title-line-second > span { color: var(--soara-sky); }
+.soara-home-intro-enter {
+  position: relative;
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  gap: 16px;
+  margin-top: clamp(42px,8vh,108px);
+  padding: 0 0 8px;
+  color: var(--soara-white);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(57,204,245,.62);
+  border-radius: 0;
+  cursor: pointer;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  opacity: 0;
+  text-transform: uppercase;
+  transform: translateY(12px);
+  animation: soara-intro-reveal 440ms cubic-bezier(.22,1,.36,1) 1500ms both;
+}
+.soara-home-intro-enter::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  content: "";
+  background: var(--soara-sky);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 240ms cubic-bezier(.22,1,.36,1);
+}
+.soara-home-intro-enter:hover::after,
+.soara-home-intro-enter:focus-visible::after { transform: scaleX(1); }
+.soara-home-intro-enter:hover [aria-hidden="true"],
+.soara-home-intro-enter:focus-visible [aria-hidden="true"] { transform: translateY(3px); }
+.soara-home-intro-enter [aria-hidden="true"] { color: var(--soara-sky); font-size: 1rem; transition: transform 180ms ease; }
+.soara-home-intro-enter:focus-visible { outline: 2px solid var(--soara-sky); outline-offset: 6px; }
+.soara-home-intro-sidebar-guide {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--sidebar-width);
+  width: 1px;
+  background: var(--soara-sky);
+  opacity: 0;
+  transform: scaleY(0);
+  transform-origin: top center;
+}
+.soara-home-intro[data-phase="leaving"] { pointer-events: none; opacity: .92; transform: translateY(-100%); transition: transform 950ms cubic-bezier(.76,0,.24,1), opacity 700ms ease; }
+.soara-home-intro[data-phase="leaving"] .soara-home-intro-content { animation: soara-intro-exit 480ms cubic-bezier(.22,1,.36,1) both; }
+.soara-home-intro[data-phase="leaving"] .soara-home-intro-logo { opacity: .15; transform: translate(clamp(-4px,-1vw,-18px), clamp(-4px,-1vh,-14px)) scale(.8); }
+.soara-home-intro[data-phase="leaving"] .soara-home-intro-sidebar-guide { opacity: 1; transform: scaleY(1); transition: transform 480ms cubic-bezier(.22,1,.36,1), opacity 100ms ease; }
+@keyframes soara-intro-background { from { opacity: 0; } to { opacity: 1; } }
+@keyframes soara-intro-line { to { transform: scaleX(1); } }
+@keyframes soara-intro-reveal { to { opacity: 1; transform: translateY(0); } }
+@keyframes soara-intro-title-reveal { to { opacity: 1; transform: translateY(0); clip-path: inset(0 0 0 0); } }
+@keyframes soara-intro-exit { to { opacity: 0; transform: translateY(-18px); } }
+
+/* Content refinement ---------------------------------------------------------- */
+.site-main .soara-grid { opacity: .17; }
+.site-main [class~="rounded-3xl"] { border-radius: 8px; }
+.site-main [class~="rounded-2xl"] { border-radius: 7px; }
+.site-main [class~="rounded-xl"] { border-radius: 5px; }
+.site-main .shadow-soara, .site-main [class*="shadow-"] { box-shadow: none; }
+.site-main section { position: relative; }
+.site-main section h1, .site-main section h2, .site-main section h3 { letter-spacing: -.025em; }
+.site-main section h1 { line-height: .98; }
+.site-main section > div > div > div > p:first-child.uppercase { color: var(--soara-sky); }
+.site-main img { transition: transform 350ms ease, filter 350ms ease; }
+.site-main .group:hover img { transform: scale(1.03); }
+.site-main a[class*="bg-gradient"], .soara-button-primary {
+  border: 1px solid var(--soara-sky); border-radius: 5px !important; background: var(--soara-sky) !important; color: var(--soara-black) !important; box-shadow: none !important;
+}
+.site-main a[class*="bg-gradient"]:hover, .soara-button-primary:hover { background: var(--soara-sky-bright) !important; }
+
+.soara-surface > footer { background: var(--soara-black-soft) !important; }
+
+@media (min-width: 1024px) {
+  /* Public subpages retain their own opening rhythm. The home hero has no legacy top bar. */
+  .site-main > div:not(.soara-home) > section:first-of-type { min-height: 75dvh; padding-top: clamp(88px, 8vw, 128px); }
+  .site-main > div:not(.soara-home) > section:first-of-type > div:first-child { filter: saturate(.82) contrast(1.06); }
+  .site-main,
+  .site-main > .soara-home,
+  .site-main > .soara-home > .soara-home-hero {
+    margin-top: 0;
+    padding-top: 0;
+  }
+  .site-main > .soara-home > .soara-home-hero {
+    top: auto;
+    min-height: 100dvh;
+  }
+  html { scroll-padding-top: 0; }
+  section[id] { scroll-margin-top: 0; }
+}
+
+@media (max-width: 1023px) {
+  .site-main { width: 100%; margin-left: 0; padding-top: 68px; }
+  .soara-sidebar { display: none; }
+  .soara-mobile-bar { position: fixed; inset: 0 0 auto; z-index: 60; display: flex; height: max(68px, env(safe-area-inset-top)); align-items: center; justify-content: space-between; padding: max(14px, env(safe-area-inset-top)) 20px 14px; background: rgba(5,7,10,.95); border-bottom: 1px solid var(--soara-border-dark); backdrop-filter: blur(10px); }
+  .soara-mobile-bar .soara-logo-mark { display: none; }
+  .soara-mobile-bar .soara-logo { gap: 0; }
+  .soara-mobile-bar .soara-logo-image { width: 116px; height: 36px; }
+  .soara-menu-button { display: inline-grid; width: 44px; height: 44px; place-items: center; border: 1px solid var(--soara-border-dark); border-radius: 4px; background: transparent; color: var(--soara-white); cursor: pointer; }
+  .soara-mobile-menu { position: fixed; inset: 68px 0 0; z-index: 55; display: block; overflow-y: auto; background: rgba(5,7,10,.99); }
+  .soara-mobile-menu-inner { display: flex; min-height: calc(100dvh - 68px); flex-direction: column; padding: 22px 20px calc(28px + env(safe-area-inset-bottom)); }
+  .soara-mobile-links { display: grid; margin: 0; padding: 0; list-style: none; }
+  .soara-mobile-links li { border-bottom: 1px solid var(--soara-border-dark); }
+  .soara-mobile-links a { min-height: 54px; border-radius: 0 !important; color: var(--soara-white) !important; font-size: 18px !important; letter-spacing: .04em; }
+  .soara-mobile-links a[aria-current="page"] { color: var(--soara-sky) !important; }
+  .soara-mobile-menu-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: auto; padding-top: 32px; }
+  .soara-mobile-menu-footer .soara-button { display: inline-flex; min-height: 44px; align-items: center; gap: 18px; padding: 0 16px; text-decoration: none; font-size: 12px; font-weight: 800; letter-spacing: .1em; }
+  .soara-home-intro-sidebar-guide { display: none; }
+  .soara-home-intro-content { width: min(100% - 40px, 1280px); }
+  .soara-home-intro-title { font-size: clamp(3rem, 12.5vw, 5.9rem); line-height: .93; }
+  #home-after-slogan { scroll-margin-top: 68px; }
+}
+
+@media (max-width: 480px) {
+  .site-main { padding-top: 64px; }
+  .soara-mobile-bar { height: 64px; padding-inline: 16px; }
+  .soara-mobile-bar .soara-logo span.relative { width: 120px; }
+  .soara-mobile-menu { inset: 64px 0 0; }
+  .soara-mobile-menu-inner { min-height: calc(100dvh - 64px); padding-inline: 16px; }
+  .soara-home-intro-content { width: min(100% - 32px, 1280px); }
+  .soara-home-intro-title { font-size: clamp(2.8rem, 11.8vw, 4.5rem); letter-spacing: -.06em; }
+  .soara-home-intro-logo { top: 24px; left: 24px; width: clamp(220px,70vw,320px); height: 76px; }
+  #home-after-slogan { scroll-margin-top: 64px; }
+}
+@media (min-width: 1024px) {
+  #home-after-slogan { scroll-margin-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+
 @theme {
   /* ダークテーマ基調色 */
-  --color-canvas: #070d17;
-  --color-well: #0a1322;
-  --color-panel: #101c2f;
-  --color-panel-2: #182842;
-  --color-line: #23364f;
-  --color-line-2: #33507a;
-  --color-ink: #f0f5fc;
-  --color-ink-2: #b9c8dd;
-  --color-ink-3: #7f95b2;
-  --color-sky: #4db3ff;
-  --color-hud: #00d4ff;
+  --color-canvas: #020508;
+  --color-well: #e5e8e9;
+  --color-panel: #f3f4f4;
+  --color-panel-2: #e8ebed;
+  --color-line: rgba(2, 5, 8, 0.18);
+  --color-line-2: rgba(2, 5, 8, 0.34);
+  --color-ink: #070b10;
+  --color-ink-2: #3e4952;
+  --color-ink-3: #6f7a83;
+  --color-sky: #39ccf5;
+  --color-hud: #39ccf5;
 
   /* SOARAブルー(既存スケール) */
   --color-soara-50: #e6f4ff;
@@ -292,4 +609,1007 @@ h6 {
     animation: none;
     stroke-dashoffset: 0;
   }
+}
+
+/* Keep the base plane quiet; image-led sections provide the visual drama. */
+.soara-surface {
+  background: var(--soara-black);
+}
+
+/* Home / Explore: restrained technical-navigation cards --------------------- */
+.soara-explore-section { background: var(--soara-black-soft) !important; }
+.soara-explore-heading > p { color: var(--soara-sky) !important; }
+.soara-explore-heading > p::after {
+  display: block; width: 34px; height: 2px; margin: 12px auto 0;
+  background: var(--soara-sky); content: "";
+}
+.soara-explore-card {
+  min-height: 168px; border: 1px solid rgba(255,255,255,.12); border-radius: 6px;
+  background: #111d2e; color: var(--soara-white); text-decoration: none;
+  transition: transform var(--soara-transition), background-color var(--soara-transition), border-color var(--soara-transition);
+}
+.soara-explore-card::after {
+  position: absolute; right: 0; bottom: 0; left: 0; height: 2px;
+  background: var(--soara-sky); content: ""; transform: scaleX(0); transform-origin: left;
+  transition: transform 220ms cubic-bezier(.2,.7,.2,1);
+}
+.soara-explore-card:hover { border-color: rgba(104,215,255,.78); background: #162338; transform: translateY(-3px); }
+.soara-explore-card:hover::after, .soara-explore-card:focus-visible::after { transform: scaleX(1); }
+.soara-explore-card h4 { color: var(--soara-white) !important; }
+.soara-explore-card p { color: rgba(255,255,255,.6) !important; }
+.soara-explore-icon { border: 1px solid rgba(104,215,255,.16); border-radius: 5px; background: rgba(104,215,255,.08); color: var(--soara-sky); }
+.soara-explore-icon svg { width: 21px; height: 21px; }
+.soara-explore-link { color: var(--soara-sky) !important; }
+.soara-explore-link > span { transition: transform var(--soara-transition); }
+.soara-explore-card:hover .soara-explore-link > span { transform: translateX(4px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .soara-explore-card, .soara-explore-card::after, .soara-explore-link > span { transition: none; }
+  .soara-explore-card:hover { transform: none; }
+}
+
+/* Instagram profile card: decorative image stays beneath legible content. */
+.soara-instagram-profile-card { background: #111d2e; }
+.soara-instagram-profile-image { z-index: -2; object-position: center 48%; filter: saturate(.82) contrast(1.06); transition: transform 500ms ease; }
+.soara-instagram-profile-overlay {
+  position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgba(4,8,14,.9) 0%, rgba(8,18,32,.74) 50%, rgba(4,8,14,.9) 100%), linear-gradient(0deg, rgba(4,8,14,.8) 0%, rgba(4,8,14,.4) 55%, rgba(4,8,14,.7) 100%);
+}
+.soara-instagram-profile-content { position: relative; z-index: 1; display: flex; max-width: 38rem; flex-direction: column; align-items: center; gap: .75rem; }
+.soara-instagram-profile-content > :first-child { color: #8fc8ff !important; }
+.soara-instagram-profile-content > :nth-child(2) { color: var(--soara-white) !important; }
+.soara-instagram-profile-content > :nth-child(3) { color: rgba(255,255,255,.84) !important; }
+.soara-instagram-profile-card:hover .soara-instagram-profile-image { transform: scale(1.025); }
+
+@media (max-width: 767px) {
+  .soara-instagram-profile-card { min-height: 240px; padding: 32px 24px; }
+  .soara-instagram-profile-image { object-position: center 42%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .soara-instagram-profile-image { transition: none; }
+  .soara-instagram-profile-card:hover .soara-instagram-profile-image { transform: none; }
+}
+
+/* External editorial link used beside first-party SOARA navigation. */
+.soara-official-site-link {
+  display: inline-flex; min-height: 44px; align-items: center; gap: 8px;
+  border-bottom: 1px solid rgba(104,215,255,.48); color: var(--soara-sky);
+  font-size: .9rem; font-weight: 700; text-decoration: none;
+  transition: color var(--soara-transition), border-color var(--soara-transition);
+}
+.soara-official-site-link svg { width: 15px; height: 15px; transition: transform var(--soara-transition); }
+.soara-official-site-link:hover { border-color: var(--soara-sky); color: var(--soara-white); }
+.soara-official-site-link:hover svg { transform: translate(3px, -3px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .soara-official-site-link, .soara-official-site-link svg { transition: none; }
+  .soara-official-site-link:hover svg { transform: none; }
+}
+
+/* Informational media is deliberately separate from editorial monochrome media. */
+.soara-home-target img { filter: saturate(.92) contrast(1.02); }
+.soara-birdman-page img { filter: none; }
+
+/* ===========================================================================
+   MONOCHROME FLIGHT
+   Shared editorial layer: black / paper planes crossed by a restrained sky
+   trajectory. It deliberately replaces the previous rounded-panel language.
+   =========================================================================== */
+:root {
+  --soara-black: #020508;
+  --soara-ink: #070b10;
+  --soara-charcoal: #10151b;
+  --soara-navy: #07182a;
+  --soara-navy-deep: #04101d;
+  --soara-navy-light: #123452;
+  --soara-white: #ffffff;
+  --soara-paper: #f3f4f4;
+  --soara-silver: #c8cdd1;
+  --soara-gray: #8b949d;
+  --soara-sky: #39ccf5;
+  --soara-sky-bright: #72ddfb;
+  --border-on-dark: rgba(255,255,255,.16);
+  --border-on-light: rgba(2,5,8,.18);
+  --radius-none: 0;
+  --radius-small: 2px;
+  --text-on-dark-primary: #ffffff;
+  --text-on-dark-secondary: rgba(255,255,255,.76);
+  --text-on-dark-muted: rgba(255,255,255,.54);
+  --text-on-light-primary: #05070a;
+  --text-on-light-secondary: rgba(5,7,10,.74);
+  --text-on-light-muted: rgba(5,7,10,.54);
+  --text-accent: #39ccf5;
+}
+
+/* Semantic surface themes: headings inherit their color from the surface. */
+.theme-dark, .theme-dark-gradient { color: var(--text-on-dark-primary); }
+.theme-dark { background: var(--soara-black); }
+.theme-dark-gradient { background: linear-gradient(135deg, #020508 0%, #061321 52%, #0b2942 100%); }
+.theme-light { color: var(--text-on-light-primary); background: var(--soara-paper); }
+.theme-dark :is(h1,h2,h3,h4,h5,h6), .theme-dark-gradient :is(h1,h2,h3,h4,h5,h6) { color: var(--text-on-dark-primary); }
+.theme-light :is(h1,h2,h3,h4,h5,h6) { color: var(--text-on-light-primary); }
+.theme-dark .text-ink, .theme-dark-gradient .text-ink { color: var(--text-on-dark-primary); }
+.theme-dark .text-ink-2, .theme-dark-gradient .text-ink-2 { color: var(--text-on-dark-secondary); }
+.theme-dark .text-ink-3, .theme-dark-gradient .text-ink-3 { color: var(--text-on-dark-muted); }
+.theme-light .text-ink { color: var(--text-on-light-primary); }
+.theme-light .text-ink-2 { color: var(--text-on-light-secondary); }
+.theme-light .text-ink-3 { color: var(--text-on-light-muted); }
+.theme-dark .text-hud, .theme-dark-gradient .text-hud, .theme-light .text-hud { color: var(--text-accent); }
+
+.soara-surface { background: var(--soara-black) !important; }
+.soara-sidebar { background: var(--soara-black) !important; border-right-color: var(--border-on-dark); }
+.soara-sidebar-top { border-bottom-color: var(--border-on-dark); }
+.soara-sidebar-links { padding: 0; }
+.soara-sidebar-link { border-bottom: 1px solid rgba(255,255,255,.1); border-radius: 0; }
+.soara-sidebar-link:hover { background: rgba(255,255,255,.07); }
+.soara-sidebar-link[aria-current="page"] { background: var(--soara-white); color: var(--soara-black); }
+.soara-sidebar-link[aria-current="page"] .soara-nav-number { color: #089fc8; }
+.soara-sidebar-link[aria-current="page"]::after { height: 100%; background: var(--soara-sky); }
+.soara-sidebar-bottom { border-top-color: var(--border-on-dark); }
+
+/* The common paper/dark reversal used by public pages. */
+.site-main [class~="rounded-3xl"], .site-main [class~="rounded-2xl"], .site-main [class~="rounded-xl"], .site-main [class*="rounded-["] { border-radius: 0 !important; }
+.site-main [class*="shadow"], .site-main .shadow-soara { box-shadow: none !important; }
+.site-main .bg-gradient-to-r, .site-main .bg-gradient-to-br { background-image: none !important; }
+.site-main a[class*="rounded"], .site-main button[class*="rounded"] { border-radius: 0 !important; }
+.site-main a[class*="bg-gradient"] { background: var(--soara-white) !important; border-color: var(--soara-white) !important; color: var(--soara-black) !important; }
+.site-main a[class*="bg-gradient"]:hover { background: var(--soara-sky) !important; border-color: var(--soara-sky) !important; }
+.site-main h1, .site-main h2, .site-main h3 { letter-spacing: -.045em; line-height: .98; }
+
+.soara-home { background: var(--soara-black); }
+.soara-home-hero { display: flex; min-height: 100dvh; align-items: center; background: var(--soara-black); }
+.soara-home-hero::after {
+  position: absolute;
+  z-index: 1;
+  top: clamp(30%, 38vh, 44%);
+  left: 0;
+  width: min(64vw, 980px);
+  height: 1px;
+  pointer-events: none;
+  content: "";
+  background: linear-gradient(90deg, transparent 0%, rgba(57,204,245,.18) 15%, var(--soara-sky) 68%, transparent 100%);
+  opacity: .72;
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: soara-hero-trajectory 1s cubic-bezier(.22,1,.36,1) .1s both;
+}
+.soara-home-hero > div[style*="website-hero"] { filter: grayscale(.72) contrast(1.1) brightness(.72); }
+.soara-home-hero h1 { max-width: 11ch; font-size: clamp(3.4rem, 6vw, 7.6rem) !important; font-weight: 800; letter-spacing: -.06em; line-height: .93 !important; }
+.soara-home-hero .text-ink, .soara-home-hero h1 { color: var(--soara-white) !important; }
+.soara-home-hero .text-ink-2 { color: rgba(255,255,255,.72) !important; }
+.soara-home-hero .text-ink-3 { color: rgba(255,255,255,.56) !important; }
+.soara-home-hero > div:last-child > div { max-width: 1440px; }
+.soara-home-hero .rounded-3xl, .soara-home-hero .rounded-2xl { border-radius: 0 !important; }
+.soara-home-hero a { border-radius: 0 !important; }
+.soara-hero-shell { position: relative; z-index: 10; width: 100%; }
+.soara-hero-content { width: min(100% - 64px, 1100px); margin-inline: auto; padding: clamp(72px,9vw,150px) 0 clamp(48px,7vw,100px); }
+.soara-home-hero .soara-hero-slogan { max-width: none !important; margin: 0; font-size: clamp(4.5rem,6.4vw,8.5rem) !important; font-weight: 800; line-height: .94 !important; letter-spacing: -.065em !important; }
+.soara-hero-eyebrow,
+.soara-hero-english,
+.soara-hero-description,
+.soara-hero-actions,
+.soara-hero-slogan-line {
+  animation-fill-mode: both;
+  will-change: opacity, transform;
+}
+.soara-hero-eyebrow {
+  opacity: 0;
+  animation: soara-hero-reveal 600ms cubic-bezier(.22,1,.36,1) 120ms both;
+}
+.soara-hero-eyebrow > span[aria-hidden] {
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: soara-hero-line 680ms cubic-bezier(.22,1,.36,1) 180ms both;
+}
+.soara-hero-slogan-line { display: block; width: max-content; max-width: 100%; white-space: nowrap; opacity: 0; }
+.soara-hero-slogan-line-first { animation: soara-hero-title-reveal 760ms cubic-bezier(.22,1,.36,1) 310ms both; }
+.soara-hero-slogan-line-second { animation: soara-hero-title-reveal 760ms cubic-bezier(.22,1,.36,1) 460ms both; }
+.soara-hero-english { opacity: 0; animation: soara-hero-reveal 500ms cubic-bezier(.22,1,.36,1) 660ms both; }
+.soara-hero-description { opacity: 0; animation: soara-hero-reveal 460ms cubic-bezier(.22,1,.36,1) 790ms both; }
+.soara-hero-actions { opacity: 0; animation: soara-hero-reveal 430ms cubic-bezier(.22,1,.36,1) 930ms both; }
+.soara-hero-actions > a {
+  position: relative;
+  overflow: hidden;
+}
+.soara-hero-actions > a::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  content: "";
+  background: var(--soara-sky);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(.22,1,.36,1);
+}
+.soara-hero-actions > a:hover::after,
+.soara-hero-actions > a:focus-visible::after { transform: scaleX(1); }
+@keyframes soara-hero-trajectory { to { transform: scaleX(1); } }
+@keyframes soara-hero-line { to { transform: scaleX(1); } }
+@keyframes soara-hero-reveal {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes soara-hero-title-reveal {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.soara-intro-media-section { position: relative; margin-top: 0; background: var(--soara-black); transform: none; }
+.soara-hero-content .max-w-2xl { max-width: 38em; }
+.soara-hero-content > .flex { flex-wrap: wrap; gap: 12px 16px; }
+.soara-hero-media-grid { position: relative; display: grid; grid-template-columns: minmax(0,2fr) minmax(260px,.9fr); width: 100%; height: clamp(440px,44vw,760px); min-height: clamp(440px,44vw,760px); gap: 1px; overflow: hidden; border-top: 1px solid var(--border-on-dark); border-bottom: 1px solid var(--border-on-dark); }
+.soara-hero-carousel { min-height: 0; height: 100%; overflow: hidden; isolation: isolate; contain: layout paint; }
+.soara-hero-carousel > div.relative { height: 100% !important; }
+.soara-member-preview-stack { display: flex; min-height: 0; height: 100%; flex-direction: column; margin-top: 0 !important; padding: 16px !important; }
+.soara-member-preview-stack > .grid { min-height: 0; flex: 1; grid-template-rows: repeat(2, minmax(0,1fr)); }
+.soara-member-preview-stack a { min-height: 0 !important; height: 100% !important; }
+.soara-carousel-viewport { height: 100% !important; min-height: inherit; contain: layout paint; background: var(--soara-black); }
+.soara-carousel-slide { position: absolute; inset: 0; visibility: hidden; overflow: hidden; opacity: 0; pointer-events: none; backface-visibility: hidden; transform: translateZ(0); will-change: opacity; transition: opacity 420ms cubic-bezier(.22,1,.36,1), visibility 0s linear 420ms; }
+.soara-carousel-slide.is-active { visibility: visible; opacity: 1; pointer-events: auto; transition: opacity 420ms cubic-bezier(.22,1,.36,1), visibility 0s linear 0s; }
+.soara-carousel-slide img { display: block; width: 100%; height: 100%; object-fit: cover; backface-visibility: hidden; filter: none !important; transform: none !important; transition: none !important; }
+.soara-member-preview-item::after { position: absolute; right: 0; bottom: 0; left: 0; z-index: 1; height: 45%; pointer-events: none; background: linear-gradient(to top,rgba(2,5,8,.78) 0%,rgba(2,5,8,.26) 62%,transparent 100%); content: ""; }
+.soara-member-preview-item img, .soara-member-preview-stack img { filter: none !important; opacity: 1 !important; mix-blend-mode: normal; transform: scale(1); transition: transform 500ms cubic-bezier(.22,1,.36,1); }
+.site-main .soara-member-preview-item:hover img, .site-main .soara-member-preview-item:focus-visible img { filter: none !important; transform: scale(1.025); }
+.soara-member-preview-label { z-index: 2; background: transparent !important; }
+
+.soara-home-section-heading, .soara-explore-heading { text-align: left !important; }
+.soara-home-section-heading > p, .soara-explore-heading > p { color: var(--soara-sky) !important; }
+.soara-home-section-heading > p::after, .soara-explore-heading > p::after { margin-left: 0; }
+/* Mission: TWO PILLARS / TWO FLIGHTS */
+.soara-home-mission { overflow-x: clip; background: var(--soara-black) !important; }
+.soara-mission-intro { padding: clamp(96px,12vw,190px) clamp(32px,7vw,120px); color: var(--soara-black); background: var(--soara-paper); }
+.soara-mission-intro-inner { width: min(100%, 1400px); margin-inline: auto; }
+.soara-mission-intro-eyebrow { margin: 0; color: #087fa3 !important; font-size: .75rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
+.soara-mission-intro-title { max-width: none; margin: 20px 0 0; color: var(--soara-black) !important; font-size: clamp(3.4rem,7vw,8.5rem); font-weight: 800; line-height: .96; letter-spacing: -.06em; white-space: nowrap; }
+.soara-mission-intro-lead { max-width: 38em; margin: clamp(24px,3vw,44px) 0 0; color: rgba(5,7,10,.7) !important; font-size: clamp(1rem,1.25vw,1.3rem); line-height: 1.8; }
+.soara-mission-stage { background: var(--soara-black); }
+.soara-mission-block { position: relative; isolation: isolate; min-height: 100dvh; overflow: hidden; overflow-x: clip; padding-block: clamp(64px,8vh,120px); color: var(--soara-white); background: var(--soara-black); border-top: 1px solid rgba(255,255,255,.16); }
+.soara-mission-video { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: saturate(.88) contrast(1.04) brightness(.82); }
+.soara-mission-video-overlay { position: absolute; inset: 0; z-index: -2; pointer-events: none; background: linear-gradient(180deg,rgba(2,5,8,.48) 0%,rgba(2,5,8,.22) 36%,rgba(2,5,8,.32) 62%,rgba(2,5,8,.76) 100%),linear-gradient(90deg,rgba(2,5,8,.42) 0%,rgba(2,5,8,.06) 45%,rgba(2,5,8,.42) 100%); }
+.soara-mission-center-statement { position: absolute; z-index: 2; top: 50%; left: 50%; width: min(calc(100% - 64px),1100px); text-align: center; transform: translate(-50%,-50%); transition: transform 700ms cubic-bezier(.22,1,.36,1), opacity 500ms ease; }
+.soara-mission-number { display: block; color: var(--soara-white); font-size: clamp(6.5rem,16vw,18rem); font-weight: 800; line-height: .72; letter-spacing: -.08em; font-variant-numeric: tabular-nums; opacity: 0; transform: translateY(32px); transition: opacity 650ms cubic-bezier(.22,1,.36,1), transform 650ms cubic-bezier(.22,1,.36,1); }
+.soara-mission-number::after { display: block; width: 46px; height: 2px; margin: clamp(22px,3vh,42px) auto 0; content: ""; background: var(--soara-sky); }
+.soara-mission-english-title { margin: clamp(30px,5vh,60px) 0 0; color: var(--soara-white) !important; font-size: clamp(2.2rem,5.5vw,6.8rem); font-weight: 800; line-height: .92; letter-spacing: -.045em; text-transform: uppercase; }
+.soara-mission-english-title span { display: block; opacity: 0; transform: translateY(24px); clip-path: inset(100% 0 0 0); transition: opacity 700ms cubic-bezier(.22,1,.36,1) 100ms, transform 700ms cubic-bezier(.22,1,.36,1) 100ms, clip-path 700ms cubic-bezier(.22,1,.36,1) 100ms; }
+.soara-mission-japanese-title { margin: 18px 0 0; color: rgba(255,255,255,.84) !important; font-size: clamp(.95rem,1.5vw,1.35rem); font-weight: 600; line-height: 1.7; letter-spacing: .03em; opacity: 0; transform: translateY(12px); transition: opacity 450ms ease 220ms, transform 450ms cubic-bezier(.22,1,.36,1) 220ms; }
+.soara-mission-description { position: absolute; z-index: 3; top: 50%; display: flex; width: min(42vw,620px); min-height: 52%; flex-direction: column; justify-content: center; padding: clamp(42px,6vw,92px) clamp(36px,5vw,76px); color: var(--soara-white); opacity: 0; background: linear-gradient(135deg,rgba(2,5,8,.9),rgba(6,19,33,.78)); border: 0; border-radius: 0; backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); transition: opacity 550ms ease, transform 720ms cubic-bezier(.22,1,.36,1); }
+.soara-mission-block[data-direction="right"] .soara-mission-description { right: 0; transform: translateY(-50%) translateX(72px); }
+.soara-mission-block[data-direction="left"] .soara-mission-description { left: 0; transform: translateY(-50%) translateX(-72px); }
+.soara-mission-description-eyebrow { margin: 0; color: var(--soara-sky) !important; font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+.soara-mission-description-title { margin: 22px 0 0; color: var(--soara-white) !important; font-size: clamp(1.8rem,3vw,3.7rem); font-weight: 700; line-height: 1.25; letter-spacing: -.04em; }
+.soara-mission-description-body { max-width: 38em; margin: 28px 0 0; color: rgba(255,255,255,.8) !important; font-size: clamp(.96rem,1.15vw,1.14rem); line-height: 1.9; }
+.soara-mission-source { margin: auto 0 0; padding-top: 36px; color: rgba(255,255,255,.58) !important; border-top: 1px solid rgba(255,255,255,.18); font-size: .72rem; line-height: 1.6; }
+.soara-mission-scroll-guide { position: absolute; z-index: 4; right: 0; bottom: 30px; left: 0; margin: 0; color: var(--soara-sky) !important; font-size: .68rem; font-weight: 700; letter-spacing: .18em; text-align: center; transition: opacity 250ms ease; }
+.soara-mission-scroll-guide span { display: block; margin-top: 6px; font-size: 1rem; }
+.soara-mission-block.is-revealed .soara-mission-number, .soara-mission-block.is-revealed .soara-mission-japanese-title, .soara-mission-block.is-revealed .soara-mission-english-title span { opacity: 1; transform: translateY(0); clip-path: inset(0 0 0 0); }
+.soara-mission-block.is-revealed .soara-mission-description { opacity: 1; transform: translateY(-50%) translateX(0); }
+.soara-mission-block[data-direction="right"].is-revealed .soara-mission-center-statement { opacity: .34; transform: translate(-68%,-50%) scale(.82); }
+.soara-mission-block[data-direction="left"].is-revealed .soara-mission-center-statement { opacity: .34; transform: translate(-32%,-50%) scale(.82); }
+.soara-mission-block.is-revealed .soara-mission-scroll-guide { opacity: 0; }
+
+.soara-home-target { background: var(--soara-paper); color: var(--soara-black); }
+.soara-home-target > div { max-width: 1320px; border: 1px solid var(--border-on-light) !important; background: transparent !important; }
+.soara-home-target h3 { color: var(--soara-black) !important; font-size: clamp(3.8rem, 8vw, 8rem) !important; }
+.soara-home-target h3::first-letter { color: var(--soara-sky); }
+.soara-home-target p { color: #3d4750 !important; }
+.soara-home-target img { filter: saturate(.92) contrast(1.02); }
+.soara-home-target a { border-radius: 0 !important; box-shadow: none !important; }
+
+/* 200m challenge: title occupies the upper grid, evidence begins beside copy. */
+.soara-challenge-inner { width: min(100% - 64px, 1500px) !important; max-width: none !important; border-color: var(--border-on-light) !important; }
+.soara-challenge-layout { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); column-gap: clamp(24px,3vw,56px); row-gap: clamp(24px,3vw,48px); align-items: start; }
+.soara-challenge-copy { display: contents; }
+.soara-challenge-copy > p:first-child { grid-column: 1 / 8; grid-row: 1; }
+.soara-challenge-title { grid-column: 1 / 8; grid-row: 2; max-width: 9em; margin: 0; font-size: clamp(4.6rem,7.2vw,8.8rem) !important; font-weight: 800; letter-spacing: -.065em; line-height: .88 !important; }
+.soara-challenge-title > span { display: block; max-width: 100%; white-space: nowrap; }
+.soara-challenge-title > span + span { margin-top: .14em; }
+.soara-challenge-title > span:first-child::first-letter { color: var(--soara-sky); }
+.soara-challenge-distance { display: inline; font-size: 2em; letter-spacing: 0; }
+.soara-challenge-bracket { display: inline-block; width: .52em; font-family: "Arial Narrow", "Roboto Condensed", sans-serif; letter-spacing: 0; transform: scaleX(.62); transform-origin: center; }
+.soara-challenge-bracket-open { margin-left: -.06em; margin-right: .18em; transform-origin: left center; }
+.soara-challenge-bracket-close { margin-left: .04em; }
+.soara-challenge-copy > p:nth-of-type(2) { grid-column: 1 / 7; grid-row: 3; max-width: 42em; font-size: clamp(1rem,1.15vw,1.2rem); line-height: 1.9; line-break: strict; text-wrap: pretty; word-break: normal; }
+.soara-challenge-copy > div:last-child { grid-column: 1 / 7; grid-row: 4; display: flex; flex-wrap: wrap; gap: 16px 28px; }
+.soara-challenge-media { grid-column: 8 / -1; grid-row: 3 / span 2; display: grid; gap: 16px; align-self: start; margin-top: 0 !important; }
+.soara-challenge-media img { display: block; width: 100%; filter: none !important; }
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .soara-challenge-title { font-size: clamp(4rem,7vw,6.5rem) !important; }
+}
+@media (max-width: 1023px) {
+  .soara-challenge-inner { width: min(100% - 40px, 1500px) !important; }
+  .soara-challenge-layout { grid-template-columns: 1fr; }
+  .soara-challenge-copy { display: block; }
+  .soara-challenge-copy > p:first-child, .soara-challenge-title, .soara-challenge-copy > p:nth-of-type(2), .soara-challenge-copy > div:last-child, .soara-challenge-media { grid-column: 1; grid-row: auto; }
+  .soara-challenge-copy > div:last-child { margin-top: 24px; }
+  .soara-challenge-media { margin-top: 8px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .soara-carousel-slide, .soara-member-preview-item img { transition: none; }
+  .soara-member-preview-item:hover img { transform: none; }
+}
+@media (max-width: 767px) {
+  .soara-challenge-layout { padding: 32px 0 !important; }
+  .soara-challenge-title { font-size: clamp(3.3rem,16vw,5.6rem) !important; line-height: .92 !important; }
+}
+
+.soara-explore-section { background: var(--soara-black) !important; }
+.soara-explore-section > div { max-width: 1440px; }
+.soara-explore-section .grid { gap: 1px; background: rgba(255,255,255,.18); }
+.soara-explore-card { min-height: 270px; border: 0 !important; border-radius: 0 !important; background: var(--soara-navy-deep) !important; }
+.soara-explore-card:nth-child(2n) { background: var(--soara-charcoal) !important; }
+.soara-explore-card:hover { background: #10202d !important; transform: translateY(-2px); }
+.soara-explore-card::after { height: 3px; }
+.soara-explore-card .relative { height: 100%; align-items: flex-end; }
+.soara-explore-card h4 { font-size: clamp(1.45rem,2vw,2rem); }
+.soara-explore-card p { max-width: 34rem; }
+.soara-explore-icon { position: absolute; top: 0; left: 0; border: 0; border-radius: 0; background: transparent; color: var(--soara-sky); }
+.soara-explore-link { position: absolute; right: 0; bottom: 0; }
+
+.soara-social-section { background: var(--soara-navy-deep); padding-block: clamp(88px,10vw,152px) !important; }
+.soara-social-section > div { max-width: 1320px; }
+.soara-social-section .text-center { text-align: left; }
+.soara-social-section .text-ink { color: var(--soara-white) !important; }
+.soara-social-section .text-ink-2 { color: rgba(255,255,255,.75) !important; }
+.soara-social-section .text-ink-3 { color: rgba(255,255,255,.58) !important; }
+.soara-instagram-profile-card { max-width: none !important; min-height: clamp(280px, 30vw, 390px) !important; border-radius: 0 !important; }
+.soara-social-section > div > .flex:last-child a { min-height: 52px; border-radius: 0 !important; box-shadow: none !important; }
+.soara-social-section .soara-social-x-button {
+  color: var(--soara-white) !important;
+  border-color: rgba(255,255,255,.62) !important;
+  background: transparent !important;
+}
+.soara-social-section .soara-social-x-button:hover {
+  color: var(--soara-black) !important;
+  border-color: var(--soara-white) !important;
+  background: var(--soara-white) !important;
+}
+
+.soara-home-news { background: var(--soara-paper); padding-top: clamp(88px,10vw,144px) !important; }
+.soara-home-news > div { max-width: 1320px; }
+.soara-home-news h3, .soara-home-news p { color: var(--soara-black) !important; }
+.soara-home-news > div > div:last-child { border: 0 !important; border-radius: 0 !important; background: transparent !important; }
+.soara-home-news > div > div:last-child > div { padding: 24px 0 !important; border-color: var(--border-on-light) !important; }
+.soara-home-news > div > div:last-child > div:hover { background: var(--soara-black); }
+.soara-home-news > div > div:last-child > div:hover * { color: var(--soara-white) !important; }
+
+.soara-surface > footer { border-top-color: var(--border-on-dark); background: var(--soara-black) !important; }
+.soara-surface > footer .text-ink { color: var(--soara-white) !important; }
+.soara-surface > footer .text-ink-2 { color: rgba(255,255,255,.72) !important; }
+.soara-surface > footer .text-ink-3 { color: rgba(255,255,255,.52) !important; }
+
+@media (max-width: 1023px) {
+  .soara-mobile-bar, .soara-mobile-menu { background: var(--soara-black); }
+  .soara-home-hero { min-height: auto; }
+  .soara-home-hero h1 { font-size: clamp(3rem,13vw,5.5rem) !important; }
+  .soara-explore-section .grid { gap: 1px; }
+  .soara-mission-description { width: min(58vw,620px); }
+  .soara-mission-block[data-direction="right"].is-revealed .soara-mission-center-statement { transform: translate(-74%,-50%) scale(.72); }
+  .soara-mission-block[data-direction="left"].is-revealed .soara-mission-center-statement { transform: translate(-26%,-50%) scale(.72); }
+}
+
+@media (max-width: 1023px) {
+  .soara-hero-content { width: min(100% - 40px, 1100px); }
+  .soara-hero-media-grid { grid-template-columns: 1fr; height: auto; min-height: 0; }
+  .soara-hero-carousel { min-height: clamp(320px,65vw,560px); }
+  .soara-member-preview-stack { min-height: 0; }
+  .soara-member-preview-stack > .grid { grid-template-rows: none; gap: 1px; }
+  .soara-member-preview-stack a { min-height: clamp(260px,65vw,480px) !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .soara-mission-block .soara-mission-video { display: none; }
+  .soara-mission-center-statement, .soara-mission-description { transition: opacity 180ms ease !important; transform: none !important; }
+  .soara-mission-block.is-revealed .soara-mission-center-statement { opacity: 1; transform: translate(-50%,-50%) !important; }
+  .soara-mission-block.is-revealed .soara-mission-description { opacity: 1; transform: none !important; }
+  .soara-mission-number, .soara-mission-japanese-title, .soara-mission-english-title span { transition-duration: 180ms !important; clip-path: none !important; }
+  .soara-explore-card, .soara-explore-card::after { transition: none !important; }
+  .soara-explore-card:hover { transform: none; }
+}
+
+@media (max-width: 767px) {
+  .soara-home-intro-logo { top: 24px; left: 24px; width: clamp(220px,70vw,320px); height: 76px; }
+  .soara-mission-intro { padding: 80px 24px 88px; }
+  .soara-mission-intro-title { font-size: clamp(3rem,14vw,5.4rem); }
+  .soara-mission-block { min-height: auto; padding: 0; }
+  .soara-mission-video { position: absolute; min-height: 78svh; }
+  .soara-mission-video-overlay { bottom: auto; height: 78svh; background: linear-gradient(180deg,rgba(2,5,8,.3),rgba(2,5,8,.18) 52%,rgba(2,5,8,.78)); }
+  .soara-mission-center-statement { top: min(39svh, 310px); width: min(100% - 40px,680px); }
+  .soara-mission-number { font-size: clamp(7rem,35vw,11rem); }
+  .soara-mission-english-title { font-size: clamp(2rem,10vw,4rem); }
+  .soara-mission-description { position: relative; top: auto; right: auto !important; left: auto !important; width: 100%; min-height: auto; margin-top: 78svh; padding: 48px 24px 64px; opacity: 1; background: var(--soara-black); backdrop-filter: none; -webkit-backdrop-filter: none; transform: none !important; }
+  .soara-mission-center-statement, .soara-mission-block.is-revealed .soara-mission-center-statement { opacity: 1; transform: translate(-50%,-50%) !important; }
+  .soara-mission-scroll-guide { display: none; }
+}
+
+/* Members: paired editorial tiles rather than profile cards. */
+.soara-members-page { background: var(--soara-paper); color: var(--soara-black); }
+.soara-members-page .soara-grid { opacity: .035; }
+.soara-members-header { padding-top: clamp(40px,7vw,96px); padding-bottom: clamp(28px,5vw,64px); }
+.soara-members-header h1, .soara-members-header p { color: var(--soara-black) !important; }
+.soara-members-grid { width: 100%; border-top: 1px solid var(--border-on-light); border-bottom: 1px solid var(--border-on-light); }
+.soara-member-unit { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); min-width: 0; min-height: clamp(380px, 31vw, 520px); }
+.soara-member-unit-reverse .soara-member-photo { order: 2; }
+.soara-member-unit-reverse .soara-member-info { order: 1; }
+.soara-member-photo { min-height: 100%; background: var(--soara-black); border: 1px solid var(--border-on-light); }
+.soara-member-photo img { filter: none; transition: transform 700ms cubic-bezier(.2,.7,.2,1); }
+.soara-member-unit:hover .soara-member-photo img { transform: scale(1.025); }
+.soara-member-info { display: flex; min-width: 0; min-height: 100%; flex-direction: column; justify-content: center; padding: clamp(32px,4vw,64px); border: 1px solid var(--border-on-light); background: #f4f4f2; color: var(--soara-black); }
+.soara-member-unit:nth-child(4n) .soara-member-info { border-color: rgba(255,255,255,.22); background: var(--soara-black); color: var(--soara-white); }
+.soara-member-unit:nth-child(4n) .text-ink { color: var(--soara-white) !important; }
+.soara-member-unit:nth-child(4n) .text-ink-2, .soara-member-unit:nth-child(4n) .text-ink-3 { color: rgba(255,255,255,.72) !important; }
+.soara-member-role { display: inline-flex; align-items: center; gap: 10px; color: var(--soara-sky) !important; font-size: .72rem; letter-spacing: .12em; line-height: 1.5; text-transform: uppercase; }
+.soara-member-role::before { width: 24px; height: 1px; background: currentColor; content: ""; }
+.soara-member-name { font-size: clamp(1.8rem,2.5vw,3.2rem) !important; font-weight: 600; letter-spacing: -.04em; line-height: 1.08; }
+.soara-member-name-english { margin-top: 8px; font-size: clamp(.9rem,1.1vw,1.15rem); letter-spacing: .02em; opacity: .72; }
+.soara-member-school { margin-top: 12px; line-height: 1.6; opacity: .8; }
+.soara-member-bio { max-width: 38em; margin-top: clamp(24px,3vw,42px) !important; font-size: clamp(.9rem,1vw,1.05rem); line-height: 1.8; }
+.soara-members-page > .flex > div:last-child { margin: 0 auto; width: min(100% - 48px, 1320px); border: 1px solid var(--border-on-light); border-radius: 0 !important; background: var(--soara-black) !important; box-shadow: none !important; }
+.soara-members-page > .flex > div:last-child .text-ink { color: var(--soara-white) !important; }
+.soara-members-page > .flex > div:last-child .text-ink-2, .soara-members-page > .flex > div:last-child .text-ink-3 { color: rgba(255,255,255,.72) !important; }
+
+@media (min-width: 1280px) {
+  .soara-members-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (min-width: 768px) and (max-width: 1279px) {
+  .soara-member-unit { min-height: clamp(360px,50vw,520px); }
+}
+@media (max-width: 767px) {
+  .soara-member-unit { grid-template-columns: 1fr; min-height: 0; }
+  .soara-member-photo { order: 1 !important; min-height: min(110vw, 460px); }
+  .soara-member-info { order: 2 !important; min-height: 0; padding: 36px 24px 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .soara-member-photo img { transition: none; }
+  .soara-member-unit:hover .soara-member-photo img { transform: none; }
+}
+
+/* Aircraft: the model is the first exhibit, supporting information follows. */
+.soara-aircraft-page { background: var(--soara-paper); }
+.soara-aircraft-page > .soara-grid { opacity: .025; }
+.soara-aircraft-content { max-width: none !important; gap: 0 !important; }
+.soara-aircraft-viewer-hero { position: relative; order: 1; width: 100%; min-height: 100dvh; overflow: hidden; background: radial-gradient(circle at 52% 45%,#182431 0%,#0c1219 38%,#030609 78%); }
+.soara-aircraft-canvas { position: absolute; inset: 0; z-index: 1; }
+.soara-aircraft-viewer-header { position: absolute; z-index: 5; top: clamp(32px,5vw,72px); left: clamp(28px,5vw,80px); max-width: 420px; }
+.soara-aircraft-viewer-header p { color: var(--soara-sky); font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+.soara-aircraft-viewer-header h1 { margin-top: 10px; color: var(--soara-white); font-size: clamp(2.6rem,5vw,6rem); font-weight: 800; line-height: .92; letter-spacing: -.05em; }
+.soara-aircraft-viewer-header span { display: block; margin-top: 16px; color: var(--text-on-dark-secondary); line-height: 1.7; }
+.soara-aircraft-selector { position: absolute; z-index: 5; top: clamp(32px,5vw,72px); right: clamp(28px,5vw,80px); display: flex; border: 1px solid var(--line-on-dark); }
+.soara-aircraft-selector button { min-height: 48px; padding: 0 18px; border: 0; border-right: 1px solid var(--line-on-dark); border-radius: 0; background: rgba(2,5,8,.38); color: rgba(255,255,255,.62); font-size: .76rem; font-weight: 700; letter-spacing: .04em; transition: color var(--soara-transition), background-color var(--soara-transition), box-shadow var(--soara-transition); }
+.soara-aircraft-selector button:last-child { border-right: 0; }
+.soara-aircraft-selector button > span { color: var(--soara-sky); font: 500 .68rem var(--font-geist-mono),monospace; }
+.soara-aircraft-selector button:hover { color: var(--soara-white); background: rgba(255,255,255,.08); }
+.soara-aircraft-selector button[aria-selected="true"] { color: var(--soara-white); box-shadow: inset 0 -3px 0 var(--soara-sky); }
+.soara-aircraft-scroll { position: absolute; z-index: 5; bottom: 30px; left: 50%; display: inline-flex; flex-direction: column; align-items: center; gap: 6px; color: var(--soara-sky); font-size: .68rem; font-weight: 700; letter-spacing: .16em; text-decoration: none; transform: translateX(-50%); }
+.soara-aircraft-scroll span { font-size: 1rem; }
+.soara-aircraft-loading { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; flex-direction: column; gap: 12px; color: var(--soara-white); font-size: 1.4rem; font-weight: 800; }
+.soara-aircraft-loading span { color: var(--soara-sky); font-size: .68rem; letter-spacing: .18em; }
+.soara-aircraft-viewer-hero .soara-aircraft-model-controls { bottom: 28px; left: clamp(28px,5vw,80px); border-radius: 0; background: rgba(2,5,8,.45); box-shadow: none; }
+.soara-aircraft-viewer-hero .soara-aircraft-model-instructions { top: auto; right: clamp(28px,5vw,80px); bottom: 28px; border-radius: 0; background: rgba(2,5,8,.45); box-shadow: none; }
+.soara-aircraft-details { order: 2; width: min(100% - 64px, 1320px); margin: clamp(72px,10vw,144px) auto; grid-template-columns: 1fr !important; }
+.soara-aircraft-details > div:last-child { border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+.soara-aircraft-content > header { order: 3; width: min(100% - 64px,1320px); margin: 0 auto clamp(72px,10vw,144px); border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+.soara-aircraft-content > :not(.soara-aircraft-viewer-hero,.soara-aircraft-details,header) { order: 4; }
+.soara-aircraft-journey-selector { display: none; }
+.soara-aircraft-content > header > div:last-child { gap: 0; border-top: 1px solid var(--line-on-light); border-bottom: 1px solid var(--line-on-light); border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+.soara-aircraft-content > header > div:last-child > div { min-height: 200px; border-right: 1px solid var(--line-on-light); border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+.soara-aircraft-content > header > div:last-child > div:last-child { border-right: 0; }
+.soara-aircraft-content > section:not(.soara-aircraft-viewer-hero,.soara-aircraft-details) { width: min(100% - 64px,1320px); margin: 0 auto clamp(72px,10vw,144px); }
+.soara-wing-structure-before-image { transform: scaleX(-1); }
+
+@media (max-width: 1023px) {
+  .soara-aircraft-viewer-hero { min-height: calc(100dvh - 64px); }
+  .soara-aircraft-viewer-header { top: 28px; left: 20px; max-width: min(72vw,380px); }
+  .soara-aircraft-viewer-header h1 { font-size: clamp(2.3rem,11vw,4.5rem); }
+  .soara-aircraft-selector { top: auto; right: 20px; bottom: 22px; max-width: calc(100% - 40px); overflow-x: auto; }
+  .soara-aircraft-selector button { padding: 0 14px; white-space: nowrap; }
+  .soara-aircraft-scroll { display: none; }
+  .soara-aircraft-viewer-hero .soara-aircraft-model-controls { right: auto; bottom: 86px; left: 20px; }
+  .soara-aircraft-viewer-hero .soara-aircraft-model-instructions { display: none; }
+  .soara-aircraft-details, .soara-aircraft-content > header, .soara-aircraft-content > section:not(.soara-aircraft-viewer-hero,.soara-aircraft-details) { width: min(100% - 40px,1320px); }
+  .soara-aircraft-content > header > div:last-child > div { border-right: 0; border-bottom: 1px solid var(--line-on-light); }
+}
+
+/* Birdman is a reading-first information page: paper, type, images, and rules. */
+.soara-birdman-page {
+  min-height: 100dvh;
+  color: var(--text-on-light-primary);
+  background: #fff;
+}
+.soara-birdman-page > .soara-grid { opacity: 0; }
+.soara-birdman-page-inner {
+  width: min(calc(100% - 80px), 1320px) !important;
+  max-width: none !important;
+  gap: 0 !important;
+}
+.soara-birdman-page .bg-panel,
+.soara-birdman-page .bg-panel-2 {
+  background: transparent !important;
+}
+.soara-birdman-page .shadow-soara,
+.soara-birdman-page .shadow-sm,
+.soara-birdman-page [class*="shadow"] {
+  box-shadow: none !important;
+}
+.soara-birdman-page .rounded-3xl,
+.soara-birdman-page .rounded-2xl,
+.soara-birdman-page .rounded-xl { border-radius: 0 !important; }
+.soara-birdman-page .text-ink { color: var(--text-on-light-primary) !important; }
+.soara-birdman-page .text-ink-2 { color: var(--text-on-light-secondary) !important; }
+.soara-birdman-page .text-ink-3 { color: var(--text-on-light-muted) !important; }
+.soara-birdman-page .text-ink-3.uppercase { color: #087fa3 !important; }
+.soara-birdman-header {
+  width: 100%;
+  padding: clamp(72px, 8vw, 132px) 0 clamp(48px, 6vw, 88px) !important;
+  color: var(--text-on-light-primary);
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--line-on-light) !important;
+  border-radius: 0 !important;
+  outline: 0;
+  box-shadow: none !important;
+}
+.soara-birdman-header::before,
+.soara-birdman-header::after {
+  display: none !important;
+  content: none !important;
+}
+.soara-birdman-header h1 {
+  max-width: 12ch;
+  font-size: clamp(3.2rem, 6vw, 7rem) !important;
+  font-weight: 800;
+  line-height: .96 !important;
+}
+.soara-birdman-header > p:last-child { max-width: 46em; line-height: 1.8; }
+.soara-birdman-overview-grid {
+  grid-template-columns: minmax(0, 1.2fr) minmax(320px, .9fr) !important;
+  gap: clamp(48px, 6vw, 96px) !important;
+  padding-block: clamp(64px, 8vw, 120px);
+  align-items: start;
+}
+.soara-birdman-overview-column,
+.soara-birdman-details-column { min-width: 0; }
+.soara-birdman-details-column {
+  padding-left: clamp(32px, 4vw, 64px);
+  border-left: 1px solid var(--line-on-light);
+}
+.soara-birdman-overview-column > p,
+.soara-birdman-details-column > p,
+.soara-birdman-aircraft-section > p {
+  margin-bottom: 22px !important;
+  color: #087fa3 !important;
+  font-size: .76rem !important;
+  font-weight: 700;
+  letter-spacing: .18em !important;
+}
+.soara-birdman-content-block {
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.soara-birdman-page p,
+.soara-birdman-page li { color: rgba(5, 7, 10, .78); }
+.soara-birdman-page p { line-height: 1.9; }
+.soara-birdman-page li { line-height: 1.8; }
+.soara-birdman-page h3 { color: var(--text-on-light-primary) !important; }
+.soara-official-site-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  color: #087fa3 !important;
+  border-bottom: 1px solid rgba(8, 127, 163, .45) !important;
+}
+.soara-official-site-link:hover { color: var(--text-on-light-primary) !important; border-color: #087fa3 !important; }
+.soara-birdman-image-wrap {
+  overflow: hidden;
+  border: 1px solid var(--line-on-light) !important;
+  background: transparent !important;
+}
+.soara-birdman-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0 !important;
+  filter: none !important;
+}
+.soara-birdman-caption {
+  padding-top: 9px;
+  color: rgba(5, 7, 10, .58) !important;
+  font-size: .76rem !important;
+  line-height: 1.5 !important;
+}
+.soara-birdman-aircraft-section {
+  padding-block: clamp(64px, 8vw, 120px);
+  border-top: 1px solid var(--line-on-light);
+}
+.soara-birdman-aircraft-section .grid { gap: clamp(32px, 5vw, 72px) !important; }
+.soara-birdman-aircraft-section .soara-birdman-image-wrap { min-height: 240px; }
+.soara-birdman-page > .soara-birdman-page-inner > .flex:last-child {
+  padding-top: 0;
+  padding-bottom: clamp(72px, 9vw, 132px);
+}
+.soara-birdman-page > .soara-birdman-page-inner > .flex:last-child a {
+  min-height: 48px;
+  border: 1px solid var(--line-on-light) !important;
+  background: transparent !important;
+  color: #087fa3 !important;
+}
+.soara-birdman-page > .soara-birdman-page-inner > .flex:last-child a:hover {
+  background: var(--text-on-light-primary) !important;
+  color: var(--soara-white) !important;
+}
+
+@media (max-width: 1023px) {
+  .soara-birdman-page { padding-inline: 20px !important; }
+  .soara-birdman-page-inner { width: min(100%, 1320px) !important; }
+  .soara-birdman-overview-grid { grid-template-columns: 1fr !important; }
+  .soara-birdman-details-column {
+    padding-top: 48px;
+    padding-left: 0;
+    border-top: 1px solid var(--line-on-light);
+    border-left: 0;
+  }
+}
+
+/* Team introduction: dark editorial canvas with explicit light content tokens. */
+.soara-team-page {
+  min-height: 100dvh;
+  color: var(--text-on-dark-primary);
+  background: var(--soara-black);
+}
+.soara-team-page > .soara-grid { opacity: .1; }
+.soara-team-page .soara-team-hero-title { color: var(--text-on-dark-primary); }
+.soara-team-page .soara-team-hero-eyebrow { color: var(--text-accent); }
+.soara-team-page .soara-team-hero-lead { color: var(--text-on-dark-primary); }
+.soara-team-page .soara-team-hero-description { color: var(--text-on-dark-secondary); }
+.soara-team-page > div > section:not(:first-child) { color: var(--text-on-dark-primary); }
+.soara-team-page > div > section:not(:first-child) > h2 {
+  color: var(--text-on-dark-primary);
+}
+.soara-team-page > div > section:not(:first-child) > p {
+  color: var(--text-on-dark-secondary);
+}
+.soara-team-page > div > section:not(:first-child) > div:first-child > p:first-child {
+  color: var(--text-accent);
+}
+.soara-team-page > div > section:not(:first-child) > div:first-child > span {
+  background: var(--text-accent);
+}
+/* Panels are intentionally light surfaces; keep their typography in the light theme. */
+.soara-team-page .bg-panel,
+.soara-team-page .bg-panel\/85,
+.soara-team-page .bg-well {
+  color: var(--text-on-light-primary);
+}
+.soara-team-page .bg-panel .text-ink,
+.soara-team-page .bg-panel\/85 .text-ink,
+.soara-team-page .bg-well .text-ink { color: var(--text-on-light-primary); }
+.soara-team-page .bg-panel .text-ink-2,
+.soara-team-page .bg-panel\/85 .text-ink-2,
+.soara-team-page .bg-well .text-ink-2 { color: var(--text-on-light-secondary); }
+.soara-team-page .bg-panel .text-ink-3,
+.soara-team-page .bg-panel\/85 .text-ink-3,
+.soara-team-page .bg-well .text-ink-3 { color: var(--text-on-light-muted); }
+
+/* Crowdfunding progress is a concrete fill element, never a disabled gradient utility. */
+.soara-crowdfunding-progress {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  margin-top: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(5, 7, 10, .12);
+  border-radius: 0;
+  background: rgba(5, 7, 10, .12);
+}
+.soara-crowdfunding-progress-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 1;
+  height: 100%;
+  min-width: 0;
+  border-radius: 0;
+  background: linear-gradient(90deg, #159dcc 0%, #39ccf5 70%, #72ddfb 100%);
+  transform-origin: left center;
+  transition: width 700ms cubic-bezier(.22,1,.36,1);
+}
+
+@media (min-width: 1024px) {
+  .soara-home-hero { padding-block: 0 !important; }
+}
+@media (min-width: 1024px) and (max-width: 1350px) {
+  .soara-home-hero .soara-hero-slogan { font-size: clamp(4rem,6vw,6.4rem) !important; }
+}
+@media (min-width: 1024px) and (max-height: 760px) {
+  .soara-home-hero .soara-hero-slogan { font-size: clamp(3.8rem,5.5vw,6.5rem) !important; }
+  .soara-hero-content { padding-block: 44px; }
+}
+@media (max-width: 1023px) {
+  .soara-home-hero .soara-hero-slogan { font-size: clamp(2.3rem,10.5vw,3.4rem) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .soara-home-intro,
+  .soara-home-intro[data-phase="leaving"],
+  .soara-navigation .soara-sidebar::before {
+    transition: opacity 180ms ease !important;
+    transform: none !important;
+  }
+  .soara-crowdfunding-progress-fill { transition: none; }
+  .soara-home-intro *,
+  .soara-navigation .soara-sidebar,
+  .soara-navigation .soara-mobile-bar,
+  .soara-navigation .soara-sidebar-links > li {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 150ms !important;
+  }
+  .soara-home-intro::before,
+  .soara-home-intro-sidebar-guide { animation: none; }
+  .soara-home-intro-sidebar-guide { transform: none; }
+  .soara-home-hero::after,
+  .soara-hero-eyebrow,
+  .soara-hero-eyebrow > span[aria-hidden],
+  .soara-hero-slogan-line,
+  .soara-hero-english,
+  .soara-hero-description,
+  .soara-hero-actions {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
+  }
+  .soara-home-hero::after { animation-name: none; transform: none; }
+  .soara-hero-eyebrow > span[aria-hidden] { transform: none; }
+  .soara-hero-actions > a::after { transition: none; }
+}
+
+/* Activity report dialog: mounted on body so page transforms and scroll position cannot offset it. */
+.soara-article-modal-overlay {
+  position: fixed;
+  inset: 0 0 0 var(--sidebar-width);
+  z-index: 1000;
+  background: rgba(2,5,8,.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.soara-article-modal {
+  position: fixed;
+  z-index: 1001;
+  top: clamp(24px,4vh,48px);
+  right: 0;
+  left: var(--sidebar-width);
+  width: min(calc(100% - 40px), 1180px);
+  max-height: calc(100dvh - clamp(48px,8vh,96px));
+  margin: 0 auto;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  color: var(--text-on-light-primary);
+  background: var(--soara-white);
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 0;
+  box-shadow: none;
+}
+.soara-article-modal-close {
+  position: absolute;
+  z-index: 4;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  color: var(--text-on-light-primary);
+  background: rgba(255,255,255,.94);
+  border: 1px solid rgba(5,7,10,.2);
+  border-radius: 0;
+  cursor: pointer;
+}
+.soara-article-modal-close:hover { background: var(--soara-paper); }
+@media (max-width: 1023px) {
+  .soara-article-modal-overlay { inset: 0; }
+  .soara-article-modal {
+    top: calc(64px + 12px);
+    right: 12px;
+    left: 12px;
+    width: auto;
+    max-height: calc(100dvh - 88px);
+  }
+}
+@media (max-width: 767px) {
+  .soara-article-modal { top: calc(64px + 12px); max-height: calc(100dvh - 88px); }
+}
+
+/* Member profile viewer: a full editorial split view, mounted with a Portal. */
+.soara-member-unit {
+  cursor: pointer;
+}
+.soara-member-unit:focus-visible {
+  position: relative;
+  z-index: 2;
+  outline: 2px solid var(--soara-sky);
+  outline-offset: -2px;
+}
+.soara-member-profile-overlay {
+  position: fixed;
+  inset: 0 0 0 var(--sidebar-width);
+  z-index: 1100;
+  background: rgba(2, 5, 8, .74);
+}
+.soara-member-profile-view {
+  position: fixed;
+  inset: clamp(20px, 3.5vh, 48px) clamp(20px, 4vw, 64px) clamp(20px, 3.5vh, 48px) calc(var(--sidebar-width) + clamp(20px, 4vw, 64px));
+  z-index: 1101;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, .9fr);
+  overflow: hidden;
+  color: var(--text-on-dark-primary);
+  background: var(--soara-black);
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 0;
+  box-shadow: none;
+}
+.soara-member-profile-photo {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background: #10151b;
+}
+.soara-member-profile-photo img {
+  object-fit: cover;
+  filter: none;
+}
+.soara-member-profile-content {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(48px, 6vw, 96px) clamp(32px, 5vw, 80px) clamp(36px, 5vw, 72px);
+  background: var(--soara-black);
+  border-left: 1px solid rgba(255, 255, 255, .16);
+}
+.soara-member-profile-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 3;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  color: var(--text-on-dark-primary);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, .42);
+  border-radius: 0;
+  cursor: pointer;
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+.soara-member-profile-close:hover {
+  color: var(--soara-black);
+  background: var(--soara-white);
+  border-color: var(--soara-white);
+}
+.soara-member-profile-close:focus-visible,
+.soara-member-profile-nav button:focus-visible {
+  outline: 2px solid var(--soara-sky);
+  outline-offset: 4px;
+}
+.soara-member-profile-index,
+.soara-member-profile-role {
+  margin: 0;
+  color: var(--soara-sky);
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.soara-member-profile-index {
+  margin-bottom: clamp(38px, 7vh, 88px);
+  font-variant-numeric: tabular-nums;
+}
+.soara-member-profile-role::after {
+  display: inline-block;
+  width: 42px;
+  height: 1px;
+  margin-left: 14px;
+  vertical-align: middle;
+  content: "";
+  background: currentColor;
+}
+.soara-member-profile-name {
+  margin: 16px 0 0;
+  color: var(--text-on-dark-primary);
+  font-size: clamp(2.4rem, 4.2vw, 5.4rem);
+  font-weight: 800;
+  line-height: .96;
+  letter-spacing: -.055em;
+}
+.soara-member-profile-name-en {
+  margin: 12px 0 0;
+  color: var(--text-on-dark-secondary);
+  font-size: clamp(.95rem, 1.2vw, 1.18rem);
+  letter-spacing: .03em;
+}
+.soara-member-profile-school {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 26px;
+  color: var(--text-on-dark-secondary);
+  font-size: .95rem;
+  line-height: 1.65;
+}
+.soara-member-profile-school p,
+.soara-member-profile-bio { margin-bottom: 0; }
+.soara-member-profile-bio {
+  max-width: 42em;
+  margin-top: clamp(28px, 4vw, 52px);
+  color: var(--text-on-dark-secondary);
+  font-size: clamp(.96rem, 1.08vw, 1.1rem);
+  line-height: 1.9;
+}
+.soara-member-profile-nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  margin-top: auto;
+  padding-top: clamp(40px, 7vh, 88px);
+  border-top: 1px solid rgba(255, 255, 255, .2);
+}
+.soara-member-profile-nav button {
+  display: inline-flex;
+  min-height: 56px;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  color: var(--text-on-dark-primary);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  transition: color 180ms ease;
+}
+.soara-member-profile-nav button:last-child { justify-content: flex-end; }
+.soara-member-profile-nav button:hover { color: var(--soara-sky); }
+.soara-member-profile-nav > span {
+  display: grid;
+  min-width: 76px;
+  place-items: center;
+  color: var(--text-on-dark-muted);
+  border-inline: 1px solid rgba(255, 255, 255, .18);
+  font-size: .76rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .08em;
+}
+@media (max-width: 1023px) {
+  .soara-member-profile-overlay { inset: 0; }
+  .soara-member-profile-view {
+    inset: 0;
+    display: block;
+    overflow-y: auto;
+  }
+  .soara-member-profile-photo {
+    min-height: min(78vw, 520px);
+  }
+  .soara-member-profile-content {
+    overflow: visible;
+    padding: 42px 24px 32px;
+    border-top: 1px solid rgba(255, 255, 255, .16);
+    border-left: 0;
+  }
+  .soara-member-profile-close { position: fixed; top: 16px; right: 16px; background: rgba(2,5,8,.68); }
+  .soara-member-profile-index { margin-bottom: 28px; }
+  .soara-member-profile-nav { margin-top: 48px; padding-top: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .soara-member-profile-close,
+  .soara-member-profile-nav button { transition: none; }
 }

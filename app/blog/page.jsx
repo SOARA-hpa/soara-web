@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
@@ -20,7 +21,39 @@ export default function BlogPage() {
   const { language } = useLanguage();
   const L = (jp, en) => (language === "en" ? en : jp);
   const [activePost, setActivePost] = useState(null);
+  const modalRef = useRef(null);
   const posts = Array.isArray(postsData) ? postsData : [];
+
+  useEffect(() => {
+    if (!activePost) return;
+
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setActivePost(null);
+    };
+    const scrollY = window.scrollY;
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    const previousStyles = {
+      overflow: document.body.style.overflow,
+      position: document.body.style.position,
+      top: document.body.style.top,
+      width: document.body.style.width,
+      paddingRight: document.body.style.paddingRight,
+    };
+
+    document.body.style.overflow = "hidden";
+    document.body.style.position = "fixed";
+    document.body.style.top = `-${scrollY}px`;
+    document.body.style.width = "100%";
+    document.body.style.paddingRight = `${scrollbarWidth}px`;
+    window.addEventListener("keydown", closeOnEscape);
+    requestAnimationFrame(() => modalRef.current?.scrollTo({ top: 0, behavior: "auto" }));
+
+    return () => {
+      window.removeEventListener("keydown", closeOnEscape);
+      Object.assign(document.body.style, previousStyles);
+      window.scrollTo(0, scrollY);
+    };
+  }, [activePost]);
 
   return (
     <div className="relative flex flex-col px-6 pb-20 pt-24 sm:px-8 lg:px-12">
@@ -96,19 +129,26 @@ export default function BlogPage() {
         </div>
       </div>
 
-      <AnimatePresence>
-        {activePost && (
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {activePost && (
           <>
             <motion.div
-              className="pointer-events-auto fixed inset-0 z-40 bg-black/35 backdrop-blur-md"
+              className="soara-article-modal-overlay"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
-              onClick={() => setActivePost(null)}
+              onMouseDown={(event) => {
+                if (event.target === event.currentTarget) setActivePost(null);
+              }}
             />
-            <motion.section
-              className="pointer-events-auto fixed inset-4 z-50 overflow-hidden rounded-3xl bg-panel shadow-2xl ring-1 ring-line sm:inset-8 lg:inset-12"
+            <motion.article
+              className="soara-article-modal"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="article-modal-title"
               initial={modalMotion.initial}
               animate={modalMotion.animate}
               exit={modalMotion.exit}
@@ -127,7 +167,7 @@ export default function BlogPage() {
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/70">
                     {activePost.category}
                   </p>
-                  <h2 className="mt-2 text-2xl font-bold sm:text-3xl">
+                  <h2 id="article-modal-title" className="mt-2 text-2xl font-bold sm:text-3xl">
                     {activePost.title}
                   </h2>
                   <div className="mt-1 flex items-center gap-2 text-sm text-white/80">
@@ -143,13 +183,13 @@ export default function BlogPage() {
                 <button
                   type="button"
                   onClick={() => setActivePost(null)}
-                  className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-panel/90 text-ink-2 shadow-sm transition hover:bg-panel-2"
+                  className="soara-article-modal-close"
                   aria-label={L("閉じる", "Close")}
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
-              <div className="h-[calc(100%-14rem)] overflow-y-auto px-6 pb-10 pt-6 sm:h-[calc(100%-18rem)] sm:px-10">
+              <div ref={modalRef} className="h-[calc(100%-14rem)] overflow-y-auto px-6 pb-10 pt-6 sm:h-[calc(100%-18rem)] sm:px-10">
                 <div className="mx-auto max-w-3xl space-y-6">
                   {activePost.body.map((item, index) => {
                     // Check if item is an object
@@ -201,10 +241,12 @@ export default function BlogPage() {
                   </div>
                 </div>
               </div>
-            </motion.section>
+            </motion.article>
           </>
         )}
-      </AnimatePresence>
+          </AnimatePresence>,
+          document.body,
+        )}
     </div>
   );
 }

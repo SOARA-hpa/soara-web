@@ -9,7 +9,7 @@ const PageFooter = () => {
   const { language } = useLanguage();
   const L = (jp, en) => (language === "en" ? en : jp);
   return (
-    <footer className="mt-16 border-t border-line bg-panel/90">
+    <footer className="theme-dark mt-16 border-t border-line bg-panel/90">
       <div className="mx-auto flex w-full max-w-screen-xl flex-col gap-10 px-6 py-12 lg:px-8">
         <div
           className="relative overflow-hidden rounded-3xl px-6 py-8 text-white shadow-soara sm:px-10"
