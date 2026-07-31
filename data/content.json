@@ -22,7 +22,9 @@
         "icon": "/images/icons/matsubara.jpg",
         "title": "自分たちで作った飛行機を飛ばす夢を叶えること",
         "description": "同じ夢に向かい挑戦することで、困難を打ち破れることを証明したい",
-        "video": "/videos/mission1.mp4",
+        "videos": ["/videos/mission1.mp4",
+          "/videos/mission1-2.MOV"
+        ],
         "credit": "出典：ytv公式鳥人間コンテストYoutubeチャンネル"
       },
       {
@@ -93,8 +95,24 @@
         "title": "鳥人間コンテスト2026がテレビ放送されます(19:00〜)"
       },
       {
-        "date": "2026/7/25",
+        "date": "2026/7/26",
         "title": "第48回鳥人間コンテスト滑空機部門に出場し、フライトを行いました"
+      },
+      {
+        "date": "2026/7/19",
+        "title": "千葉県君津市旧久留里中学校にて、テストフライトを行いました"
+      },
+      {
+        "date": "2026/4/19",
+        "title": "新作業場での活動を開始しました"
+      }, 
+      {
+        "date": "2026/4/01",
+        "title": "榎本機工株式会社様とスポンサー契約を締結しました"
+      },           
+      {
+        "date": "2026/3/18",
+        "title": "第48回鳥人間コンテスト滑空機部門出場が決定しました"
       },
       {
         "date": "2026/1/06",
@@ -119,10 +137,6 @@
       {
         "date": "2025/9/13",
         "title": "HoPE様主催の秋の交流会に参加させていただきました"
-      },
-      {
-        "date": "2025/7/30",
-        "title": "aircraftページにて機体設計についての解説を準備中です"
       },
       {
         "date": "2025/7/28",
@@ -373,7 +387,7 @@
       "en": "Crowdfunding is live"
     },
     "message": {
-      "jp": "大会は終わりましたが、機体製作と遠征にかかった費用、そしてリターンのお届けに向けて挑戦は続いています。9月30日まで支援を受け付けています。",
+      "jp": "大会は終わりましたが、機体製作と遠征にかかった費用、そしてリターンのお届けに向けて挑戦は続いています。9月30日までご支援を受け付けています。",
       "en": "The contest is over, but our campaign continues — covering the costs of building the aircraft, the trip to Lake Biwa, and delivering rewards. Open until September 30."
     },
     "note": {
