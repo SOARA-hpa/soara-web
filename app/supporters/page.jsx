@@ -167,7 +167,7 @@ export default function SupportersPage() {
               </div>
             ))}
           </div>
-          <p className="text-base text-ink-2">
+          <p className="text-base !text-white">
             {L(
               "SOARAは、前例のない有志高校生チームとして鳥人間コンテストに挑み、またその過程でものづくりの面白さを同・次世代に広めることを目指して活動しています。しかしこれらの実現には、高額な開発・製作資金、設計・試作における技術的なサポートなど、高校生だけでは困難なことが多数存在しており、多くの方々のご支援が必要となります。",
               "SOARA challenges the Birdman Contest as a first-of-its-kind volunteer high school team and aims to spread the joy of making to our and the next generation. Achieving this requires significant funding and technical support for design and prototyping—help that is difficult for high school students alone."
@@ -178,19 +178,19 @@ export default function SupportersPage() {
         <section className="rounded-3xl bg-gradient-to-br from-sky/10 via-panel to-well p-8 shadow-soara ring-1 ring-[#369bff]/25">
           <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
             <div className="space-y-3">
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-ink-3">
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] !text-white">
                 Contact
               </p>
-              <h2 className="text-3xl font-bold text-ink">
+              <h2 className="text-3xl font-bold !text-white">
                 {L("ご相談はこちらから", "Let's talk")}
               </h2>
-              <p className="text-base text-ink-2">
+              <p className="text-base !text-white">
                 {L(
                   "高校生チームだからこそ学びに真摯で、動きが速いのが強みです。貴社・貴団体の強みと結びつく形での連携をご提案します。",
                   "As a high school team, we learn fast and move quickly. We propose collaborations that connect with your organization’s strengths."
                 )}
               </p>            
-              <p className="text-base text-ink-2">
+              <p className="text-base !text-white">
                 {L(
                   "私たちの目指す夢と目標にご共感いただいた皆さまからのご支援を、心よりお待ちしております。何卒よろしくお願い申し上げます。",
                   "We sincerely welcome support from those who share our dream and goals."

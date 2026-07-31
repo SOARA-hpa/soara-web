@@ -290,6 +290,10 @@ body.soara-intro-open { overflow: hidden; }
 .site-main a[class*="bg-gradient"]:hover, .soara-button-primary:hover { background: var(--soara-sky-bright) !important; }
 
 .soara-surface > footer { background: var(--soara-black-soft) !important; }
+.soara-page-footer {
+  width: calc(100% - var(--sidebar-width));
+  margin-left: var(--sidebar-width);
+}
 
 @media (min-width: 1024px) {
   /* Public subpages retain their own opening rhythm. The home hero has no legacy top bar. */
@@ -311,6 +315,7 @@ body.soara-intro-open { overflow: hidden; }
 
 @media (max-width: 1023px) {
   .site-main { width: 100%; margin-left: 0; padding-top: 68px; }
+  .soara-page-footer { width: 100%; margin-left: 0; }
   .soara-sidebar { display: none; }
   .soara-mobile-bar { position: fixed; inset: 0 0 auto; z-index: 60; display: flex; height: max(68px, env(safe-area-inset-top)); align-items: center; justify-content: space-between; padding: max(14px, env(safe-area-inset-top)) 20px 14px; background: rgba(5,7,10,.95); border-bottom: 1px solid var(--soara-border-dark); backdrop-filter: blur(10px); }
   .soara-mobile-bar .soara-logo-mark { display: none; }

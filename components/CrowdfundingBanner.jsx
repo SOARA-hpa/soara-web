@@ -2,34 +2,60 @@
 
 /**
  * CrowdfundingBanner — 全ページ下部に出るスリムな告知バー
- * データは data/content.json の "crowdfunding"。×で閉じるとそのタブでは再表示しません。
+ * データは data/content.json の "crowdfunding"。機体ページでは詳細へ進むまで表示を抑制します。
  */
 
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { useLanguage } from "../contexts/LanguageContext";
 import { useCrowdfunding } from "./CrowdfundingCard";
 
 export default function CrowdfundingBanner() {
+  const pathname = usePathname();
   const { language } = useLanguage();
-  const { cf, daysLeft, percent, active } = useCrowdfunding();
-  const [dismissed, setDismissed] = useState(true);
+  const { cf, daysLeft, percent } = useCrowdfunding();
+  const [dismissed, setDismissed] = useState(false);
+  const [aircraftExploreReached, setAircraftExploreReached] = useState(false);
 
   useEffect(() => {
-    try {
-      setDismissed(sessionStorage.getItem("soara-cf-banner") === "closed");
-    } catch {
-      setDismissed(false);
-    }
-  }, []);
+    setDismissed(false);
+  }, [pathname]);
 
-  if (!active || dismissed) return null;
+  useEffect(() => {
+    if (pathname !== "/aircraft") {
+      setAircraftExploreReached(true);
+      return undefined;
+    }
+
+    setAircraftExploreReached(false);
+    const details = document.getElementById("aircraft-details");
+    if (!details) {
+      setAircraftExploreReached(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setAircraftExploreReached(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+    observer.observe(details);
+    return () => observer.disconnect();
+  }, [pathname]);
+
+  const showBanner = Boolean(cf.enabled && cf.url);
+
+  if (!showBanner || dismissed || (pathname === "/aircraft" && !aircraftExploreReached)) {
+    return null;
+  }
 
   const close = () => {
     setDismissed(true);
-    try {
-      sessionStorage.setItem("soara-cf-banner", "closed");
-    } catch {}
   };
 
   return (
@@ -40,7 +66,7 @@ export default function CrowdfundingBanner() {
           <span className="relative inline-flex h-2 w-2 rounded-full bg-hud" />
         </span>
         <p className="min-w-0 flex-1 truncate text-sm text-ink-2">
-          <span className="font-semibold text-ink">
+          <span className="font-semibold !text-white">
             {language === "en" ? "Crowdfunding live" : "クラファン挑戦中"}
           </span>
           <span className="font-data text-hud"> {percent}%</span>

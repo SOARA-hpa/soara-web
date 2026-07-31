@@ -9,10 +9,10 @@ const PageFooter = () => {
   const { language } = useLanguage();
   const L = (jp, en) => (language === "en" ? en : jp);
   return (
-    <footer className="theme-dark mt-16 border-t border-line bg-panel/90">
-      <div className="mx-auto flex w-full max-w-screen-xl flex-col gap-10 px-6 py-12 lg:px-8">
+    <footer className="soara-page-footer theme-dark mt-8 border-t border-line bg-panel/90">
+      <div className="mx-auto flex w-full max-w-screen-xl flex-col gap-6 px-5 py-8 lg:px-6">
         <div
-          className="relative overflow-hidden rounded-3xl px-6 py-8 text-white shadow-soara sm:px-10"
+          className="relative overflow-hidden rounded-3xl px-5 py-6 text-white shadow-soara sm:px-7"
           style={{
             backgroundImage:
               "linear-gradient(180deg, rgba(0, 80, 167, 0.55) 0%, rgba(0, 80, 167, 0.35) 45%, rgba(0, 61, 128, 0.6) 100%), url('/images/website-hero-mk3.png')",
@@ -21,12 +21,12 @@ const PageFooter = () => {
           }}
         >
           <div className="absolute inset-0 soara-grid opacity-15" aria-hidden />
-          <div className="relative flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div className="relative flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
             <div>
               <p className="text-sm uppercase tracking-[0.2em] text-white/80">
                 Join the Flight
               </p>
-              <h2 className="text-2xl font-bold md:text-3xl">
+              <h2 className="text-xl font-bold md:text-2xl">
                 {L(
                   "高校生が空を切り拓く挑戦を、共に。",
                   "Join high school innovators carving a path through the skies."
@@ -39,16 +39,16 @@ const PageFooter = () => {
                 )}
               </p>
             </div>
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
               <Link
                 href="/supporters"
-                className="inline-flex items-center justify-center rounded-xl bg-panel px-5 py-3 text-base font-semibold text-sky shadow-lg shadow-black/5 transition hover:translate-y-[-1px] hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex items-center justify-center rounded-xl bg-panel px-4 py-2 text-sm font-semibold text-sky shadow-lg shadow-black/5 transition hover:translate-y-[-1px] hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 {L("ご支援の詳細はこちらから", "See support options")}
               </Link>
               <Link
                 href="/contacts"
-                className="inline-flex items-center justify-center rounded-xl border border-white/40 px-5 py-3 text-base font-semibold text-white transition hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex items-center justify-center rounded-xl border border-white/40 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 {L("連絡する", "Contact us")}
               </Link>
@@ -56,15 +56,15 @@ const PageFooter = () => {
           </div>
         </div>
 
-        <div className="grid gap-10 lg:grid-cols-[1.6fr_1fr_1fr]">
+        <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr_1fr]">
           <div className="space-y-3">
             <div className="flex items-center gap-3">
-              <div className="relative h-11 w-11 overflow-hidden rounded-2xl shadow-soara ring-1 ring-line">
+              <div className="relative h-9 w-9 overflow-hidden rounded-2xl shadow-soara ring-1 ring-line">
                 <Image
                   src="/logos/soaralogo_sky_square.jpg"
                   alt="SOARA ロゴ"
                   fill
-                  sizes="44px"
+                  sizes="36px"
                   className="object-cover"
                 />
               </div>
