@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState, Suspense } from 'react';
+import React, { useMemo, useRef, useState, Suspense } from 'react';
 import { Canvas, useFrame, useLoader } from '@react-three/fiber';
 import { OrbitControls, useGLTF, Environment, PerspectiveCamera } from '@react-three/drei';
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader';
@@ -22,6 +22,46 @@ const IS_ACTUAL_MODEL = {
   X3: true,  // 実機モデル（本番時: true に変更）
 };
 
+function cloneAndRecolorX3Material(material) {
+  const clonedMaterial = material.clone();
+  const materialName = material.name || '';
+
+  let color = '#d3d3d3';
+  let metalness = 0.1;
+  let roughness = 0.6;
+
+  if (materialName.includes('カーボン')) {
+    color = '#1a1a1a';
+    metalness = 0.1;
+    roughness = 0.4;
+  } else if (materialName.includes('アルミニウム') || materialName.includes('青')) {
+    color = '#3a6ea5';
+    metalness = 0.9;
+    roughness = 0.35;
+  } else if (materialName.includes('ステンレス')) {
+    color = '#c0c0c0';
+    metalness = 1;
+    roughness = 0.3;
+  } else if (materialName.includes('マホガニー')) {
+    color = '#6e3b1f';
+    metalness = 0;
+    roughness = 0.7;
+  }
+
+  if (clonedMaterial.color) {
+    clonedMaterial.color.set(color);
+  }
+  if ('metalness' in clonedMaterial) {
+    clonedMaterial.metalness = metalness;
+  }
+  if ('roughness' in clonedMaterial) {
+    clonedMaterial.roughness = roughness;
+  }
+  clonedMaterial.needsUpdate = true;
+
+  return clonedMaterial;
+}
+
 /**
  * 3Dモデルを読み込んで表示するコンポーネント
  */
@@ -41,6 +81,25 @@ function Model({ model, aircraft, autoRotate = false }) {
     object = obj;
   }
 
+  const displayObject = useMemo(() => {
+    if (!object || aircraft !== 'X3') {
+      return object;
+    }
+
+    const clonedScene = object.clone(true);
+    clonedScene.traverse((node) => {
+      if (!node.isMesh || !node.material) {
+        return;
+      }
+
+      node.material = Array.isArray(node.material)
+        ? node.material.map(cloneAndRecolorX3Material)
+        : cloneAndRecolorX3Material(node.material);
+    });
+
+    return clonedScene;
+  }, [aircraft, object]);
+
   useFrame((_, delta) => {
     if (autoRotate && meshRef.current) {
       meshRef.current.rotation.y += delta * 0.2;
@@ -49,11 +108,15 @@ function Model({ model, aircraft, autoRotate = false }) {
 
   // X2は実機サイズのため1/100に縮小、その他は0.15スケール
   const scale = aircraft === 'X2' ? 0.0015 : 0.15;
-  const scale2 = aircraft === 'X3' ? 0.0015 : 0.15;
 
-  return object ? <primitive ref={meshRef} object={object} scale={scale} /> : null;
-  return object ? <primitive ref={meshRef} object={object} scale={scale2} /> : null;
-
+  return displayObject ? (
+    <primitive
+      ref={meshRef}
+      object={displayObject}
+      scale={scale}
+      rotation={aircraft === 'X3' ? [Math.PI / 2, 0, 0] : undefined}
+    />
+  ) : null;
 }
 
 
