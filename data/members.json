@@ -70,7 +70,8 @@
     "school": "ドルトン東京学園高等部",
     "grade": "3年",
     "position": "コックピット班長",
-    "image": "/images/people/Yano.png",
+    "image": "/images/people/yano-toujitsu.JPG",
+     "altImage": "/images/people/yano-new.JPG",
     "introduction": "趣味は運動やスポーツだが、幼いころからものづくりは楽しいと思えた。そんな楽しいを深掘るために、僕はSOARAに参加した。"
   },
   {
@@ -107,7 +108,7 @@
     "englishName": "Kurimogo",
     "school": "日本大学文理学部",
     "grade": "大学1年",
-    "position": "経理",
+    "position": "経理 | 監査 | 機体制作補助",
     "image": "/images/people/kurimogo.jpg",
     "introduction": "動く金属製のもの（鉄道、船舶、PC、車など）が好きで、部屋にはよく分からない機械がたくさんあります。チームでは運営の内務を担当しつつ、機体制作にも携わっています。「木工以外にも、さまざまなものづくりができるようになりたい！」という思いで参加しました。新しい技術や加工方法も積極的に学んでいきたいです。"
   },

@@ -32,10 +32,11 @@
         "title": "SOARAでの活動を通じて、\nものづくりの面白さを同世代・次世代に伝えること",
         "description": "高校は人生の選択を左右する重要な期間なので、年々減っている理系・ものづくり系を選ぶ仲間を増やしたい",
         "videos": [
+          "/videos/mission2-5.mov",
           "/videos/mission2-1.mp4",
           "/videos/mission2-2.mp4",
           "/videos/mission2-3.mp4",
-          "/videos/mission2-4.mp4"
+          "/videos/mission2-4.mp4"          
         ],
         "credit": "出典：SOARAメンバー撮影"
       }
@@ -145,6 +146,90 @@
     ],
     "heroImages": [
       {
+        "src": "/images/pics/3B89A333-D2A8-413D-967B-32FC8B49C7B1.JPEG",
+        "caption": {
+          "jp": "フライト後の集合写真",
+          "en": "Team photo after the flight"
+        }
+      },
+      {
+        "src": "/images/pics/IMG_2924.JPG",
+        "caption": {
+          "jp": "テストフライト会場での集合写真",
+          "en": "Team photo at the test flight venue"
+        }
+      },
+      {
+        "src": "/images/pics/IMG_3122.JPG",
+        "caption": {
+          "jp": "プラットフォームへ機体を移動中",
+          "en": "Moving the aircraft to the platform"
+        }
+      },
+      {
+        "src": "/images/pics/IMG_3068.JPG",
+        "caption": {
+          "jp": "フライト前日の乗り込み練習",
+          "en": "Pilot boarding practice"
+        }
+      },
+      {
+        "src": "/images/pics/IMG_3072.JPG",
+        "caption": {
+          "jp": "フライト前日の駐機場での機体",
+          "en": "Aircraft at the pre-flight venue"
+        }
+      },
+      {
+        "src": "/images/pics/IMG_2250.JPG",
+        "caption": {
+          "jp": "ヒートガンでフィルムを仕上げる",
+          "en": "Finishing the wing film with a heat gun"
+        }
+      },
+      {
+        "src": "/images/pics/IMG_2320.JPG",
+        "caption": {
+          "jp": "本番29日前、フィルムを貼り終えた主翼と",
+          "en": "29 days to go — with the freshly covered wing"
+        }
+      },
+      {
+        "src": "/images/pics/IMG_2441.JPG",
+        "caption": {
+          "jp": "本番25日前、翼の仕上げ作業",
+          "en": "25 days to go — finishing up the wings"
+        }
+      },
+      {
+        "src": "/images/pics/E0D6F25C-EF25-49A4-B395-384FDEE4F979.JPEG",
+        "caption": {
+          "jp": "境内に広がる完成した主翼",
+          "en": "The finished wing stretched across the shrine grounds"
+        }
+      },
+      {
+        "src": "/images/pics/IMG_2774.jpg",
+        "caption": {
+          "jp": "パイロット乗り込み練習",
+          "en": "Pilot boarding practice"
+        }
+      },
+      {
+        "src": "/images/pics/IMG_2191.JPG",
+        "caption": {
+          "jp": "ずらりと並んだリブとともに",
+          "en": "With rows of finished wing ribs"
+        }
+      },
+      {
+        "src": "/images/pics/IMG_2556.jpg",
+        "caption": {
+          "jp": "作業中…",
+          "en": "In the middle of work..."
+        }
+      },
+      {
         "src": "/images/pics/soarafront.jpg",
         "caption": {
           "jp": "1月の桁試験にて",
@@ -180,20 +265,6 @@
         }
       },
       {
-        "src": "/images/pics/IMG_3593.jpg",
-        "caption": {
-          "jp": "会議室でアイデア出し",
-          "en": "Brainstorming in the meeting room"
-        }
-      },
-      {
-        "src": "/images/pics/IMG_6802.jpg",
-        "caption": {
-          "jp": "チーム結成初期の一枚",
-          "en": "Early days of the team"
-        }
-      },
-      {
         "src": "/images/pics/IMG_0352.png",
         "caption": {
           "jp": "リブ切り台試運転中",
@@ -208,10 +279,10 @@
         }
       },
       {
-        "src": "/images/pics/kareoke.jpg",
+        "src": "/images/pics/IMG_6802.jpg",
         "caption": {
-          "jp": "肩の力を抜いて親睦を深める時間",
-          "en": "Relaxing and bonding time"
+          "jp": "チーム結成初期の一枚",
+          "en": "Early days of the team"
         }
       }
     ],
@@ -223,7 +294,7 @@
       "/images/people/Shimizu.jpg",
       "/images/people/Takahashi.JPG",
       "/images/people/wada_newer.JPG",
-      "/images/people/Yano.png",
+      "/images/people/yano-toujitsu.JPG",
       "/images/people/akito-new.JPG",
       "/images/people/ochi_superaura.JPG",
       "/images/people/Nomura-new.jpg",
