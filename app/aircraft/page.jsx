@@ -12,6 +12,10 @@ const AircraftModel3D = dynamic(
 const IMAGE_PLACEHOLDER_PATH =
   "M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z";
 
+const AIRCRAFT_NICKNAMES = {
+  X3: "REGIUS",
+};
+
 function PlaceholderImg({ label }) {
   return (
     <div className="flex aspect-[4/3] items-center justify-center bg-panel-2 lg:aspect-auto lg:min-h-[260px]">
@@ -405,6 +409,7 @@ export default function AircraftPage() {
   ];
 
   const aircraft = aircrafts[selected];
+  const nickname = AIRCRAFT_NICKNAMES[selected];
   const specs = aircraft.specs || [];
   const visibleSpecs = openSpecs ? specs : specs.slice(0, 3);
 
@@ -423,7 +428,25 @@ export default function AircraftPage() {
           </div>
           <div className="soara-aircraft-viewer-header">
             <p>{aircraft.status}</p>
-            <h1>SOARA-{selected}</h1>
+            <h1 className="flex flex-wrap items-baseline gap-x-[0.3em] gap-y-2">
+              SOARA-{selected}
+              {nickname && (
+                <span
+                  className="whitespace-nowrap"
+                  style={{
+                    display: "inline-block",
+                    marginTop: 0,
+                    color: "var(--soara-sky)",
+                    fontSize: "0.3em",
+                    fontWeight: 400,
+                    lineHeight: 1,
+                    letterSpacing: "0.14em",
+                  }}
+                >
+                  {nickname}
+                </span>
+              )}
+            </h1>
             <span>{aircraft.note}</span>
           </div>
           <div className="soara-aircraft-selector" role="tablist" aria-label={L("機体を選択", "Select aircraft")}>
