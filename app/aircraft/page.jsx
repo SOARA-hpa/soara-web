@@ -176,7 +176,7 @@ function WingStructureComparison({ L }) {
 }
 
 export default function AircraftPage() {
-  const [selected, setSelected] = useState("X1");
+  const [selected, setSelected] = useState("X3");
   const [openSpecs, setOpenSpecs] = useState(false);
   const { language } = useLanguage();
   const L = (jp, en) => (language === "en" ? en : jp);

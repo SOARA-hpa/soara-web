@@ -109,14 +109,29 @@ function Model({ model, aircraft, autoRotate = false }) {
   // X2は実機サイズのため1/100に縮小、その他は0.15スケール
   const scale = aircraft === 'X2' ? 0.0015 : 0.15;
 
-  return displayObject ? (
+  if (!displayObject) {
+    return null;
+  }
+
+  if (aircraft === 'X3') {
+    return (
+      <group ref={meshRef}>
+        <primitive
+          object={displayObject}
+          scale={scale}
+          rotation={[-Math.PI / 2, 0, 0]}
+        />
+      </group>
+    );
+  }
+
+  return (
     <primitive
       ref={meshRef}
       object={displayObject}
       scale={scale}
-      rotation={aircraft === 'X3' ? [Math.PI / 2, 0, 0] : undefined}
     />
-  ) : null;
+  );
 }
 
 
