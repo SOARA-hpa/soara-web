@@ -117,7 +117,7 @@ export default function InstagramFeed() {
             className="soara-instagram-profile-card group relative isolate mx-auto flex min-h-[220px] max-w-2xl flex-col items-center justify-center gap-3 overflow-hidden rounded-lg border border-line p-10 text-center transition hover:-translate-y-1 hover:border-line-2"
           >
             <Image
-              src="/images/social/instagram-card-bg.webp"
+              src="/images/social/instagram-card-bg.jpg"
               alt=""
               aria-hidden="true"
               fill

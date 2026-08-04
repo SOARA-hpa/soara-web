@@ -81,7 +81,7 @@ function WingStructureComparison({ L }) {
         {/* 後の画像（つけた後） - ベース */}
         <div className="absolute inset-0">
           <img loading="lazy" decoding="async"
-            src="/images/structure/wing-structure-after.webp"
+            src="/images/structure/wing-structure-after.jpg"
             alt={L("翼構造（外皮あり）", "Wing structure (with skin)")}
             className="h-full w-full object-cover"
             onError={() => {
@@ -106,7 +106,7 @@ function WingStructureComparison({ L }) {
           style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}
         >
           <img loading="lazy" decoding="async"
-            src="/images/structure/wing-structure-before.webp"
+            src="/images/structure/wing-structure-before.jpg"
             alt={L("翼構造（骨組みのみ）", "Wing structure (frame only)")}
             className="soara-wing-structure-before-image h-full w-full object-cover"
             onError={() => {
@@ -694,7 +694,7 @@ export default function AircraftPage() {
               <div className="grid lg:grid-cols-[1fr_1.2fr]">
                 <div className="relative aspect-[3/2] lg:aspect-auto lg:min-h-[360px] bg-well">
                   <img loading="lazy" decoding="async"
-                    src="/images/structure/cfrp_3.webp"
+                    src="/images/structure/cfrp_3.jpg"
                     alt={L(
                       "主桁（CFRP パイプ）写真",
                       "Main spar (CFRP pipe) photo"
@@ -776,7 +776,7 @@ export default function AircraftPage() {
                 </div>
                 <div className="relative aspect-[3/2] lg:aspect-auto lg:min-h-[360px] bg-well">
                   <img loading="lazy" decoding="async"
-                    src="/images/structure/kanzashi.webp"
+                    src="/images/structure/kanzashi.jpg"
                     alt={L("かんざし写真", "Kanzashi photo")}
                     className="h-full w-full object-contain"
                   />
@@ -789,7 +789,7 @@ export default function AircraftPage() {
               <div className="grid lg:grid-cols-[1fr_1.2fr]">
                 <div className="relative aspect-[3/2] lg:aspect-auto lg:min-h-[360px] bg-well">
                   <img loading="lazy" decoding="async"
-                    src="/images/structure/ribs.webp"
+                    src="/images/structure/ribs.jpg"
                     alt={L(
                       "リブ（翼型断面）写真",
                       "Rib (airfoil cross-section) photo"
@@ -874,7 +874,7 @@ export default function AircraftPage() {
                 </div>
                 <div className="relative aspect-[3/2] lg:aspect-auto lg:min-h-[360px] bg-well">
                   <img loading="lazy" decoding="async"
-                    src="/images/structure/stringers.webp"
+                    src="/images/structure/stringers.jpg"
                     alt={L("ストリンガー写真", "Stringer photo")}
                     className="h-full w-full object-contain"
                   />
@@ -887,7 +887,7 @@ export default function AircraftPage() {
               <div className="grid lg:grid-cols-[1fr_1.2fr]">
                 <div className="relative aspect-[3/2] lg:aspect-auto lg:min-h-[360px] bg-well">
                   <img loading="lazy" decoding="async"
-                    src="/images/structure/plank.webp"
+                    src="/images/structure/plank.jpg"
                     alt={L(
                       "プランク（前縁）写真",
                       "Plank (leading edge) photo"
@@ -959,7 +959,7 @@ export default function AircraftPage() {
                 </div>
                 <div className="relative aspect-[3/2] lg:aspect-auto lg:min-h-[360px] bg-well">
                   <img loading="lazy" decoding="async"
-                    src="/images/structure/ribcaps.webp"
+                    src="/images/structure/ribcaps.jpg"
                     alt={L("リブキャップ写真", "Rib cap photo")}
                     className="h-full w-full object-contain"
                   />
@@ -972,7 +972,7 @@ export default function AircraftPage() {
               <div className="grid lg:grid-cols-[1fr_1.2fr]">
                 <div className="relative aspect-[3/2] lg:aspect-auto lg:min-h-[360px] bg-well">
                   <img loading="lazy" decoding="async"
-                    src="/images/structure/trailingedge.webp"
+                    src="/images/structure/trailingedge.jpg"
                     alt={L("後縁材写真", "Trailing-edge member photo")}
                     className="h-full w-full object-contain"
                   />

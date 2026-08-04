@@ -121,7 +121,7 @@ export default function SupportersPage() {
             </div>
             <div className="flex w-full max-w-md justify-center rounded-2xl bg-white p-6 ring-1 ring-line">
               <img loading="lazy" decoding="async"
-                src="/images/torica_logo.webp"
+                src="/images/torica_logo.png"
                 alt="東京理科大学鳥人間サークル鳥科ロゴ"
                 className="h-40 w-40 object-contain"
               />
@@ -209,7 +209,7 @@ export default function SupportersPage() {
                   className="flex items-center gap-2 rounded-xl border border-line px-4 py-2 text-sm font-semibold text-ink transition hover:border-[#369bff] hover:text-sky"
                 >
                   <img loading="lazy" decoding="async"
-                    src="/images/instagram_logo.webp"
+                    src="/images/instagram_logo.png"
                     alt="Instagram"
                     className="h-5 w-5"
                   />

@@ -42,7 +42,7 @@ export default function NavBar() {
     <a href="/" className="soara-logo" aria-label="SOARA ホーム">
       <span className="soara-logo-image relative block h-9 w-[132px]">
         <Image
-          src="/logos/soara_logo_yoko_black_transparent.webp"
+          src="/logos/soara_logo_yoko_black_transparent.png"
           alt="SOARA"
           fill
           priority

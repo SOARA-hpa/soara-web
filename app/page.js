@@ -37,7 +37,7 @@ function HomeIntro({ phase, onEnter, language }) {
       <div className="soara-home-intro-sidebar-guide" aria-hidden="true" />
       <div className="soara-home-intro-logo" aria-hidden="true">
         <Image
-          src="/logos/soara_logo_yoko_black_transparent.webp"
+          src="/logos/soara_logo_yoko_black_transparent.png"
           alt=""
           fill
           sizes="(max-width: 767px) 240px, (max-width: 1440px) 440px, 560px"
@@ -190,7 +190,7 @@ export default function Home() {
             credit: "Source: YTV official Birdman Contest YouTube channel",
           },
           {
-            icon: "/images/icons/partial_blur.webp",
+            icon: "/images/icons/partial_blur.jpg",
             title:
               "Share the joy of making with our and the next generation",
             description:
@@ -425,7 +425,7 @@ export default function Home() {
       <section id="main-hero" className="soara-home-hero theme-dark-gradient relative isolate overflow-hidden px-6 pb-16 pt-28 sm:px-8 lg:px-12">
         <div
           className="absolute inset-0 -z-20 bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: "url('/images/website-hero-mk3.webp')" }}
+          style={{ backgroundImage: "url('/images/website-hero-mk3.jpg')" }}
           aria-hidden
         />
         <div
@@ -698,7 +698,7 @@ export default function Home() {
                 </div>
                 <div className="overflow-hidden rounded-2xl border border-line bg-panel shadow-lg">
                     <img
-                      src="/analysis/torica-25.webp"
+                      src="/analysis/torica-25.jpg"
                       alt={L("鳥人間コンテストの記録推移", "Birdman contest record trends")}
                       className="h-56 w-full object-cover sm:h-64"
                       loading="lazy"
@@ -738,7 +738,7 @@ export default function Home() {
                 className="soara-explore-card group relative block overflow-hidden p-7"
               >
                 <div className="relative flex items-start gap-4">
-                  <div className="soara-explore-icon flex h-11 w-11 shrink-0 items-center justify-center">
+                  <div className="soara-explore-icon flex h-14 w-14 shrink-0 items-center justify-center">
                     <ExploreIcon aria-hidden="true" strokeWidth={1.65} />
                   </div>
                   <div className="space-y-2">

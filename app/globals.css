@@ -643,7 +643,7 @@ h6 {
 .soara-explore-card h4 { color: var(--soara-white) !important; }
 .soara-explore-card p { color: rgba(255,255,255,.6) !important; }
 .soara-explore-icon { border: 1px solid rgba(104,215,255,.16); border-radius: 5px; background: rgba(104,215,255,.08); color: var(--soara-sky); }
-.soara-explore-icon svg { width: 21px; height: 21px; }
+.soara-explore-icon svg { width: 34px; height: 34px; }
 .soara-explore-link { color: var(--soara-sky) !important; }
 .soara-explore-link > span { transition: transform var(--soara-transition); }
 .soara-explore-card:hover .soara-explore-link > span { transform: translateX(4px); }
@@ -947,7 +947,10 @@ h6 {
 .soara-explore-card:nth-child(2n) { background: var(--soara-charcoal) !important; }
 .soara-explore-card:hover { background: #10202d !important; transform: translateY(-2px); }
 .soara-explore-card::after { height: 3px; }
-.soara-explore-card .relative { height: 100%; align-items: flex-end; }
+.soara-explore-card .relative { height: 100%; align-items: flex-end; padding-bottom: 2.6rem; }
+
+/* 下部固定のクラファンバナー表示中は、フッターが隠れないよう余白を確保 */
+body.soara-cf-banner-open .soara-page-footer { padding-bottom: 96px; }
 .soara-explore-card h4 { font-size: clamp(1.45rem,2vw,2rem); }
 .soara-explore-card p { max-width: 34rem; }
 .soara-explore-icon { position: absolute; top: 0; left: 0; border: 0; border-radius: 0; background: transparent; color: var(--soara-sky); }

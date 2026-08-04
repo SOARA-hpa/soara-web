@@ -49,8 +49,17 @@ export default function CrowdfundingBanner() {
   }, [pathname]);
 
   const showBanner = Boolean(cf.enabled && cf.url);
+  const visible =
+    showBanner && !dismissed && !(pathname === "/aircraft" && !aircraftExploreReached);
 
-  if (!showBanner || dismissed || (pathname === "/aircraft" && !aircraftExploreReached)) {
+  // バナー表示中はページ下部に余白を確保し、フッターなどが隠れないようにする
+  useEffect(() => {
+    if (!visible) return undefined;
+    document.body.classList.add("soara-cf-banner-open");
+    return () => document.body.classList.remove("soara-cf-banner-open");
+  }, [visible]);
+
+  if (!visible) {
     return null;
   }
 

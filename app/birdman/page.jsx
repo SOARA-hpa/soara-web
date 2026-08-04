@@ -81,7 +81,7 @@ export default function BirdmanPage() {
               <br/>
               <div className="soara-birdman-image-wrap mt-4 rounded-xl bg-panel-2 ring-1 ring-dashed ring-line-2">
                 <img loading="lazy" decoding="async"
-                  src="/images/icons/hope.webp"
+                  src="/images/icons/hope.jpg"
                   alt="鳥人間コンテスト滑空機部門のイメージ"
                   className="soara-birdman-image h-80 w-full rounded-xl object-cover"
                 />
@@ -139,14 +139,14 @@ export default function BirdmanPage() {
               <div className="flex h-full flex-col gap-4">
                 <div className="soara-birdman-image-wrap flex-1 overflow-hidden rounded-xl bg-panel-2 ring-1 ring-line">
                   <img loading="lazy" decoding="async"
-                    src="/images/機体説明-01.webp"
+                    src="/images/機体説明-01.jpg"
                     alt="SOARA-X2の機体説明図"
                     className="soara-birdman-image h-full w-full object-cover"
                   />
                 </div>
                 <div className="soara-birdman-image-wrap flex-1 overflow-hidden rounded-xl bg-panel-2 ring-1 ring-line">
                   <img loading="lazy" decoding="async"
-                    src="/images/機体説明-02.webp"
+                    src="/images/機体説明-02.jpg"
                     alt="SOARA-X2の機体説明図"
                     className="soara-birdman-image h-full w-full object-cover"
                   />
