@@ -937,7 +937,10 @@ h6 {
 }
 @media (max-width: 767px) {
   .soara-challenge-layout { padding: 32px 0 !important; }
-  .soara-challenge-title { font-size: clamp(3.3rem,16vw,5.6rem) !important; line-height: .92 !important; }
+  /* 狭い画面では見出しが枠からはみ出して切れるため、幅に収まるサイズまで縮める */
+  .soara-home-target h3.soara-challenge-title { max-width: 100%; font-size: clamp(1.9rem,8.6vw,3.6rem) !important; line-height: .96 !important; }
+  .soara-challenge-title > span { white-space: normal; }
+  .soara-challenge-distance { font-size: 1.8em; }
 }
 
 .soara-explore-section { background: var(--soara-black) !important; }
@@ -1020,7 +1023,8 @@ body.soara-cf-banner-open .soara-page-footer { padding-bottom: 96px; }
 @media (max-width: 767px) {
   .soara-home-intro-logo { top: 24px; left: 24px; width: clamp(220px,70vw,320px); height: 76px; }
   .soara-mission-intro { padding: 80px 24px 88px; }
-  .soara-mission-intro-title { font-size: clamp(3rem,14vw,5.4rem); }
+  /* nowrap の見出しが画面幅を超えて切れないよう、幅に収まる係数にする */
+  .soara-mission-intro-title { font-size: clamp(1.8rem,9vw,5.4rem); white-space: normal; }
   .soara-mission-block { min-height: auto; padding: 0; }
   .soara-mission-video { position: absolute; min-height: 78svh; }
   .soara-mission-video-overlay { bottom: auto; height: 78svh; background: linear-gradient(180deg,rgba(2,5,8,.3),rgba(2,5,8,.18) 52%,rgba(2,5,8,.78)); }
@@ -1337,7 +1341,9 @@ body.soara-cf-banner-open .soara-page-footer { padding-bottom: 96px; }
   .soara-hero-content { padding-block: 44px; }
 }
 @media (max-width: 1023px) {
-  .soara-home-hero .soara-hero-slogan { font-size: clamp(2.3rem,10.5vw,3.4rem) !important; }
+  .soara-home-hero .soara-hero-slogan { font-size: clamp(1.75rem,9.4vw,3.4rem) !important; }
+  /* 極端に狭い端末では折り返しを許可し、切れるより先に改行させる */
+  .soara-home-hero .soara-hero-slogan-line { white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) {
   .soara-home-intro,
