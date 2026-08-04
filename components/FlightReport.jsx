@@ -72,7 +72,7 @@ export default function FlightReport() {
       <div className="relative min-h-[88vh]">
         {fr.photo ? (
           <>
-            <img
+            <img loading="lazy" decoding="async"
               src={fr.photo}
               alt=""
               className="absolute inset-0 h-full w-full object-cover"

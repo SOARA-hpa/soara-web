@@ -198,7 +198,7 @@ export default function BlogPage() {
                         return (
                           <div key={index} className="w-full">
                             <div className="relative h-64 w-full overflow-hidden rounded-2xl ring-1 ring-line sm:h-96">
-                              <img
+                              <img loading="lazy" decoding="async"
                                 src={item.src}
                                  alt={item.alt || L("ブログ画像", "Blog image")}
                                 className="h-full w-full object-cover"

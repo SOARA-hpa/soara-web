@@ -58,7 +58,7 @@ export async function POST(request) {
         day: "2-digit",
       }).replace(/\//g, "."),
       category: post.category,
-      image: post.image || "/blog/soara-code.png",
+      image: post.image || "/blog/soara-code.webp",
       author: post.author,
       excerpt: post.excerpt,
       body: post.body || [],

@@ -27,6 +27,16 @@ const MembersPage = () => {
   const activeMember = activeIndex === null ? null : members[activeIndex];
   const isProfileOpen = activeIndex !== null;
 
+  // ホバー時に切り替わる写真を先読みして、初回ホバー時のチラつきを防ぐ
+  useEffect(() => {
+    members.forEach((member) => {
+      if (member.altImage) {
+        const image = new window.Image();
+        image.src = member.altImage;
+      }
+    });
+  }, []);
+
   useEffect(() => {
     if (activeIndex === null) return;
     const scrollY = window.scrollY;

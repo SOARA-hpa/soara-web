@@ -23,16 +23,16 @@
         "title": "自分たちで作った飛行機を飛ばす夢を叶えること",
         "description": "同じ夢に向かい挑戦することで、困難を打ち破れることを証明したい",
         "videos": ["/videos/mission1.mp4",
-          "/videos/mission1-2.MOV"
+          "/videos/mission1-2.mp4"
         ],
         "credit": "出典：ytv公式鳥人間コンテストYoutubeチャンネル"
       },
       {
-        "icon": "/images/icons/partial_blur.png",
+        "icon": "/images/icons/partial_blur.webp",
         "title": "SOARAでの活動を通じて、\nものづくりの面白さを同世代・次世代に伝えること",
         "description": "高校は人生の選択を左右する重要な期間なので、年々減っている理系・ものづくり系を選ぶ仲間を増やしたい",
         "videos": [
-          "/videos/mission2-5.mov",
+          "/videos/mission2-5.mp4",
           "/videos/mission2-1.mp4",
           "/videos/mission2-2.mp4",
           "/videos/mission2-3.mp4",
@@ -146,140 +146,140 @@
     ],
     "heroImages": [
       {
-        "src": "/images/pics/3B89A333-D2A8-413D-967B-32FC8B49C7B1.JPEG",
+        "src": "/images/pics/3B89A333-D2A8-413D-967B-32FC8B49C7B1.webp",
         "caption": {
           "jp": "フライト後の集合写真",
           "en": "Team photo after the flight"
         }
       },
       {
-        "src": "/images/pics/IMG_2924.JPG",
+        "src": "/images/pics/IMG_2924.webp",
         "caption": {
           "jp": "テストフライト会場での集合写真",
           "en": "Team photo at the test flight venue"
         }
       },
       {
-        "src": "/images/pics/IMG_3122.JPG",
+        "src": "/images/pics/IMG_3122.webp",
         "caption": {
           "jp": "プラットフォームへ機体を移動中",
           "en": "Moving the aircraft to the platform"
         }
       },
       {
-        "src": "/images/pics/IMG_3068.JPG",
+        "src": "/images/pics/IMG_3068.webp",
         "caption": {
           "jp": "フライト前日の乗り込み練習",
           "en": "Pilot boarding practice"
         }
       },
       {
-        "src": "/images/pics/IMG_3072.JPG",
+        "src": "/images/pics/IMG_3072.webp",
         "caption": {
           "jp": "フライト前日の駐機場での機体",
           "en": "Aircraft at the pre-flight venue"
         }
       },
       {
-        "src": "/images/pics/IMG_2250.JPG",
+        "src": "/images/pics/IMG_2250.webp",
         "caption": {
           "jp": "ヒートガンでフィルムを仕上げる",
           "en": "Finishing the wing film with a heat gun"
         }
       },
       {
-        "src": "/images/pics/IMG_2320.JPG",
+        "src": "/images/pics/IMG_2320.webp",
         "caption": {
           "jp": "本番29日前、フィルムを貼り終えた主翼と",
           "en": "29 days to go — with the freshly covered wing"
         }
       },
       {
-        "src": "/images/pics/IMG_2441.JPG",
+        "src": "/images/pics/IMG_2441.webp",
         "caption": {
           "jp": "本番25日前、翼の仕上げ作業",
           "en": "25 days to go — finishing up the wings"
         }
       },
       {
-        "src": "/images/pics/E0D6F25C-EF25-49A4-B395-384FDEE4F979.JPEG",
+        "src": "/images/pics/E0D6F25C-EF25-49A4-B395-384FDEE4F979.webp",
         "caption": {
           "jp": "境内に広がる完成した主翼",
           "en": "The finished wing stretched across the shrine grounds"
         }
       },
       {
-        "src": "/images/pics/IMG_2774.jpg",
+        "src": "/images/pics/IMG_2774.webp",
         "caption": {
           "jp": "パイロット乗り込み練習",
           "en": "Pilot boarding practice"
         }
       },
       {
-        "src": "/images/pics/IMG_2191.JPG",
+        "src": "/images/pics/IMG_2191.webp",
         "caption": {
           "jp": "ずらりと並んだリブとともに",
           "en": "With rows of finished wing ribs"
         }
       },
       {
-        "src": "/images/pics/IMG_2556.jpg",
+        "src": "/images/pics/IMG_2556.webp",
         "caption": {
           "jp": "作業中…",
           "en": "In the middle of work..."
         }
       },
       {
-        "src": "/images/pics/soarafront.jpg",
+        "src": "/images/pics/soarafront.webp",
         "caption": {
           "jp": "1月の桁試験にて",
           "en": "Spar test in January"
         }
       },
       {
-        "src": "/images/pics/mainwing_clean.png",
+        "src": "/images/pics/mainwing_clean.webp",
         "caption": {
           "jp": "きれいに作れた主翼模型",
           "en": "Cleanly made main wing model"
         }
       },
       {
-        "src": "/images/pics/partial_blur.png",
+        "src": "/images/pics/partial_blur.webp",
         "caption": {
           "jp": "昨年8月に行われた東京大学F-Tecさんとの交流会",
           "en": "August meetup with the University of Tokyo F-Tec team"
         }
       },
       {
-        "src": "/images/pics/IMG_4156.png",
+        "src": "/images/pics/IMG_4156.webp",
         "caption": {
           "jp": "TiBでの作業",
           "en": "Work at TiB"
         }
       },
       {
-        "src": "/images/pics/IMG_3584.jpg",
+        "src": "/images/pics/IMG_3584.webp",
         "caption": {
           "jp": "桁を積み込み中",
           "en": "Loading aircraft main spars"
         }
       },
       {
-        "src": "/images/pics/IMG_0352.png",
+        "src": "/images/pics/IMG_0352.webp",
         "caption": {
           "jp": "リブ切り台試運転中",
           "en": "Testing the rib-cutting jig"
         }
       },
       {
-        "src": "/images/pics/IMG_0547.png",
+        "src": "/images/pics/IMG_0547.webp",
         "caption": {
           "jp": "かんざし製作中",
           "en": "Building spars"
         }
       },
       {
-        "src": "/images/pics/IMG_6802.jpg",
+        "src": "/images/pics/IMG_6802.webp",
         "caption": {
           "jp": "チーム結成初期の一枚",
           "en": "Early days of the team"
@@ -287,27 +287,27 @@
       }
     ],
     "faceGallery": [
-      "/images/people/iriyama_new.png",
-      "/images/people/yutosan-new.png",
-      "/images/people/nakajima.jpg",
-      "/images/people/Kikuchi.jpg",
-      "/images/people/Shimizu.jpg",
-      "/images/people/Takahashi.JPG",
-      "/images/people/wada_newer.JPG",
-      "/images/people/yano-toujitsu.JPG",
-      "/images/people/akito-new.JPG",
-      "/images/people/ochi_superaura.JPG",
+      "/images/people/iriyama_new.webp",
+      "/images/people/yutosan-new.webp",
+      "/images/people/nakajima.webp",
+      "/images/people/Kikuchi.webp",
+      "/images/people/Shimizu.webp",
+      "/images/people/Takahashi.webp",
+      "/images/people/wada_newer.webp",
+      "/images/people/yano-toujitsu.webp",
+      "/images/people/akito-new.webp",
+      "/images/people/ochi_superaura.webp",
       "/images/people/Nomura-new.jpg",
-      "/images/people/kurimogo.jpg",
-      "/images/people/Shawn.png",
+      "/images/people/kurimogo.webp",
+      "/images/people/Shawn.webp",
       "/images/people/danny.jpg",
-      "/images/people/kata.JPG",
-      "/images/people/Watanabe.jpg",
-      "/images/people/yakumo-takahashi.jpg",
-      "/images/people/ugai.jpg",
-      "/images/people/kurogi.jpeg",
-      "/images/people/Asaoka.png",
-      "/images/people/suzuki-new.png"
+      "/images/people/kata.webp",
+      "/images/people/Watanabe.webp",
+      "/images/people/yakumo-takahashi.webp",
+      "/images/people/ugai.webp",
+      "/images/people/kurogi.webp",
+      "/images/people/Asaoka.webp",
+      "/images/people/suzuki-new.webp"
     ]
   },
   "meta": {
@@ -371,21 +371,21 @@
         "month": "04",
         "title": "有志チーム結成の決意",
         "description": "代表・入山が学校で出場することも検討しましたが、諸事情が重なり実現しませんでした。しかし「自分たちで飛行機を作りたい」という夢を諦められず、学校の枠を超えた有志チームとして挑戦することを決意。",
-        "image": "/images/history/IMG_8109.jpg"
+        "image": "/images/history/IMG_8109.webp"
       },
       {
         "year": "2025",
         "month": "06",
         "title": "SOARAチーム結成",
         "description": "ブランディング担当の野村、主任設計の中嶋と出会い、3人でSOARAを正式に結成。学校の枠を超えた高校生有志チームとして、資金・場所・人材全てを自分たちで確保する道を選ぶ。",
-        "image": "/images/history/IMG_6802.jpg"
+        "image": "/images/history/IMG_6802.webp"
       },
       {
         "year": "2025",
         "month": "07",
         "title": "世界との繋がり",
         "description": "代表・入山がアメリカのサマープログラムに参加。鳥人間コンテストを紹介したところ大きな反響があり、アメリカからもメンバーが加入。",
-        "image": "/images/history/IMG_6575.jpg"
+        "image": "/images/history/IMG_6575.webp"
       },
       {
         "year": "2025",

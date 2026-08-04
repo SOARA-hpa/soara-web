@@ -30,10 +30,10 @@ export default function LoadingOverlay({ exiting = false }) {
       <div className="absolute inset-0 soara-grid opacity-35" aria-hidden />
       <div className="relative mx-6 flex w-full max-w-screen-sm flex-col items-center text-center">
         <Image
-          src="/logos/soara_logo_yoko_black_transparent.png"
+          src="/logos/soara_logo_yoko_black_transparent.webp"
           alt="SOARA"
           width={320}
-          height={72}
+          height={88}
           priority
           className="drop-shadow-[0_14px_30px_rgba(54,155,255,0.2)]"
         />

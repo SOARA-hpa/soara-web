@@ -59,7 +59,7 @@ const missionStories = [
   },
 ];
 
-const introImage = "/images/pics/IMG_5610.jpg";
+const introImage = "/images/pics/IMG_5610.webp";
 const introTitle = {
   jp: "SOARAとは",
   en: "What is SOARA?",
@@ -97,7 +97,7 @@ export default function AboutPage() {
             title: "Decision to form a volunteer team",
             description:
               "We considered participating through school, but circumstances prevented it. We couldn’t give up the dream of building our own aircraft, so we decided to challenge as a cross-school volunteer team.",
-            image: "/images/history/IMG_8109.jpg",
+            image: "/images/history/IMG_8109.webp",
           },
           {
             year: "2025",
@@ -105,7 +105,7 @@ export default function AboutPage() {
             title: "SOARA team formed",
             description:
               "Met Nomura (branding) and Nakajima (chief design), and formally launched SOARA as a three-person team. We chose to secure funding, space, and people ourselves across schools.",
-            image: "/images/history/IMG_6802.jpg",
+            image: "/images/history/IMG_6802.webp",
           },
           {
             year: "2025",
@@ -113,7 +113,7 @@ export default function AboutPage() {
             title: "Connection to the world",
             description:
               "Our representative joined a summer program in the US and introduced the Birdman Contest, leading to overseas members joining the team.",
-            image: "/images/history/IMG_6575.jpg",
+            image: "/images/history/IMG_6575.webp",
           },
           {
             year: "2025",
@@ -180,7 +180,7 @@ export default function AboutPage() {
         >
           <div className="sticky top-0 overflow-hidden bg-[#0f1f38] shadow-xl">
             <div className="relative h-screen min-h-[720px]">
-              <img
+              <img loading="lazy" decoding="async"
                 src={introImage}
                 alt={contentData.about.intro.imageAlt || "SOARAチーム集合写真"}
                 className="h-full w-full object-cover object-center"
@@ -271,7 +271,7 @@ export default function AboutPage() {
               <div className="mt-5 flex flex-1 flex-col gap-4">
                 <article className="flex min-h-[148px] flex-1 items-center gap-4 rounded-[28px] border border-line bg-panel/85 p-4 shadow-sm backdrop-blur sm:gap-5 sm:p-5">
                   <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-[22px] bg-[radial-gradient(circle_at_top,rgba(0,212,255,0.18),transparent_52%),linear-gradient(180deg,#f8fbff_0%,#edf5ff_100%)] p-3 sm:h-28 sm:w-28">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src="/logos/soaralogo_sky_square.jpg"
                       alt="SOARA team logo"
                       className="max-h-full w-auto max-w-full rounded-[16px] object-contain"
@@ -292,8 +292,8 @@ export default function AboutPage() {
 
                 <article className="flex min-h-[148px] flex-1 items-center gap-4 rounded-[28px] border border-line bg-panel/85 p-4 shadow-sm backdrop-blur sm:gap-5 sm:p-5">
                   <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-[22px] bg-[radial-gradient(circle_at_top,rgba(54,155,255,0.18),transparent_52%),linear-gradient(180deg,#f8fbff_0%,#edf5ff_100%)] p-3 sm:h-28 sm:w-28">
-                    <img
-                      src="/logos/Regius_logo_tp.png"
+                    <img loading="lazy" decoding="async"
+                      src="/logos/Regius_logo_tp.webp"
                       alt="Regius logo"
                       className="max-h-full w-auto max-w-full object-contain"
                     />
@@ -408,8 +408,8 @@ export default function AboutPage() {
                 </button>
               </div>
               <div className="flex flex-1 items-center justify-center rounded-xl bg-well p-6">
-                <img
-                  src="/analysis/gap-frequency-average.png"
+                <img loading="lazy" decoding="async"
+                  src="/analysis/gap-frequency-average.webp"
                   alt="距離レンジ別のギャップ分析"
                   className="w-full max-w-md rounded-lg border border-line bg-panel p-3 shadow-sm"
                 />
@@ -483,14 +483,14 @@ export default function AboutPage() {
                 </ul>
                 <div className="grid gap-4 md:grid-cols-2">
                   <div className="flex items-center justify-center rounded-xl bg-panel p-3 shadow-sm ring-1 ring-line">
-                    <img
-                      src="/analysis/gap-frequency-average.png"
+                    <img loading="lazy" decoding="async"
+                      src="/analysis/gap-frequency-average.webp"
                       alt="距離レンジ別のギャップ分析"
                       className="w-full rounded-md object-contain"
                     />
                   </div>
                   <div className="flex items-center justify-center rounded-xl bg-panel p-3 shadow-sm ring-1 ring-line">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src="/analysis/gap-position-size.png"
                       alt="全ギャップの位置とサイズ"
                       className="w-full rounded-md object-contain"

@@ -15,7 +15,7 @@ const PageFooter = () => {
           className="relative overflow-hidden rounded-3xl px-5 py-6 text-white shadow-soara sm:px-7"
           style={{
             backgroundImage:
-              "linear-gradient(180deg, rgba(0, 80, 167, 0.55) 0%, rgba(0, 80, 167, 0.35) 45%, rgba(0, 61, 128, 0.6) 100%), url('/images/website-hero-mk3.png')",
+              "linear-gradient(180deg, rgba(0, 80, 167, 0.55) 0%, rgba(0, 80, 167, 0.35) 45%, rgba(0, 61, 128, 0.6) 100%), url('/images/website-hero-mk3.webp')",
             backgroundSize: "cover",
             backgroundPosition: "left center",
           }}
@@ -108,7 +108,7 @@ const PageFooter = () => {
                 className="flex h-10 w-10 items-center justify-center rounded-xl border border-line text-ink-2 transition hover:-translate-y-0.5 hover:border-[#369bff] hover:text-sky"
               >
                 <Image
-                  src="/images/instagram_logo.png"
+                  src="/images/instagram_logo.webp"
                   alt="Instagram"
                   width={18}
                   height={18}

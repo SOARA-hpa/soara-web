@@ -88,7 +88,7 @@ body { background: var(--soara-black); overflow-x: hidden; }
 .soara-sidebar-top { display: flex; min-height: 112px; align-items: center; justify-content: flex-start; padding: 24px 28px; border-bottom: 1px solid var(--soara-border-dark); }
 .soara-logo { display: flex; align-items: center; gap: 7px; color: var(--soara-white); text-decoration: none; }
 .soara-sidebar .soara-logo-image { width: clamp(185px, 13vw, 210px); height: 64px; max-width: 100%; overflow: hidden; }
-.soara-sidebar .soara-logo-image img { object-fit: cover !important; transform: scale(1.25); }
+.soara-sidebar .soara-logo-image img { object-fit: contain !important; }
 .soara-logo-mark { color: var(--soara-sky); font: 600 8px/1 var(--font-geist-mono), monospace; letter-spacing: .08em; writing-mode: vertical-rl; }
 .soara-sidebar-nav { flex: 1; overflow-y: auto; padding-block: 14px; }
 .soara-sidebar-links { display: grid; margin: 0; padding: 10px 18px; list-style: none; }

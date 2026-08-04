@@ -83,7 +83,7 @@ export default function SupportersPage() {
               </a>
             </div>
             <div className="flex w-full max-w-md justify-center overflow-hidden rounded-2xl bg-white p-6 ring-1 ring-line">
-              <img
+              <img loading="lazy" decoding="async"
                 src="/images/enomoto_logo.jpg"
                 alt="榎本機工ロゴ"
                 className="h-40 w-40 object-contain scale-[2]"
@@ -120,8 +120,8 @@ export default function SupportersPage() {
               </a>
             </div>
             <div className="flex w-full max-w-md justify-center rounded-2xl bg-white p-6 ring-1 ring-line">
-              <img
-                src="/images/torica_logo.png"
+              <img loading="lazy" decoding="async"
+                src="/images/torica_logo.webp"
                 alt="東京理科大学鳥人間サークル鳥科ロゴ"
                 className="h-40 w-40 object-contain"
               />
@@ -208,8 +208,8 @@ export default function SupportersPage() {
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 rounded-xl border border-line px-4 py-2 text-sm font-semibold text-ink transition hover:border-[#369bff] hover:text-sky"
                 >
-                  <img
-                    src="/images/instagram_logo.png"
+                  <img loading="lazy" decoding="async"
+                    src="/images/instagram_logo.webp"
                     alt="Instagram"
                     className="h-5 w-5"
                   />
@@ -221,7 +221,7 @@ export default function SupportersPage() {
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 rounded-xl border border-line px-4 py-2 text-sm font-semibold text-ink transition hover:border-[#369bff] hover:text-sky"
                 >
-                  <img src="/images/x_logo_w.png" alt="X" className="h-4 w-4" />
+                  <img loading="lazy" decoding="async" src="/images/x_logo_w.png" alt="X" className="h-4 w-4" />
                   @soara_hpa
                 </a>
               </div>

@@ -37,7 +37,7 @@ function HomeIntro({ phase, onEnter, language }) {
       <div className="soara-home-intro-sidebar-guide" aria-hidden="true" />
       <div className="soara-home-intro-logo" aria-hidden="true">
         <Image
-          src="/logos/soara_logo_yoko_black_transparent.png"
+          src="/logos/soara_logo_yoko_black_transparent.webp"
           alt=""
           fill
           sizes="(max-width: 767px) 240px, (max-width: 1440px) 440px, 560px"
@@ -190,7 +190,7 @@ export default function Home() {
             credit: "Source: YTV official Birdman Contest YouTube channel",
           },
           {
-            icon: "/images/icons/partial_blur.png",
+            icon: "/images/icons/partial_blur.webp",
             title:
               "Share the joy of making with our and the next generation",
             description:
@@ -342,6 +342,15 @@ export default function Home() {
     return () => clearInterval(interval);
   }, []);
 
+  // 次に表示する顔写真2枚を先読みして、切り替え時のチラつきを防ぐ
+  useEffect(() => {
+    if (faceGallery.length === 0) return;
+    [2, 3].forEach((offset) => {
+      const image = new window.Image();
+      image.src = faceGallery[(faceIndex + offset) % faceGallery.length];
+    });
+  }, [faceIndex]);
+
 
 
 
@@ -416,7 +425,7 @@ export default function Home() {
       <section id="main-hero" className="soara-home-hero theme-dark-gradient relative isolate overflow-hidden px-6 pb-16 pt-28 sm:px-8 lg:px-12">
         <div
           className="absolute inset-0 -z-20 bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: "url('/images/website-hero-mk3.png')" }}
+          style={{ backgroundImage: "url('/images/website-hero-mk3.webp')" }}
           aria-hidden
         />
         <div
@@ -507,20 +516,28 @@ export default function Home() {
             <div className="soara-hero-carousel relative overflow-hidden rounded-3xl border border-line bg-panel shadow-2xl">
               <div className="absolute inset-0 bg-gradient-to-t from-black/35 to-black/0" />
               <div className="soara-carousel-viewport relative h-[360px] w-full overflow-hidden sm:h-[420px]">
-                {heroImages.map((image, index) => (
-                  <div
-                    key={image.src}
-                    aria-hidden={index !== currentSlide}
-                    className={`soara-carousel-slide ${index === currentSlide ? "is-active" : ""}`}
-                  >
-                    <img
-                      src={image.src}
-                      alt={pick(image.caption)}
-                      className="h-full w-full object-cover"
-                      decoding="async"
-                    />
-                  </div>
-                ))}
+                {heroImages.map((image, index) => {
+                  // 現在のスライドと前後1枚だけ読み込む(初回に全枚数を取得しない)
+                  const gap = Math.abs(index - currentSlide);
+                  const distance = Math.min(gap, heroImages.length - gap);
+                  const shouldLoad = distance <= 1;
+                  return (
+                    <div
+                      key={image.src}
+                      aria-hidden={index !== currentSlide}
+                      className={`soara-carousel-slide ${index === currentSlide ? "is-active" : ""}`}
+                    >
+                      {shouldLoad && (
+                        <img
+                          src={image.src}
+                          alt={pick(image.caption)}
+                          className="h-full w-full object-cover"
+                          decoding="async"
+                        />
+                      )}
+                    </div>
+                  );
+                })}
               </div>
               <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-3 rounded-xl bg-black/40 px-4 py-3 text-white backdrop-blur">
                 <div>
@@ -675,13 +692,17 @@ export default function Home() {
                       src="/analysis/flight-path.png"
                       alt={L("定常滑空の軌道図", "Glide flight path")}
                       className="h-full w-full object-cover"
+                      loading="lazy"
+                      decoding="async"
                     />
                 </div>
                 <div className="overflow-hidden rounded-2xl border border-line bg-panel shadow-lg">
                     <img
-                      src="/analysis/torica-25.png"
+                      src="/analysis/torica-25.webp"
                       alt={L("鳥人間コンテストの記録推移", "Birdman contest record trends")}
                       className="h-56 w-full object-cover sm:h-64"
+                      loading="lazy"
+                      decoding="async"
                     />
                     <p className="border-t border-line px-4 py-2 text-xs text-ink-3">
                       {L(

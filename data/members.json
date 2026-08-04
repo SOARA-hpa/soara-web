@@ -5,7 +5,7 @@
     "school": "開成高等学校",
     "grade": "3年",
     "position": "代表",
-    "image": "/images/people/iriyama_new.png",
+    "image": "/images/people/iriyama_new.webp",
     "introduction": "一度は断たれた鳥人間コンテストに出るという夢を諦めきれず、SOARAを立ち上げました。各地から集った同じ夢を目指す仲間と共に、琵琶湖を目指し邁進しています。"
   },
   {
@@ -14,7 +14,7 @@
     "school": "大阪大学経済学部",
     "grade": "大学1年",
     "position": "パイロット",
-    "image": "/images/people/yutosan-new.png",
+    "image": "/images/people/yutosan-new.webp",
     "introduction": "高校生ではないですが、チームで完成させた機体の性能を最大まで引き出せるよう頑張ります。"
   },
   {
@@ -23,8 +23,8 @@
     "school": "St.Paul's School",
     "grade": "11th Grade",
     "position": "共同設計主任",
-    "image": "/images/people/nakajima.jpg",
-    "altImage": "/images/people/nakajima-10days.JPG",
+    "image": "/images/people/nakajima.webp",
+    "altImage": "/images/people/nakajima-10days.webp",
     "introduction": "現在は学業のためアメリカに滞在していますが、リモートで積極的に設計班長として機体設計を主導しています。幼い頃からエンジニアリングに深い情熱を持っており、ソフトウェアとハードウェアが組み合わさって複雑な問題を解決する仕組みに魅了されてきました。"
   },
   {
@@ -33,7 +33,7 @@
     "school": "慶應義塾大学",
     "grade": "大学1年",
     "position": "共同設計主任",
-    "image": "/images/people/Kikuchi.jpg",
+    "image": "/images/people/Kikuchi.webp",
     "introduction": "大学進学後に滑空機製造を考えていたところでこのプロジェクトを知り、即断で飛び入り参加しました。航空機の操縦やシミュレーションに関してはある程度の実践知がある一方、工学は形だけ知っている状態なので、ここで創りながら学んでいきたいです。"
   },
     {
@@ -42,8 +42,8 @@
     "school": "東京電機大学高等学校",
     "grade": "1年",
     "position": "副代表 | IT | 製作 | マーケティング",
-    "image": "/images/people/Shimizu.jpg",
-    "altImage": "/images/people/Shimizu-supernew.JPG",
+    "image": "/images/people/Shimizu.webp",
+    "altImage": "/images/people/Shimizu-supernew.webp",
     "introduction": "ワクワクするものが好きです。小学校の時からずっと興味を持っていた、「空を飛ぶこと」に関われるとワクワクしてこのチームに入りました。このプロジェクトを成功させるため、尽力したいと思います。"
   },
   {
@@ -52,7 +52,7 @@
     "school": "渋谷教育学園渋谷高等学校",
     "grade": "2年",
     "position": "副代表 | マーケティング班長",
-    "image": "/images/people/Takahashi.JPG",
+    "image": "/images/people/Takahashi.webp",
     "introduction": "多分メンバーの中で一番入った経緯が謎の人間です。交わった道を最後まで歩ききった先に見える景色を求めています。この道を琵琶湖まで繋いで見せます。"
   },
   {
@@ -61,7 +61,7 @@
     "school": "開成高等学校",
     "grade": "2年",
     "position": "主翼班長",
-    "image": "/images/people/wada_newer.JPG",
+    "image": "/images/people/wada_newer.webp",
     "introduction": "中学生の時に見た鳥人間コンテストに憧れてチームに入りました。"
   },
   {
@@ -70,8 +70,8 @@
     "school": "ドルトン東京学園高等部",
     "grade": "3年",
     "position": "コックピット班長",
-    "image": "/images/people/yano-toujitsu.JPG",
-     "altImage": "/images/people/yano-new.JPG",
+    "image": "/images/people/yano-toujitsu.webp",
+     "altImage": "/images/people/yano-new.webp",
     "introduction": "趣味は運動やスポーツだが、幼いころからものづくりは楽しいと思えた。そんな楽しいを深掘るために、僕はSOARAに参加した。"
   },
   {
@@ -80,8 +80,8 @@
     "school": "青稜高等学校",
     "grade": "3年",
     "position": "制御班長 | コックピット副班長",
-    "image": "/images/people/akito-new.JPG",
-    "altImage": "/images/people/hattori.jpg",
+    "image": "/images/people/akito-new.webp",
+    "altImage": "/images/people/hattori.webp",
     "introduction": "設計とデザインの両方に関心があり、「考えたものを実際に形にする」ことを大切にしています。3D CADを用いた設計や、3Dプリンター・レーザー加工による制作を通して、構造面とデザイン面の両立を学んできました。SOARAでは、機体設計の一部やグラフィック制作を担当し、チームの挑戦を支える存在でありたいと考えています。"
   },
   {
@@ -90,7 +90,7 @@
     "school": "広尾学園高等学校",
     "grade": "3年",
     "position": "IT班長 | マーケティング副班長",
-    "image": "/images/people/ochi_superaura.JPG",
+    "image": "/images/people/ochi_superaura.webp",
     "altImage": "/images/people/Ochi.jpeg",
     "introduction": "I do IT related stuff such as creating AIs and competitive programming as a hobby. I also love to play/create games, and do a little bit of basketball."
   },
@@ -109,7 +109,7 @@
     "school": "日本大学文理学部",
     "grade": "大学1年",
     "position": "経理 | 監査 | 機体制作補助",
-    "image": "/images/people/kurimogo.jpg",
+    "image": "/images/people/kurimogo.webp",
     "introduction": "動く金属製のもの（鉄道、船舶、PC、車など）が好きで、部屋にはよく分からない機械がたくさんあります。チームでは運営の内務を担当しつつ、機体制作にも携わっています。「木工以外にも、さまざまなものづくりができるようになりたい！」という思いで参加しました。新しい技術や加工方法も積極的に学んでいきたいです。"
   },
   {
@@ -118,7 +118,7 @@
     "school": "Seven Lakes Highschool",
     "grade": "11th Grade",
     "position": "設計",
-    "image": "/images/people/Shawn.png",
+    "image": "/images/people/Shawn.webp",
     "introduction": "当两位天才相遇时，他们必须结合彼此的想法，像志同道合的人一样，通过克服挑战取得进步，才能获得回报。在前往琵琶湖的旅途中，我们结识了许多新朋友，我们的团队将真正诠释「鸟人」的真谛。"
   },
   {
@@ -154,7 +154,7 @@
     "school": "東京電機大学高等学校",
     "grade": "1年",
     "position": "製作",
-    "image": "/images/people/kata.JPG",
+    "image": "/images/people/kata.webp",
     "introduction": "実績や得意分野は特にありませんが、プレゼンなどが得意です。航空学に興味があり、将来はそのような道を考えてます。また、物作りが好きで細かい作業が得意です。チームの力になれるように頑張りたいと思っています。"
   },
   {
@@ -163,7 +163,7 @@
     "school": "ドルトン東京学園高等部",
     "grade": "2年",
     "position": "製作",
-    "image": "/images/people/Watanabe.jpg",
+    "image": "/images/people/Watanabe.webp",
     "introduction": "ものづくりや設計に興味があり、これまで電気自動車の設計や製作に取り組んできました。まだ経験は多くありませんが、とりあえず手を動かすということを大切にしながら学んでいます。軽量化や構造といった要素に関心があり、基礎から着実に理解を深めていきたいと考えています。SOARAでは、チームの一員としてできることを増やしながら、機体作りに貢献できればと思います。"
   },
   {
@@ -172,7 +172,7 @@
     "school": "東京電機大学高等学校",
     "grade": "1年",
     "position": "製作",
-    "image": "/images/people/yakumo-takahashi.jpg",
+    "image": "/images/people/yakumo-takahashi.webp",
     "introduction": ""
   },
   {
@@ -181,7 +181,7 @@
     "school": "ドルトン東京学園高等部",
     "grade": "3年",
     "position": "製作",
-    "image": "/images/people/ugai.jpg",
+    "image": "/images/people/ugai.webp",
     "introduction": ""
   },
     {
@@ -190,7 +190,7 @@
     "school": "宮崎大宮高校",
     "grade": "2年",
     "position": "広報 | 資金調達",
-    "image": "/images/people/kurogi.jpeg",
+    "image": "/images/people/kurogi.webp",
     "introduction": "この鳥人間コンテストという自分にとって憧れの存在だったところに挑戦しているグループに魅了され、遠い宮崎から参加を決意いたしました。経験は乏しいですが、自分にできることを精一杯頑張ろうと思います。"
   },
   {
@@ -208,7 +208,7 @@
     "school": "開成高等学校",
     "grade": "3年",
     "position": "製作",
-    "image": "/images/people/Asaoka.png",
+    "image": "/images/people/Asaoka.webp",
     "introduction": "小さい時から歴史の授業が好きで、そこから現代史、第二次世界大戦、ミリタリーと流れ、その流れでプラモ作りを趣味としていまして、それが今のポジションに繋がっています。"
   },
 
@@ -218,7 +218,7 @@
     "school": "筑波大学附属駒場高等学校",
     "grade": "3年",
     "position": "製作",
-    "image": "/images/people/suzuki-new.png",
+    "image": "/images/people/suzuki-new.webp",
     "introduction": ""
   },
      {
